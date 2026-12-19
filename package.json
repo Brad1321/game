@@ -1,6 +1,6 @@
 {
   "name": "pokemon-showdown",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "private": true,
   "description": "Pokémon Showdown — a two-player draft and battle game for friends",
   "dependencies": {
@@ -9,6 +9,10 @@
     "@capacitor/core": "^7.0.0"
   },
   "devDependencies": {
-    "@capacitor/assets": "^3.0.5"
+    "@capacitor/assets": "^3.0.5",
+    "@pkmn/dex": "^0.11.3"
+  },
+  "scripts": {
+    "build-dex": "node tools/build-dex.js"
   }
 }

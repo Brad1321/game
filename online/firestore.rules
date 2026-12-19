@@ -65,7 +65,7 @@ service cloud.firestore {
         allow read: if isMember(code);
         allow create: if isMember(code)
           && request.resource.data.keys().hasOnly(['challengerUid', 'defenderUid', 'challengerName', 'defenderName',
-               'challengerTeam', 'defenderTeam', 'seed', 'winner', 'survivors', 'appVersion', 'createdAt'])
+               'challengerTeam', 'defenderTeam', 'seed', 'choices', 'turns', 'forfeit', 'winner', 'survivors', 'appVersion', 'createdAt'])
           && request.resource.data.challengerUid == request.auth.uid
           && request.resource.data.defenderUid != request.auth.uid
           && exists(playerPath(code, request.resource.data.defenderUid))
@@ -74,6 +74,10 @@ service cloud.firestore {
           && validTeam(request.resource.data.challengerTeam)
           && validTeam(request.resource.data.defenderTeam)
           && request.resource.data.seed is int
+          && request.resource.data.choices is string
+          && request.resource.data.choices.size() <= 2000
+          && request.resource.data.turns is int
+          && request.resource.data.forfeit is bool
           && request.resource.data.winner in [-1, 0, 1]
           && request.resource.data.survivors is int
           && validName(request.resource.data.challengerName)

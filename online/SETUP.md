@@ -14,6 +14,8 @@ Firebase console → **Security → Authentication** (older menus: **Build → A
 - Choose **Start in production mode** → **Create**.
 
 ## 3. Add the security rules
+_Updated for v3 (battle records now include move choices) — if you published the rules before, paste and publish them again._
+
 In Firestore, open the **Rules** tab, delete what's there, paste everything from [`firestore.rules`](firestore.rules), and press **Publish**.
 
 ## 4. Get the app's config
@@ -27,7 +29,8 @@ These config values are designed to be public — the security rules protect the
 ## Playing
 - Tap the 🌐 globe → **Create a group** (host) or **Join a group** with the invite code.
 - **Set your team** — the 6 Pokémon friends battle against (you also fight with it).
-- Tap **Battle** next to a friend. Results build the leaderboard, and anyone can **Replay** a battle — same seed, same fight.
+- Tap **Battle** next to a friend. You choose your moves each turn (or tap **Let CPU pick** / **Auto battle**); the CPU plays your friend's saved team.
+- Results build the leaderboard, and anyone can **Replay** a battle — it plays back exactly as it happened. Leaving a battle early counts as a forfeit.
 
 ## Good to know
 - Free limits are 50,000 reads and 20,000 writes per day — far more than a group of friends uses. The app downloads only new battles on each refresh.
