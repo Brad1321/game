@@ -18,6 +18,10 @@ Everything needed to turn the game into an installable Android app (`.apk`). The
 
 Every friend needs the APK on their own phone. The game is pass-the-phone: two players share one device.
 
+## Online play with friends
+
+See [`online/SETUP.md`](online/SETUP.md) for the one-time Supabase setup. Then tap the 🌐 globe in the app to create or join a group.
+
 ## Changing the game later
 
 - Edit `www/index.html`, push to GitHub, run the workflow again, and share the new APK. Friends install it over the old one (saved teams are kept as long as the app isn't uninstalled).

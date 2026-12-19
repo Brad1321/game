@@ -152,7 +152,36 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 .rbtns .btn{flex:1;min-width:110px}
 .res-chip{margin:14px auto 0}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
-</style></head>
+/* online */
+.opad{padding:12px 16px calc(30px + var(--sab))}
+.ocard{background:var(--card);border-radius:22px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.ocard .field{width:100%;display:block}.invis{visibility:hidden}
+.ocard.center{text-align:center}.ocard h2{margin:4px 0 6px;font-size:22px;letter-spacing:-.01em}
+.ocard h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.big{font-size:44px;line-height:1}
+.lbl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 6px}
+.field.mono,.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}
+.codebox{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--fill)}
+.code{font-size:24px;font-weight:800}
+.minis{display:flex;gap:2px;margin-top:4px}.minis img{width:30px;height:30px;object-fit:contain}
+.minis.lg{gap:6px;margin-top:10px}.minis.lg img{width:calc((100% - 30px)/6);height:auto;aspect-ratio:1}
+.frow,.bat{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.ocard h3+.frow,.ocard h3+.bat{border-top:0}
+.rank{width:20px;text-align:center;font-weight:800;color:var(--muted);flex:none}
+.fmain{flex:1;min-width:0;font-size:15px}.fname{font-weight:700}
+.wl{font-size:12px;color:var(--muted);margin-top:1px}
+.tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;background:var(--fill);vertical-align:2px}
+.tag.warn{background:#ffcc0033;color:#a07a00}
+.err{color:var(--bad);font-size:14px;margin:12px 0 0;text-align:center}
+.linkbtn{color:var(--bad);font-weight:600;font-size:13px;padding:6px}
+.spin svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:calc(24px + var(--sab));transform:translateX(-50%);z-index:80;background:var(--text);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:600;font-size:14px;max-width:calc(100% - 40px);text-align:center;box-shadow:var(--shadow);animation:rise .25s}
+.toast.bad{background:var(--bad);color:#fff}
+.editbar{display:flex;align-items:center;gap:10px;margin-top:12px}
+.editbar b{font-size:16px}
+</style>
+<script src="config.js"></script>
+</head>
 <body>
 <div id="app">
 <!-- DRAFT -->
@@ -162,10 +191,12 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
    <div class="brand"><i class="ball"></i><h1><span id="h1a">Pokémon </span>Showdown</h1></div>
    <div class="row" style="gap:8px">
     <button id="startTop" class="btn primary sm hidden">Start battle</button>
+    <button id="onlineBtn" class="icon-btn" aria-label="Play online"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button>
     <button id="teamsBtn" class="icon-btn" aria-label="Saved teams"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
    </div>
   </div>
-  <div class="seg"><div id="tab1" class="on">Player 1 <b id="count1">0/6</b></div><div id="tab2">Player 2 <b id="count2">0/6</b></div></div>
+  <div class="editbar hidden" id="editBar"><button id="editBack" class="btn tint sm">‹ Cancel</button><b>Your online team</b></div>
+  <div class="seg" id="playerSeg"><div id="tab1" class="on">Player 1 <b id="count1">0/6</b></div><div id="tab2">Player 2 <b id="count2">0/6</b></div></div>
   <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" placeholder="Search" aria-label="Search Pokémon" enterkeyhint="search" autocomplete="off"></label>
   <div class="chips" id="chips"></div>
  </header>
@@ -179,10 +210,10 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 <!-- BATTLE -->
 <section id="battle" class="hidden">
  <div class="arena" id="arena">
-  <div class="hud b"><div class="who">PLAYER 2</div><div class="nm" id="nameB"></div><div class="pills" id="typeB"></div><div class="hpbar"><i id="hpB"></i></div><div class="hptxt"><span id="hpTextB"></span><span class="pips" id="pipsB"></span></div></div>
+  <div class="hud b"><div class="who" id="whoB">PLAYER 2</div><div class="nm" id="nameB"></div><div class="pills" id="typeB"></div><div class="hpbar"><i id="hpB"></i></div><div class="hptxt"><span id="hpTextB"></span><span class="pips" id="pipsB"></span></div></div>
   <div class="fighter b"><div class="stage" id="stageB"><img id="imgB" alt=""></div></div>
   <div class="fighter a"><div class="stage" id="stageA"><img id="imgA" alt=""></div></div>
-  <div class="hud a"><div class="who">PLAYER 1</div><div class="nm" id="nameA"></div><div class="pills" id="typeA"></div><div class="hpbar"><i id="hpA"></i></div><div class="hptxt"><span id="hpTextA"></span><span class="pips" id="pipsA"></span></div></div>
+  <div class="hud a"><div class="who" id="whoA">PLAYER 1</div><div class="nm" id="nameA"></div><div class="pills" id="typeA"></div><div class="hpbar"><i id="hpA"></i></div><div class="hptxt"><span id="hpTextA"></span><span class="pips" id="pipsA"></span></div></div>
   <div class="flash" id="flash"></div>
   <div class="fx" id="fx"></div>
  </div>
@@ -194,7 +225,13 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
   <button id="exitBtn" class="icon-btn" aria-label="Exit battle"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
  </div>
 </section>
+<!-- ONLINE -->
+<section id="online" class="hidden">
+ <header class="nav"><div class="bar"><button id="onBack" class="btn tint sm">‹ Local</button><h1 style="font-size:22px">Online</h1><button id="onRefresh" class="icon-btn" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button></div></header>
+ <div class="opad" id="onBody"></div>
+</section>
 </div>
+<div id="toast" class="toast hidden" role="status"></div>
 
 <!-- overlays -->
 <div id="handoff" class="overlay center hidden"><div class="sheet card-like"><div class="lock">🔒</div><h2>Pass the device</h2><button class="btn primary" id="readyP2" style="width:100%;margin-top:8px">I'm Player 2</button></div></div>
@@ -258,7 +295,7 @@ const pill=t=>`<span class="pill" style="background:${tc[t][0]};color:${tc[t][1]
 const fxMap={Fire:["🔥",1],Water:["💧",1],Electric:["⚡",1],Grass:["🍃",1],Ice:["❄️",1],Poison:["☠️",1],Psychic:["🌀",1],Ghost:["👻",1],Dragon:["🐲",1],Flying:["💨",1],Normal:["💥",0],Fighting:["👊",0],Ground:["🪨",0],Rock:["🪨",0],Bug:["🐛",0]};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch{}};
-const teams=[[],[]];let active=0,combat=null,logs=[],auto=false,busy=false,typeFilter=null,favOnly=false;
+const teams=[[],[]];let draftMode="local",active=0,combat=null,logs=[],auto=false,busy=false,typeFilter=null,favOnly=false;
 const $=id=>document.getElementById(id);
 function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
@@ -314,12 +351,14 @@ function renderDock(){
  $("slots").innerHTML=Array.from({length:6},(_,i)=>mine[i]?`<button class="slot filled" data-rmt="${esc(mine[i])}" aria-label="Remove ${esc(mine[i])}"><img src="${art(mine[i])}" alt=""><span class="x">✕</span></button>`:`<div class="slot"></div>`).join("");
  const full=mine.length===6,left=6-mine.length;
  const cta=$("cta");cta.disabled=!full;
- cta.textContent=full?(active===0?"Pass to Player 2":"Start battle ⚔"):`Pick ${left} more`;
- $("startTop").classList.toggle("hidden",!(active===1&&full));$("h1a").style.display=(active===1&&full)?"none":"";
+ const ol=draftMode==="online";
+ cta.textContent=full?(ol?"Save online team":active===0?"Pass to Player 2":"Start battle ⚔"):`Pick ${left} more`;
+ $("startTop").classList.toggle("hidden",ol||!(active===1&&full));$("h1a").style.display=(!ol&&active===1&&full)?"none":"";
+ $("playerSeg").classList.toggle("hidden",ol);$("editBar").classList.toggle("hidden",!ol);$("onlineBtn").classList.toggle("hidden",ol);
  $("clearTeam").disabled=!mine.length;$("clearTeam").style.opacity=mine.length?1:.45;
 }
 $("slots").addEventListener("click",e=>{const b=e.target.closest("[data-rmt]");if(b)removePick(b.dataset.rmt)});
-$("cta").onclick=()=>{if(teams[active].length!==6)return;if(active===0)$("handoff").classList.remove("hidden");else startBattle()};
+$("cta").onclick=()=>{if(teams[active].length!==6)return;if(draftMode==="online"){saveOnlineTeam();return}if(active===0)$("handoff").classList.remove("hidden");else startBattle()};
 $("startTop").onclick=()=>startBattle();
 $("clearTeam").onclick=()=>{teams[active]=[];syncSelection();renderDock();};
 $("readyP2").onclick=()=>{$("handoff").classList.add("hidden");active=1;$("search").value="";favOnly=false;typeFilter=null;buildChips();buildGrid();renderDock();renderTeamsSheet();window.scrollTo({top:0})};
@@ -349,25 +388,53 @@ $("logBtn").onclick=()=>$("logSheet").classList.remove("hidden");
 $("logClose").onclick=()=>$("logSheet").classList.add("hidden");
 $("logSheet").addEventListener("click",e=>{if(e.target.id==="logSheet")$("logSheet").classList.add("hidden")});
 
-/* ---------- Battle setup ---------- */
+/* ---------- Battle engine (seeded, replayable) ---------- */
+const APP_VERSION="2.0";
 function baseStats(n){const k=id(n);return {max:92+(k*13%45),atk:43+(k*19%58),speed:38+(k*23%60)}}
-function show(screen){$("draft").classList.toggle("hidden",screen!=="draft");$("battle").classList.toggle("hidden",screen!=="battle");window.scrollTo({top:0})}
-function startBattle(){
- if(teams[0].length!==6||teams[1].length!==6)return;
- stopAuto();busy=false;show("battle");
- $("resultModal").classList.add("hidden");$("resChipWrap").classList.add("hidden");$("fx").innerHTML="";$("flash").textContent="";$("battleMessage").textContent="The battle begins!";
- combat={members:[teams[0].map(n=>({name:n,...baseStats(n)})),teams[1].map(n=>({name:n,...baseStats(n)}))],idx:[0,0],turn:0,finished:false};
- combat.members.forEach(t=>t.forEach(p=>p.hp=p.max));logs=[];$("log").innerHTML="";
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const newSeed=()=>{try{return crypto.getRandomValues(new Uint32Array(1))[0]}catch{return Math.floor(Math.random()*4294967296)}};
+const mkMembers=team=>team.map(n=>{const b=baseStats(n);return{name:n,...b,hp:b.max}});
+// Runs a whole battle instantly. The same teams + seed always give the same fight.
+function simulate(teamA,teamB,seed){
+ const rng=mulberry32(seed>>>0),m=[mkMembers(teamA),mkMembers(teamB)],idx=[0,0],steps=[];
+ const alive=s=>m[s].filter(p=>p.hp>0).length;
+ const first=rng()<.5?0:1;let turn=first;
+ while(alive(0)&&alive(1)&&steps.length<800){
+  const att=m[turn][idx[turn]],def=m[1-turn][idx[1-turn]],at=types(att.name);
+  const moveType=at[Math.floor(rng()*at.length)];
+  const mult=multiplier(moveType,def.name),stab=at.includes(moveType)?1.5:1,crit=rng()<.1;
+  const raw=att.atk*(.19+rng()*.11),damage=mult===0?0:Math.max(1,Math.round(raw*mult*stab*(crit?1.5:1)));
+  def.hp=Math.max(0,def.hp-damage);
+  const st={side:turn,moveType,mult,stab,crit,damage,ko:def.hp<=0};steps.push(st);
+  if(st.ko){idx[1-turn]++;if(!alive(1-turn))break;turn=rng()<.5?0:1;st.nextFirst=turn}
+  else turn=1-turn;
+ }
+ const c0=alive(0),c1=alive(1);
+ let winner=c0===c1?-1:c0>c1?0:1;
+ if(c0&&c1){const h=s=>m[s].reduce((t,p)=>t+p.hp,0);winner=h(0)===h(1)?-1:h(0)>h(1)?0:1}
+ return{first,steps,winner,survivors:[c0,c1]};
+}
+
+/* ---------- Battle screen ---------- */
+function show(screen){["draft","battle","online"].forEach(x=>$(x).classList.toggle("hidden",screen!==x));window.scrollTo({top:0})}
+// opts: {teams:[a,b], seed, names:[n0,n1], mode:'local'|'online'|'replay', opp}
+function startBattle(opts){
+ opts=opts||{teams:[[...teams[0]],[...teams[1]]],seed:newSeed(),names:["Player 1","Player 2"],mode:"local"};
+ if(opts.teams[0].length!==6||opts.teams[1].length!==6)return;
+ stopAuto();busy=false;show("battle");$("toast").classList.add("hidden");
+ $("resultModal").classList.add("hidden");$("resChipWrap").classList.add("hidden");$("fx").innerHTML="";$("flash").textContent="";$("battleMessage").textContent=opts.mode==="replay"?"Replay":"The battle begins!";
+ const sim=simulate(opts.teams[0],opts.teams[1],opts.seed);
+ combat={...opts,sim,ptr:0,members:[mkMembers(opts.teams[0]),mkMembers(opts.teams[1])],idx:[0,0],finished:false};
+ $("whoA").textContent=opts.names[0].toUpperCase();$("whoB").textContent=opts.names[1].toUpperCase();
+ logs=[];$("log").innerHTML="";
  log("The battle starts! Each Pokémon keeps its remaining HP after defeating an opponent. The first attacker is randomized for every new matchup.");
- beginMatch([0,1]);
+ beginMatch([0,1],sim.first);
 }
 function aliveCount(side){return combat.members[side].filter(p=>p.hp>0).length}
-function current(side){return combat.members[side][combat.idx[side]]}
+function current(side){return combat.members[side][Math.min(combat.idx[side],5)]}
 const stage=side=>$(side===0?"stageA":"stageB");
-function beginMatch(entering){
- if(aliveCount(0)===0||aliveCount(1)===0){finish();return}
- const order=Math.random()<.5?0:1;combat.turn=order;
- log(`Next matchup: ${current(0).name} vs ${current(1).name}. ${order===0?"Player 1":"Player 2"} attacks first.`);
+function beginMatch(entering,order){
+ log(`Next matchup: ${current(0).name} vs ${current(1).name}. ${combat.names[order]} attacks first.`);
  renderBattle(entering);
 }
 function setHp(side){
@@ -426,16 +493,14 @@ function popFlash(txt){
  if(txt)f.animate([{transform:"scale(.4)",opacity:0},{transform:"scale(1.3)",opacity:1,offset:.35},{transform:"scale(1)",opacity:1,offset:.8},{opacity:0}],{duration:620,easing:"ease-out"}).finished.then(()=>{if($("flash").textContent===txt)$("flash").textContent=""}).catch(()=>{});
 }
 
-/* ---------- Battle ---------- */
+/* ---------- Battle playback ---------- */
 async function attack(){
  if(!combat||combat.finished||busy)return;
- if(aliveCount(0)===0||aliveCount(1)===0){finish();return}
+ const st=combat.sim.steps[combat.ptr];if(!st){finish();return}
  busy=true;
  try{
-  const side=combat.turn,att=current(side),def=current(1-side);
-  const moveType=types(att.name)[Math.floor(Math.random()*types(att.name).length)];
-  const mult=multiplier(moveType,def.name),stab=types(att.name).includes(moveType)?1.5:1,crit=Math.random()<.1;
-  const raw=att.atk*(.19+Math.random()*.11),damage=mult===0?0:Math.max(1,Math.round(raw*mult*stab*(crit?1.5:1)));
+  combat.ptr++;
+  const side=st.side,att=current(side),def=current(1-side),{moveType,mult,stab,crit,damage}=st;
   const effectiveness=mult===0?"It has no effect":mult>=2?"Super effective!":mult>0&&mult<1?"Not very effective…":"";
   $("battleMessage").textContent=`${att.name} used a ${moveType}-type attack on ${def.name}!`;
   popFlash("");
@@ -444,11 +509,11 @@ async function attack(){
   const lunge=aS.animate([{transform:"translate(0,0) scale(1)"},{transform:`translate(${-vx*.07}px,${-vy*.07}px) scale(1.03)`,offset:.28},{transform:`translate(${vx*k}px,${vy*k}px) scale(1.1)`,offset:.58},{transform:"translate(0,0) scale(1)"}],{duration:220,easing:"ease-in-out"});
   await sleep(80);
   if(ranged)await projectile(emoji,from,to,5);else await sleep(40);
-  const effects=[burst(emoji,to,mult>=2||crit?14:9)];
+  burst(emoji,to,mult>=2||crit?14:9);
   if(moveType==="Ground"||moveType==="Rock"||crit||mult>=2)shakeArena(crit||mult>=2);
-  if(mult===0)effects.push(floatText("No effect",to,"weak"));
+  if(mult===0)floatText("No effect",to,"weak");
   else{
-   effects.push(floatText("-"+damage,to,crit?"crit":mult>=2?"super":mult<1?"weak":""));
+   floatText("-"+damage,to,crit?"crit":mult>=2?"super":mult<1?"weak":"");
    buzz(crit||mult>=2?40:15);
    dS.animate([{transform:"translateX(0)",filter:"brightness(1)"},{transform:"translateX(-14px)",filter:"brightness(2.4)",offset:.2},{transform:"translateX(11px)",filter:"brightness(1)",offset:.45},{transform:"translateX(-6px)",offset:.7},{transform:"translateX(0)",filter:"brightness(1)"}],{duration:240});
   }
@@ -456,34 +521,36 @@ async function attack(){
   popFlash(mult>=2?"SUPER EFFECTIVE!":mult===0?"NO EFFECT":mult<1?"RESISTED":crit?"CRITICAL HIT!":"");
   log(`${att.name} used a ${moveType}-type attack on ${def.name} (${types(def.name).join("/")}) for ${damage} damage${stab>1?" (STAB bonus)":""}. ${effectiveness}${crit?" Critical hit!":""}`);
   await Promise.all([lunge.finished.catch(()=>{}),sleep(120)]);
-  if(def.hp<=0){
+  if(st.ko){
    log(`${def.name} is knocked out. ${att.name} remains in the arena with ${Math.ceil(att.hp)}/${att.max} HP!`);
    $("battleMessage").textContent=`${def.name} fainted!`;buzz(60);
    await dS.animate([{transform:"translateY(0) rotate(0deg)",opacity:1},{transform:`translateY(46px) rotate(${side===0?18:-18}deg) scale(.8)`,opacity:0}],{duration:300,easing:"ease-in",fill:"forwards"}).finished.catch(()=>{});
    combat.idx[1-side]++;
    renderPips(0);renderPips(1);
    await sleep(80);
-   if(aliveCount(1-side)===0){finish();return}
-   beginMatch([1-side]);
-   return;
+   if(st.nextFirst===undefined){finish();return}
+   beginMatch([1-side],st.nextFirst);
   }
-  combat.turn=1-side;
+  if(combat.ptr>=combat.sim.steps.length)finish();
  }finally{busy=false}
 }
 function teamHtml(side){
  return `<div class="tgrid">${combat.members[side].map(p=>`<div class="tm ${p.hp>0?"alive":"ko"}"><img src="${art(p.name)}" alt=""><span>${esc(p.name)}</span><small>${p.hp>0?Math.ceil(p.hp)+"/"+p.max+" HP":"Fainted"}</small></div>`).join("")}</div>`;
 }
 function finish(){
+ if(combat.finished)return;
  stopAuto();combat.finished=true;
- const c0=aliveCount(0),c1=aliveCount(1),winner=c0===c1?-1:c0>c1?0:1;
- const title=winner<0?"It's a draw!":`Player ${winner+1} wins!`;
- const sub=`Survivors — Player 1: ${c0} · Player 2: ${c1}`;
+ const N=combat.names,winner=combat.sim.winner,c0=aliveCount(0),c1=aliveCount(1);
+ const title=winner<0?"It's a draw!":`${N[winner]} ${N[winner]==="You"?"win":"wins"}!`;
  $("battleMessage").textContent=title;$("flash").textContent="";
- log(winner<0?"Both teams were eliminated at the same time — draw!":`Player ${winner+1} wins with ${winner===0?c0:c1} Pokémon still standing!`);
- $("resTitle").textContent=title;$("resSub").textContent=sub;
+ log(winner<0?"It's a draw!":`${N[winner]} ${N[winner]==="You"?"win":"wins"} with ${winner===0?c0:c1} Pokémon still standing!`);
+ $("resTitle").textContent=(combat.mode==="replay"?"Replay · ":"")+title;$("resSub").textContent=`Survivors — ${N[0]}: ${c0} · ${N[1]}: ${c1}`;
  $("resTeams").innerHTML=winner<0
-  ?`<div class="rsec"><h3>Player 1</h3>${teamHtml(0)}</div><div class="rsec"><h3>Player 2</h3>${teamHtml(1)}</div>`
-  :`<div class="rsec win"><h3>🏆 Player ${winner+1} · Winning team</h3>${teamHtml(winner)}</div><div class="rsec lose"><h3>Player ${2-winner} · Losing team</h3>${teamHtml(1-winner)}</div>`;
+  ?`<div class="rsec"><h3>${esc(N[0])}</h3>${teamHtml(0)}</div><div class="rsec"><h3>${esc(N[1])}</h3>${teamHtml(1)}</div>`
+  :`<div class="rsec win"><h3>🏆 ${esc(N[winner])} · Winning team</h3>${teamHtml(winner)}</div><div class="rsec lose"><h3>${esc(N[1-winner])} · Losing team</h3>${teamHtml(1-winner)}</div>`;
+ const m=combat.mode;
+ $("resAgain").textContent=m==="local"?"New teams":"Back to group";
+ $("resRematch").textContent=m==="local"?"Rematch":m==="online"?"Battle again":"Watch again";
  buzz([40,60,40]);
  setTimeout(()=>{if(combat&&combat.finished){$("resultModal").classList.remove("hidden");$("resChipWrap").classList.remove("hidden")}},300);
 }
@@ -499,10 +566,158 @@ function reset(){
  $("resultModal").classList.add("hidden");$("resChipWrap").classList.add("hidden");$("fx").innerHTML="";
  $("search").value="";favOnly=false;typeFilter=null;buildChips();show("draft");buildGrid();renderDock();
 }
-function rematch(){$("resultModal").classList.add("hidden");startBattle();}
-$("resAgain").onclick=reset;$("resRematch").onclick=rematch;
+function leaveBattle(){
+ const m=combat?combat.mode:"local";
+ stopAuto();$("resultModal").classList.add("hidden");$("resChipWrap").classList.add("hidden");$("fx").innerHTML="";
+ if(m==="local")reset();else{combat=null;openOnline()}
+}
+function again(){
+ const c=combat;$("resultModal").classList.add("hidden");
+ if(c.mode==="local")startBattle({...c,seed:newSeed()});
+ else if(c.mode==="replay")startBattle({teams:c.teams,seed:c.seed,names:c.names,mode:"replay"});
+ else battleFriend(c.opp.id);
+}
+$("resAgain").onclick=leaveBattle;$("resRematch").onclick=again;
 $("resClose").onclick=()=>$("resultModal").classList.add("hidden");$("showResult").onclick=()=>$("resultModal").classList.remove("hidden");
 $("resultModal").addEventListener("click",e=>{if(e.target.id==="resultModal")$("resultModal").classList.add("hidden")});
-$("exitBtn").onclick=()=>{if(!combat||combat.finished||confirm("Leave this battle and start over?"))reset();};
+$("exitBtn").onclick=()=>{
+ if(!combat||combat.finished||combat.mode==="replay"){leaveBattle();return}
+ if(confirm(combat.mode==="online"?"Leave this battle? The result is already saved.":"Leave this battle and start over?"))leaveBattle();
+};
+
+/* ---------- Toast ---------- */
+let toastT;
+function toast(msg,bad){const t=$("toast");t.textContent=msg;t.classList.toggle("bad",!!bad);t.classList.remove("hidden");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add("hidden"),3200)}
+
+/* ---------- Online: server ---------- */
+const CFG=window.SHOWDOWN_CONFIG||{};
+const onlineReady=()=>!!(CFG.supabaseUrl&&CFG.supabaseKey);
+async function rpc(fn,args){
+ const h={"Content-Type":"application/json",apikey:CFG.supabaseKey};
+ if(/^eyJ/.test(CFG.supabaseKey))h.Authorization="Bearer "+CFG.supabaseKey;
+ let r;
+ try{r=await fetch(CFG.supabaseUrl.replace(/\/+$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:h,body:JSON.stringify(args)})}
+ catch{throw new Error("Can't reach the server. Check your internet connection.")}
+ const txt=await r.text();let d=null;try{d=txt?JSON.parse(txt):null}catch{}
+ if(!r.ok)throw new Error(d&&d.message?d.message:r.status>=500?"The server is having trouble. Try again in a minute.":`Server error (${r.status})`);
+ return d;
+}
+const secret=()=>{let s=read("ks_device",null);if(!s){const a=new Uint8Array(24);crypto.getRandomValues(a);s=[...a].map(b=>b.toString(16).padStart(2,"0")).join("");write("ks_device",s)}return s};
+let me=read("ks_online",null),gstate=read("ks_online_state",null),onTab="join",onLoading=false,onError="";
+const myRow=()=>gstate&&me?gstate.players.find(p=>p.id===me.player_id):null;
+const validTeam=t=>Array.isArray(t)&&t.length===6&&t.every(n=>pokemon.includes(n));
+async function refreshOnline(quiet){
+ if(!me||!onlineReady())return;
+ onLoading=true;if(!quiet)renderOnline();
+ try{gstate=await rpc("ps_group_state",{p_player_id:me.player_id,p_secret:secret()});write("ks_online_state",gstate);onError=""}
+ catch(e){onError=e.message;if(/not in this group/.test(e.message)){me=null;gstate=null;write("ks_online",null);write("ks_online_state",null)}}
+ onLoading=false;renderOnline();
+}
+function openOnline(){show("online");renderOnline();refreshOnline(true)}
+
+/* ---------- Online: screens ---------- */
+const minis=(t,cls="")=>`<div class="minis ${cls}">${(t||[]).map(n=>`<img src="${art(n)}" alt="${esc(n)}" title="${esc(n)}">`).join("")}</div>`;
+function ago(ts){const s=(Date.now()-new Date(ts).getTime())/1000;if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";return Math.floor(s/86400)+"d ago"}
+function renderOnline(){
+ const b=$("onBody");$("onRefresh").classList.toggle("invis",!me);$("onRefresh").classList.toggle("spin",onLoading);
+ if(!onlineReady()){b.innerHTML=`<div class="ocard center"><div class="big">🌐</div><h2>Online play isn't set up yet</h2><p class="sub">This copy of the app hasn't been connected to an online group server.</p></div>`;return}
+ if(!me){
+  b.innerHTML=`<div class="ocard"><div class="big" style="text-align:center">🌐</div><h2 style="text-align:center">Battle your friends</h2><p class="sub" style="text-align:center;margin-top:0">Join your friends' group with their invite code, or start a new one.</p>
+  <div class="seg" id="onSeg" style="margin:16px 0"><div data-t="join" class="${onTab==="join"?"on":""}">Join a group</div><div data-t="create" class="${onTab==="create"?"on":""}">Create a group</div></div>
+  <label class="lbl">Your name</label><input id="onName" class="field" maxlength="20" placeholder="e.g. Krista" autocomplete="off" value="${esc(read("ks_myname",""))}">
+  ${onTab==="join"?`<label class="lbl">Invite code</label><input id="onCode" class="field mono" maxlength="8" placeholder="ABC123" autocomplete="off" autocapitalize="characters">`:`<label class="lbl">Group name</label><input id="onGroup" class="field" maxlength="20" placeholder="e.g. Showdown crew" autocomplete="off">`}
+  <button id="onGo" class="btn primary" style="width:100%;margin-top:16px">${onTab==="join"?"Join group":"Create group"}</button>
+  ${onError?`<p class="err">${esc(onError)}</p>`:""}</div>`;
+  $("onSeg").onclick=e=>{const d=e.target.closest("[data-t]");if(d){onTab=d.dataset.t;onError="";renderOnline()}};
+  $("onGo").onclick=joinOrCreate;
+  return;
+ }
+ const g=gstate||{group:{name:me.group_name,code:me.code},players:[],battles:[]},mine=myRow(),myTeam=mine&&validTeam(mine.team)?mine.team:null;
+ const friends=g.players.map((p,i)=>{
+  const isMe=p.id===me.player_id,ok=validTeam(p.team),old=p.app_version&&p.app_version!==APP_VERSION;
+  return `<div class="frow"><div class="rank">${i+1}</div><div class="fmain"><div class="fname">${esc(p.name)}${isMe?' <span class="tag">You</span>':""}${old&&!isMe?' <span class="tag warn">Older app</span>':""}</div><div class="wl">${p.wins}W · ${p.losses}L${p.draws?` · ${p.draws}D`:""}</div>${ok?minis(p.team):`<div class="wl">No team yet</div>`}</div>${isMe?"":`<button class="btn primary sm" data-fight="${p.id}" ${ok&&myTeam?"":"disabled"}>Battle</button>`}</div>`}).join("");
+ const battles=g.battles.slice(0,20).map(x=>{
+  const w=x.winner===0?x.challenger_name:x.defender_name,l=x.winner===0?x.defender_name:x.challenger_name;
+  const line=x.winner<0?`<b>${esc(x.challenger_name)}</b> and <b>${esc(x.defender_name)}</b> drew`:`<b>${esc(w)}</b> beat <b>${esc(l)}</b>`;
+  return `<div class="bat"><div class="fmain">${line}<div class="wl">${x.winner<0?"":x.survivors+" left · "}${ago(x.created_at)}</div></div><button class="btn tint sm" data-replay="${x.id}">Replay</button></div>`}).join("");
+ b.innerHTML=`
+ <div class="ocard"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="lbl" style="margin:0">Group</div><h2 style="margin:2px 0 0">${esc(g.group.name)}</h2></div><button id="onShare" class="btn tint sm">Share code</button></div>
+  <div class="codebox"><span class="lbl" style="margin:0">Invite code</span><span class="code">${esc(g.group.code)}</span></div></div>
+ <div class="ocard"><div class="row" style="justify-content:space-between"><h3>Your team</h3><button id="onEdit" class="btn ${myTeam?"tint":"primary"} sm">${myTeam?"Change":"Set your team"}</button></div>
+  ${myTeam?minis(myTeam,"lg"):`<p class="sub" style="margin:4px 0 0">Pick the 6 Pokémon your friends will battle against. You also fight with this team.</p>`}</div>
+ <div class="ocard"><h3>Leaderboard</h3>${friends||'<p class="sub">Nobody here yet.</p>'}${g.players.length<2?`<p class="sub">Share the invite code so friends can join.</p>`:""}</div>
+ <div class="ocard"><h3>Recent battles</h3>${battles||'<p class="sub" style="margin:0">No battles yet.</p>'}</div>
+ ${onError?`<p class="err">${esc(onError)}</p>`:""}
+ <p class="sub" style="text-align:center">Signed in as <b>${esc(me.player_name)}</b> · <button id="onLeave" class="linkbtn">Leave group</button></p>`;
+ $("onShare").onclick=()=>shareCode(g.group);
+ $("onEdit").onclick=editOnlineTeam;
+ $("onLeave").onclick=leaveGroup;
+ b.querySelectorAll("[data-fight]").forEach(x=>x.onclick=()=>battleFriend(x.dataset.fight));
+ b.querySelectorAll("[data-replay]").forEach(x=>x.onclick=()=>replay(+x.dataset.replay));
+}
+async function joinOrCreate(){
+ const name=$("onName").value.trim();if(!name){onError="Enter your name";renderOnline();return}
+ write("ks_myname",name);
+ const btn=$("onGo");btn.disabled=true;btn.textContent="Connecting…";
+ try{
+  const r=onTab==="join"
+   ?await rpc("ps_join_group",{p_code:$("onCode").value.trim(),p_player_name:name,p_secret:secret()})
+   :await rpc("ps_create_group",{p_group_name:$("onGroup").value.trim(),p_player_name:name,p_secret:secret()});
+  me=r;write("ks_online",me);onError="";gstate=null;
+  await refreshOnline();
+  if(!myRow()||!validTeam(myRow().team))toast(onTab==="create"?"Group created! Now set your team.":"You're in! Now set your team.");
+ }catch(e){onError=e.message;renderOnline()}
+}
+async function shareCode(g){
+ const text=`Join my Pokémon Showdown group "${g.name}" — invite code: ${g.code}`;
+ try{if(navigator.share){await navigator.share({text});return}}catch{return}
+ try{await navigator.clipboard.writeText(g.code);toast("Invite code copied")}catch{toast("Invite code: "+g.code)}
+}
+async function leaveGroup(){
+ if(!confirm("Leave this group? Your wins and losses will be removed."))return;
+ try{await rpc("ps_leave_group",{p_player_id:me.player_id,p_secret:secret()})}catch(e){toast(e.message,true);return}
+ me=null;gstate=null;write("ks_online",null);write("ks_online_state",null);renderOnline();
+}
+
+/* ---------- Online: editing my team (reuses the draft screen) ---------- */
+let stash=null;
+function editOnlineTeam(){
+ stash={teams:[[...teams[0]],[...teams[1]]],active};
+ draftMode="online";active=0;const mine=myRow();teams[0]=mine&&validTeam(mine.team)?[...mine.team]:[];teams[1]=[];
+ $("search").value="";favOnly=false;typeFilter=null;buildChips();show("draft");buildGrid();renderDock();
+}
+function exitOnlineEdit(){
+ draftMode="local";if(stash){teams[0]=stash.teams[0];teams[1]=stash.teams[1];active=stash.active;stash=null}
+ buildGrid();renderDock();openOnline();
+}
+async function saveOnlineTeam(){
+ const t=[...teams[0]];if(t.length!==6)return;
+ const btn=$("cta");btn.disabled=true;btn.textContent="Saving…";
+ try{await rpc("ps_set_team",{p_player_id:me.player_id,p_secret:secret(),p_team:t,p_version:APP_VERSION});toast("Team saved — friends can battle it now");exitOnlineEdit()}
+ catch(e){toast(e.message,true);renderDock()}
+}
+
+/* ---------- Online: battles ---------- */
+async function battleFriend(oppId){
+ const opp=gstate&&gstate.players.find(p=>p.id===oppId),mine=myRow();
+ if(!opp||!mine||!validTeam(opp.team)||!validTeam(mine.team))return;
+ const seed=newSeed(),sim=simulate(mine.team,opp.team,seed);
+ const btns=document.querySelectorAll("[data-fight]");btns.forEach(b=>b.disabled=true);
+ try{await rpc("ps_record_battle",{p_player_id:me.player_id,p_secret:secret(),p_opponent_id:opp.id,p_my_team:mine.team,p_opp_team:opp.team,p_seed:seed,p_winner:sim.winner,p_survivors:sim.winner<0?0:sim.survivors[sim.winner],p_version:APP_VERSION})}
+ catch(e){toast(e.message,true);btns.forEach(b=>b.disabled=false);if(!$("battle").classList.contains("hidden"))leaveBattle();return}
+ startBattle({teams:[mine.team,opp.team],seed,names:["You",opp.name],mode:"online",opp});
+ refreshOnline(true);
+}
+function replay(bid){
+ const x=gstate&&gstate.battles.find(b=>b.id===bid);if(!x)return;
+ if(!validTeam(x.challenger_team)||!validTeam(x.defender_team)){toast("This battle can't be replayed",true);return}
+ if(x.app_version&&x.app_version!==APP_VERSION)toast("Recorded on a different app version — the replay may differ");
+ const youC=me&&x.challenger_id===me.player_id,youD=me&&x.defender_id===me.player_id;
+ startBattle({teams:[x.challenger_team,x.defender_team],seed:Number(x.seed),names:[youC?"You":x.challenger_name,youD?"You":x.defender_name],mode:"replay"});
+}
+$("onlineBtn").onclick=openOnline;
+$("onBack").onclick=()=>show("draft");
+$("onRefresh").onclick=()=>refreshOnline();
+$("editBack").onclick=exitOnlineEdit;
 buildChips();buildGrid();renderDock();
 </script></body></html>
