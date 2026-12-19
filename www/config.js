@@ -1,11 +1,10 @@
-// Online play server (Firebase). Paste your web app's config from
-// Firebase console → Project settings → General → Your apps → SDK setup and configuration → Config.
+// Online play server (Firebase project "pokemonshowdown-3e934").
 // These values are meant to be public; the Firestore security rules protect the data.
 window.SHOWDOWN_CONFIG = {
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    appId: ""
+    apiKey: "AIzaSyCBGVNy18Qad42JjMR0bwNyFyhxwFXTfIA",
+    authDomain: "pokemonshowdown-3e934.firebaseapp.com",
+    projectId: "pokemonshowdown-3e934",
+    appId: "1:415899383822:web:38d95402676fcfac6ea45f"
   }
 };
