@@ -1,19 +1,23 @@
 rules_version = '2';
-// Pokémon Showdown — Cloud Firestore security rules.
+// Pokémon Showdown — Cloud Firestore security rules (v4: challenge games).
 // Paste this into Firebase console → Firestore Database → Rules → Publish.
 //
 // - Every phone signs in anonymously, so each player has a private user id.
 // - A group's 6-letter invite code is the only way to find it (groups can't be listed).
-// - Only members of a group can see its players and battles.
-// - You can only change your own team, and a battle must use both players' saved teams.
+// - Only members of a group see its members list.
+// - A game is visible only to its two players.
+// - A lineup is written once and can never be changed. Until both lineups are locked in,
+//   only its owner can read it, so nobody can counter-pick.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function groupPath(code) { return /databases/$(database)/documents/groups/$(code); }
     function playerPath(code, uid) { return /databases/$(database)/documents/groups/$(code)/players/$(uid); }
+    function gamePath(code, gid) { return /databases/$(database)/documents/groups/$(code)/games/$(gid); }
     function isMember(code) { return signedIn() && exists(playerPath(code, request.auth.uid)); }
     function validName(n) { return n is string && n.size() >= 1 && n.size() <= 20; }
     function validTeam(t) { return t is list && t.size() == 6; }
+    function isPlayerIn(d) { return signedIn() && (request.auth.uid == d.a || request.auth.uid == d.b); }
 
     match /groups/{code} {
       allow get: if signedIn();
@@ -39,6 +43,7 @@ service cloud.firestore {
         allow update: if false;
       }
 
+      // Members list.
       match /players/{uid} {
         allow get: if signedIn() && uid == request.auth.uid;
         allow read: if isMember(code);
@@ -54,36 +59,68 @@ service cloud.firestore {
           && request.resource.data.updatedAt == request.time;
         allow update: if signedIn()
           && uid == request.auth.uid
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['team', 'appVersion', 'updatedAt'])
-          && validTeam(request.resource.data.team)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['appVersion', 'updatedAt'])
           && request.resource.data.appVersion is string
           && request.resource.data.updatedAt == request.time;
         allow delete: if signedIn() && uid == request.auth.uid;
       }
 
-      match /battles/{battleId} {
-        allow read: if isMember(code);
+      // A challenge between two members. a = challenger, b = opponent.
+      match /games/{gid} {
+        allow read: if isMember(code) && isPlayerIn(resource.data);
         allow create: if isMember(code)
-          && request.resource.data.keys().hasOnly(['challengerUid', 'defenderUid', 'challengerName', 'defenderName',
-               'challengerTeam', 'defenderTeam', 'seed', 'choices', 'turns', 'forfeit', 'winner', 'survivors', 'appVersion', 'createdAt'])
-          && request.resource.data.challengerUid == request.auth.uid
-          && request.resource.data.defenderUid != request.auth.uid
-          && exists(playerPath(code, request.resource.data.defenderUid))
-          && request.resource.data.challengerTeam == get(playerPath(code, request.auth.uid)).data.team
-          && request.resource.data.defenderTeam == get(playerPath(code, request.resource.data.defenderUid)).data.team
-          && validTeam(request.resource.data.challengerTeam)
-          && validTeam(request.resource.data.defenderTeam)
+          && request.resource.data.keys().hasOnly(['a', 'b', 'aName', 'bName', 'mode', 'status', 'seed', 'choices', 'turn',
+               'pa', 'pb', 'winner', 'survivors', 'forfeitBy', 'appVersion', 'createdAt', 'updatedAt'])
+          && request.resource.data.a == request.auth.uid
+          && request.resource.data.b is string
+          && request.resource.data.b != request.auth.uid
+          && exists(playerPath(code, request.resource.data.b))
+          && validName(request.resource.data.aName) && validName(request.resource.data.bName)
+          && request.resource.data.mode in ['turns', 'auto']
+          && request.resource.data.status == 'waiting'
           && request.resource.data.seed is int
+          && request.resource.data.choices == ''
+          && request.resource.data.turn == 0
+          && request.resource.data.pa == null && request.resource.data.pb == null
+          && request.resource.data.winner == null
+          && request.resource.data.forfeitBy == null
+          && request.resource.data.appVersion is string
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time
+          && existsAfter(/databases/$(database)/documents/groups/$(code)/games/$(gid)/lineups/$(request.auth.uid));
+        allow update: if isMember(code)
+          && isPlayerIn(resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'choices', 'turn', 'pa', 'pb', 'winner', 'survivors', 'forfeitBy', 'updatedAt'])
+          && request.resource.data.updatedAt == request.time
           && request.resource.data.choices is string
+          && request.resource.data.choices.size() >= resource.data.choices.size()
           && request.resource.data.choices.size() <= 2000
-          && request.resource.data.turns is int
-          && request.resource.data.forfeit is bool
-          && request.resource.data.winner in [-1, 0, 1]
-          && request.resource.data.survivors is int
-          && validName(request.resource.data.challengerName)
-          && validName(request.resource.data.defenderName)
-          && request.resource.data.createdAt == request.time;
-        allow update, delete: if false;
+          && (
+            // opponent accepts (lineup locked in the same write) or declines
+            (resource.data.status == 'waiting' && request.auth.uid == resource.data.b
+              && (request.resource.data.status == 'declined'
+                  || (request.resource.data.status == 'active'
+                      && existsAfter(/databases/$(database)/documents/groups/$(code)/games/$(gid)/lineups/$(request.auth.uid)))))
+            // challenger cancels before it is accepted
+            || (resource.data.status == 'waiting' && request.auth.uid == resource.data.a && request.resource.data.status == 'cancelled')
+            // playing: picks, turns, result, forfeit
+            || (resource.data.status == 'active' && request.resource.data.status in ['active', 'done'])
+          );
+        allow delete: if false;
+
+        // Each player's locked lineup.
+        match /lineups/{uid} {
+          allow get: if signedIn() && (uid == request.auth.uid
+            || (isPlayerIn(get(gamePath(code, gid)).data) && get(gamePath(code, gid)).data.status in ['active', 'done']));
+          allow list: if false;
+          allow create: if isMember(code)
+            && uid == request.auth.uid
+            && isPlayerIn(getAfter(gamePath(code, gid)).data)
+            && (!exists(gamePath(code, gid)) || get(gamePath(code, gid)).data.status == 'waiting')
+            && request.resource.data.keys().hasOnly(['team'])
+            && validTeam(request.resource.data.team);
+          allow update, delete: if false;
+        }
       }
     }
   }

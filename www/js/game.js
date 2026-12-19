@@ -1,5 +1,5 @@
 /* Pokémon Showdown — UI. Data: window.DEX (data/pokedex.js). Rules: window.Engine (js/engine.js). */
-const APP_VERSION = "3.0"; // bump when battle rules change: replays need the same version
+const APP_VERSION = "4.0"; // bump when battle rules change: replays need the same version
 const E = Engine(DEX); // for info screens; each battle gets its own seeded engines
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
 const newSeed = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0] } catch { return Math.floor(Math.random() * 4294967296) } };
@@ -83,7 +83,7 @@ function renderDock() {
   const full = mine.length === 6, left = 6 - mine.length;
   const cta = $("cta"); cta.disabled = !full;
   const ol = draftMode === "online";
-  cta.textContent = full ? (ol ? "Save online team" : active === 0 ? "Pass to Player 2" : "Start battle ⚔") : `Pick ${left} more`;
+  cta.textContent = full ? (ol ? (window.onlineCtaText || "Lock in lineup") : active === 0 ? "Pass to Player 2" : "Start battle ⚔") : `Pick ${left} more`;
   $("startTop").classList.toggle("hidden", ol || !(active === 1 && full)); $("h1a").style.display = (!ol && active === 1 && full) ? "none" : "";
   $("playerSeg").classList.toggle("hidden", ol); $("editBar").classList.toggle("hidden", !ol); $("onlineBtn").classList.toggle("hidden", ol);
   $("clearTeam").disabled = !mine.length; $("clearTeam").style.opacity = mine.length ? 1 : .45;
@@ -155,28 +155,35 @@ $("logSheet").addEventListener("click", e => { if (e.target.id === "logSheet") $
 
 /* ---------- Battle ---------- */
 let bs = null, picks = [null, null], picker = 0, busy = false, auto = false, logs = [], view = null;
-let BE = E, AIE = E, game = null; // game: {mode:'local'|'online'|'replay', names, seed, teams, choices:'', opp, recorded}
+let BE = E, AIE = E, game = null, flip = 0; // game: {mode:'local'|'turns'|'replay', names, seed, teams, mySide, ...}; flip puts your side at the bottom
 function show(screen) { ["draft", "battle", "online"].forEach(x => $(x).classList.toggle("hidden", screen !== x)); window.scrollTo({ top: 0 }) }
-const K = s => s === 0 ? "A" : "B";
+const K = s => (s ^ flip) === 0 ? "A" : "B";
 const stage = side => $("stage" + K(side));
 const cur = (snap, s) => snap[s].team[snap[s].idx];
 
-// opts: {teams:[a,b], seed, names:[n0,n1], mode:'local'|'online'|'replay', opp, choices (replay only)}
+// opts: {teams:[a,b], seed, names:[n0,n1], mode:'local'|'turns'|'replay', choices (saved moves), mySide, ff (turns already watched), forfeitSide, winner, gid}
 function startBattle(opts) {
   opts = opts || { teams: [[...teams[0]], [...teams[1]]], seed: newSeed(), names: ["Player 1", "Player 2"], mode: "local" };
   if (opts.teams[0].length !== 6 || opts.teams[1].length !== 6) return;
-  stopAuto(); busy = false; show("battle"); $("toast").classList.add("hidden");
+  game = null; stopAuto(); busy = false; show("battle"); $("toast").classList.add("hidden");
+  flip = opts.mySide || 0;
   if (opts.mode === "replay") { auto = true; $("auto").classList.add("hidden"); $("pause").classList.remove("hidden"); }
   $("resultModal").classList.add("hidden"); $("resChipWrap").classList.add("hidden"); $("fx").innerHTML = ""; $("flash").textContent = "";
   // Same teams + seed + move choices always replay the same battle.
   BE = Engine(DEX, mulberry32(opts.seed)); AIE = Engine(DEX, mulberry32((opts.seed ^ 0x9E3779B9) >>> 0));
-  game = { ...opts, replayChoices: opts.mode === "replay" ? opts.choices || "" : null, choices: "", recorded: false };
-  $("whoA").textContent = opts.names[0].toUpperCase(); $("whoB").textContent = opts.names[1].toUpperCase();
+  game = { ...opts, replayChoices: opts.mode !== "local" ? opts.choices || "" : null, choices: "" };
+  $("who" + K(0)).textContent = opts.names[0].toUpperCase(); $("who" + K(1)).textContent = opts.names[1].toUpperCase();
+  $("auto").classList.toggle("hidden", opts.mode === "turns" || opts.mode === "replay"); $("pause").classList.toggle("hidden", opts.mode !== "replay");
+  $("forfeitBtn").classList.toggle("hidden", opts.mode !== "turns" || !!opts.done);
   stage(0).style.opacity = ""; stage(1).style.opacity = "";
   bs = BE.newBattle(opts.teams[0], opts.teams[1]); logs = []; $("log").innerHTML = "";
-  log(opts.mode === "replay" ? "Replay — the same teams, luck and moves as the original battle." : opts.mode === "online" ? `You pick your moves; the CPU plays ${opts.names[1]}'s team.` : "The battle starts! Each side picks a move every turn; the faster Pokémon strikes first. A winner stays in with the HP it has left.");
+  log(opts.mode === "replay" ? "Replay — the same teams, luck and moves as the original battle." : opts.mode === "turns" ? `Turn by turn vs ${opts.names[1 - flip]}. Pick a move whenever you open the game; the turn plays out once you've both picked.` : "The battle starts! Each side picks a move every turn; the faster Pokémon strikes first. A winner stays in with the HP it has left.");
+  // Skip ahead silently past turns already watched.
+  const ff = Math.min(opts.ff || 0, Math.floor(game.replayChoices ? game.replayChoices.length / 2 : 0));
+  for (let t = 0; t < ff && !bs.over; t++) BE.runTurn(bs, [+game.replayChoices[2 * t], +game.replayChoices[2 * t + 1]]);
+  if (ff) log(`Picked up at turn ${bs.turn}.`);
   view = snapNow(); renderBattle([0, 1]);
-  $("battleMessage").textContent = `${cur(view, 0).name} vs ${cur(view, 1).name}!`;
+  $("battleMessage").textContent = ff ? `Turn ${bs.turn}: ${cur(view, flip).name} vs ${cur(view, 1 - flip).name}` : `${cur(view, flip).name} vs ${cur(view, 1 - flip).name}!`;
   newTurn();
 }
 // Engine messages say "Player 1/2"; online and replays use names instead.
@@ -210,7 +217,7 @@ function renderBattle(entering = [], snap = view) {
     $("type" + key).innerHTML = p.types.map(pill).join("");
     if (entering.includes(side)) {
       stage(side).getAnimations().forEach(a => a.cancel());
-      const dx = side === 0 ? -130 : 130;
+      const dx = (side ^ flip) === 0 ? -130 : 130;
       stage(side).animate([{ transform: `translateX(${dx}%) scale(.6)`, opacity: 0 }, { transform: "translateX(0) scale(1.08)", opacity: 1, offset: .7 }, { transform: "translateX(0) scale(1)", opacity: 1 }], { duration: 320, easing: "ease-out" });
       const bar = $("hp" + key); bar.style.transition = "none"; setHp(side, snap); void bar.offsetWidth; bar.style.transition = "";
     } else setHp(side, snap);
@@ -223,18 +230,27 @@ function log(s) { logs.unshift(s); $("log").innerHTML = logs.slice(0, 80).map(x 
 function newTurn() {
   if (!bs || bs.over) return;
   picks = [null, null]; picker = 0;
+  if (game.mode === "turns") {
+    const t = bs.turn - 1, c = game.replayChoices, mine = game.mySide;
+    if (2 * t + 1 < c.length) { picks = [+c[2 * t], +c[2 * t + 1]]; resolveTurn(); return } // a turn you haven't watched yet
+    if (game.done) { finish(game.forfeitSide); return }
+    if (game.myPickSent) { lockPanel(`Waiting for ${game.names[1 - mine]} to pick a move…`); onlineWait(); return }
+    picker = mine;
+    if (BE.forced(bs, mine)) { submitTurnPick(0); return } // recharging / charging: nothing to choose
+    renderMoves(); return;
+  }
   if (game.mode === "replay") {
     const t = bs.turn - 1, c = game.replayChoices;
-    if (2 * t + 1 >= c.length) { finish(true); return }
+    if (2 * t + 1 >= c.length) { finish(game.forfeitSide); return }
     picks = [+c[2 * t], +c[2 * t + 1]];
     if (auto) resolveTurn(); else lockPanel("Replay paused — tap ▶ to continue");
     return;
   }
   for (const s of [0, 1]) if (BE.forced(bs, s)) picks[s] = -1;
-  if (game.mode === "online" && picks[1] === null) picks[1] = AIE.aiChoose(bs, 1); // the CPU plays your friend's team
   advancePicker();
 }
 function advancePicker() {
+  if (game.mode === "turns") { if (picks[picker] !== null) submitTurnPick(picks[picker]); return }
   while (picker < 2 && picks[picker] !== null) picker++;
   if (picker >= 2) { resolveTurn(); return }
   if (auto) { picks[picker] = AIE.aiChoose(bs, picker); advancePicker(); return }
@@ -256,7 +272,22 @@ function renderMoves() {
 function lockPanel(text) { if (bs) { $("pickWho").className = ""; $("pickWho").textContent = `TURN ${bs.turn}`; } $("moves").innerHTML = `<div class="mv wait">${esc(text)}</div>`; $("cpuPick").classList.add("hidden"); }
 $("moves").addEventListener("click", e => { const b = e.target.closest(".mv[data-i]"); if (!b || b.disabled || busy) return; buzz(8); picks[picker] = +b.dataset.i; advancePicker(); });
 $("cpuPick").onclick = () => { if (busy || !bs || bs.over || picker > 1) return; picks[picker] = AIE.aiChoose(bs, picker); advancePicker(); };
-$("infoBtn").onclick = () => { if (!bs) return; const s = picker > 1 ? 0 : picker; const me = BE.active(bs, s), foe = BE.active(bs, 1 - s); openInfo(me.name, { name: foe.name, types: foe.types }); };
+async function submitTurnPick(i) {
+  lockPanel("Sending your move…"); const turn = bs.turn;
+  try { const d = await onlineSubmitPick(game.gid, turn, game.mySide, i, game.teams, game.seed); applyGameDoc(d) }
+  catch (e) { toast(e.message, true); if (game && bs && bs.turn === turn) { picks = [null, null]; picker = game.mySide; renderMoves() } return }
+  if (game && !busy) newTurn();
+}
+// Takes the latest saved game and moves the battle on if there's something new.
+function applyGameDoc(d) {
+  if (!game || game.mode !== "turns" || !d || d.id !== game.gid) return false;
+  const before = game.replayChoices.length + (game.done ? 1 : 0) + (game.myPickSent ? .5 : 0);
+  game.replayChoices = d.choices; game.done = d.status === "done";
+  game.forfeitSide = d.forfeitBy ? (d.forfeitBy === d.a ? 0 : 1) : undefined; game.winner = d.winner;
+  game.myPickSent = (game.mySide === 0 ? d.pa : d.pb) != null && !game.done;
+  return game.replayChoices.length + (game.done ? 1 : 0) + (game.myPickSent ? .5 : 0) !== before;
+}
+$("infoBtn").onclick = () => { if (!bs) return; const s = game && game.mode !== "local" ? flip : picker > 1 ? 0 : picker; const me = BE.active(bs, s), foe = BE.active(bs, 1 - s); openInfo(me.name, { name: foe.name, types: foe.types }); };
 
 /* animation helpers */
 function center(el) { const a = $("arena").getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - a.left + r.width / 2, y: r.top - a.top + r.height / 2 } }
@@ -346,7 +377,7 @@ async function playEvent(e) {
       $("type" + K(side)).innerHTML = cur(e.snap, side).types.map(pill).join(""); await sleep(300); break;
     case "faint": {
       buzz(60); renderPips(side, e.snap);
-      await stage(side).animate([{ transform: "translateY(0) rotate(0deg)", opacity: 1 }, { transform: `translateY(46px) rotate(${side === 0 ? -18 : 18}deg) scale(.8)`, opacity: 0 }], { duration: 360, easing: "ease-in", fill: "forwards" }).finished.catch(() => { });
+      await stage(side).animate([{ transform: "translateY(0) rotate(0deg)", opacity: 1 }, { transform: `translateY(46px) rotate(${(side ^ flip) === 0 ? -18 : 18}deg) scale(.8)`, opacity: 0 }], { duration: 360, easing: "ease-in", fill: "forwards" }).finished.catch(() => { });
       break;
     }
     case "enter": stage(side).style.opacity = ""; renderBattle([side], e.snap); await sleep(380); break;
@@ -360,7 +391,7 @@ async function resolveTurn() {
   busy = true; lockPanel(auto ? "Auto battle…" : "…");
   try {
     const ch = picks.map(x => x < 0 ? 0 : x);
-    if (game.mode !== "replay") game.choices += ch.join("");
+    if (game.mode === "local") game.choices += ch.join("");
     const ev = BE.runTurn(bs, ch);
     for (const e of ev) {
       if (!bs) return;
@@ -372,6 +403,8 @@ async function resolveTurn() {
     // a Pokémon that lost its turn while flying/digging comes back into view
     [0, 1].forEach(s => { if (!bs.sides[s].team[bs.sides[s].idx].v.hidden) stage(s).getAnimations().forEach(a => a.cancel()) });
   } finally { busy = false }
+  if (!bs) return;
+  if (game.mode === "turns") onlineSeen(game.gid, bs.turn - 1);
   if (bs.over) { finish(); return }
   await sleep(auto ? 220 : 120);
   newTurn();
@@ -380,28 +413,30 @@ async function resolveTurn() {
 function teamHtml(side) {
   return `<div class="tgrid">${bs.sides[side].team.map(p => `<div class="tm ${p.hp > 0 ? "alive" : "ko"}"><img src="${art(p.name)}" alt=""><span>${esc(p.name)}</span><small>${p.hp > 0 ? Math.ceil(p.hp) + "/" + p.maxhp + " HP" : "Fainted"}</small></div>`).join("")}</div>`;
 }
-function finish(forfeit) {
-  stopAuto(); lockPanel("Battle over");
-  const N = game.names, c0 = BE.alive(bs, 0), c1 = BE.alive(bs, 1);
-  let winner = bs.over ? bs.winner : forfeit ? 1 : -1;
-  if (game.mode === "replay" && game.forfeit) winner = game.winner;
+// fs: side that forfeited (0/1), if any.
+function finish(fs) {
+  stopAuto(); lockPanel("Battle over"); if (typeof onlineStopWait === "function") onlineStopWait(); $("forfeitBtn").classList.add("hidden");
+  const N = game.names, c0 = BE.alive(bs, 0), c1 = BE.alive(bs, 1), forf = (fs === 0 || fs === 1) && !bs.over;
+  const winner = bs.over ? bs.winner : forf ? 1 - fs : (game.winner ?? -1);
   const wins = n => n === "You" ? "win" : "wins";
-  let title = winner < 0 ? "It's a draw!" : `${N[winner]} ${wins(N[winner])}!`;
-  if (forfeit && !bs.over) title = game.mode === "replay" ? `${N[0]} forfeited` : "You forfeited";
+  const title = forf ? `${N[fs]} ${N[fs] === "You" ? "forfeit" : "forfeited"}` : winner < 0 ? "It's a draw!" : `${N[winner]} ${wins(N[winner])}!`;
   $("battleMessage").textContent = title; $("flash").textContent = "";
-  log(forfeit && !bs.over ? title + "." : winner < 0 ? "Both teams were eliminated at the same time — draw!" : `${N[winner]} ${wins(N[winner])} with ${winner === 0 ? c0 : c1} Pokémon still standing after ${bs.turn - 1} turns!`);
+  log(forf ? title + "." : winner < 0 ? "Both teams were eliminated at the same time — draw!" : `${N[winner]} ${wins(N[winner])} with ${winner === 0 ? c0 : c1} Pokémon still standing after ${bs.turn - 1} turns!`);
   $("resTitle").textContent = (game.mode === "replay" ? "Replay · " : "") + title; $("resSub").textContent = `Survivors — ${N[0]}: ${c0} · ${N[1]}: ${c1} · ${bs.turn - 1} turns`;
+  // Both lineups are revealed once the game is over.
   $("resTeams").innerHTML = winner < 0
     ? `<div class="rsec"><h3>${esc(N[0])}</h3>${teamHtml(0)}</div><div class="rsec"><h3>${esc(N[1])}</h3>${teamHtml(1)}</div>`
     : `<div class="rsec win"><h3>🏆 ${esc(N[winner])} · Winning team</h3>${teamHtml(winner)}</div><div class="rsec lose"><h3>${esc(N[1 - winner])} · Losing team</h3>${teamHtml(1 - winner)}</div>`;
   const m = game.mode;
-  $("resAgain").textContent = m === "local" ? "New teams" : "Back to group";
-  $("resRematch").textContent = m === "local" ? "Rematch" : m === "online" ? "Battle again" : "Watch again";
-  if (m === "online" && !game.recorded) { game.recorded = true; recordOnline(winner, winner < 0 ? 0 : winner === 0 ? c0 : c1, !!forfeit && !bs.over) }
+  $("resAgain").textContent = m === "local" ? "New teams" : "Back to games";
+  $("resRematch").textContent = m === "local" ? "Rematch" : m === "turns" ? "New challenge" : "Watch again";
   buzz([40, 60, 40]);
-  setTimeout(() => { if (bs && (bs.over || forfeit)) { $("resultModal").classList.remove("hidden"); $("resChipWrap").classList.remove("hidden") } }, 400);
+  setTimeout(() => { if (bs && (bs.over || forf || game.mode !== "local")) { $("resultModal").classList.remove("hidden"); $("resChipWrap").classList.remove("hidden") } }, 400);
 }
-function stopAuto() { auto = false; $("auto").classList.remove("hidden"); $("pause").classList.add("hidden"); if (bs && !bs.over && !busy && game && game.mode !== "replay" && picker < 2) renderMoves(); }
+function stopAuto() {
+  auto = false; $("auto").classList.toggle("hidden", !!game && game.mode === "turns"); $("pause").classList.add("hidden");
+  if (bs && !bs.over && !busy && game && game.mode === "local" && picker < 2) renderMoves();
+}
 $("auto").onclick = () => {
   if (!bs || bs.over) return; auto = true; $("auto").classList.add("hidden"); $("pause").classList.remove("hidden");
   if (game.mode === "replay") { if (!busy) newTurn(); return }
@@ -416,20 +451,20 @@ function reset() {
 function leaveBattle() {
   const m = game ? game.mode : "local";
   stopAuto(); $("resultModal").classList.add("hidden"); $("resChipWrap").classList.add("hidden"); $("fx").innerHTML = "";
+  if (typeof onlineStopWait === "function") onlineStopWait();
   if (m === "local") reset(); else { bs = null; game = null; openOnline() }
 }
 function again() {
   const g = game; $("resultModal").classList.add("hidden");
   if (g.mode === "local") startBattle({ teams: g.teams, seed: newSeed(), names: g.names, mode: "local" });
-  else if (g.mode === "replay") startBattle({ teams: g.teams, seed: g.seed, names: g.names, mode: "replay", choices: g.replayChoices, forfeit: g.forfeit, winner: g.winner });
-  else battleFriend(g.opp.id);
+  else if (g.mode === "replay") startBattle({ ...g, mode: "replay", choices: g.replayChoices, ff: 0 });
+  else { leaveBattle(); onlineChallenge(g.oppId); }
 }
 $("resAgain").onclick = leaveBattle; $("resRematch").onclick = again;
 $("resClose").onclick = () => $("resultModal").classList.add("hidden"); $("showResult").onclick = () => $("resultModal").classList.remove("hidden");
 $("resultModal").addEventListener("click", e => { if (e.target.id === "resultModal") $("resultModal").classList.add("hidden") });
 $("exitBtn").onclick = () => {
-  if (!bs || bs.over || !game || game.mode === "replay") { leaveBattle(); return }
-  if (game.mode === "online") { if (confirm("Leave this battle? It will count as a loss.")) { finish(true); leaveBattle() } return }
+  if (!bs || bs.over || !game || game.mode !== "local") { leaveBattle(); return } // online games are saved; come back any time
   if (confirm("Leave this battle and start over?")) leaveBattle();
 };
 buildChips(); buildGrid(); renderDock();

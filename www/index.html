@@ -212,6 +212,13 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 .toast.bad{background:var(--bad);color:#fff}
 .editbar{display:flex;align-items:center;gap:10px;margin-top:12px}
 .editbar b{font-size:16px}
+.gsec{font-size:12px;font-weight:700;color:var(--muted);margin:14px 0 0;text-transform:uppercase;letter-spacing:.05em}
+.ocard h3+.gsec{margin-top:4px}.gsec+.bat{border-top:0}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+/* header: never let the title run under the buttons */
+.brand{flex:1;min-width:0}.brand h1{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:clamp(19px,5.6vw,26px)}
+.bar>.row{flex:none}
+@media(max-width:380px){#h1a{display:none}}
 </style></head>
 <body>
 <div id="app">
@@ -253,7 +260,7 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
   <div class="phead"><span id="pickWho">PLAYER 1 · CHOOSE A MOVE</span><button id="cpuPick" class="btn tint sm">🎲 Let CPU pick</button></div>
   <div class="moves" id="moves"></div>
   <div class="controls">
-   <button id="auto" class="btn tint">▶ Auto battle</button><button id="pause" class="btn tint hidden">❚❚ Pause</button>
+   <button id="forfeitBtn" class="btn tint hidden">🏳 Forfeit</button><button id="auto" class="btn tint">▶ Auto battle</button><button id="pause" class="btn tint hidden">❚❚ Pause</button>
    <button id="infoBtn" class="icon-btn" aria-label="Matchup info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
    <button id="logBtn" class="icon-btn" aria-label="Battle log"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
    <button id="exitBtn" class="icon-btn" aria-label="Exit battle"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -270,6 +277,7 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 <div id="toast" class="toast hidden" role="status"></div>
 
 <!-- overlays -->
+<div id="chSheet" class="overlay hidden"><div class="sheet" role="dialog" aria-label="New challenge"><div class="grab"></div><div id="chBody"></div><button id="chClose" class="btn tint" style="width:100%;margin-top:10px">Cancel</button></div></div>
 <div id="handoff" class="overlay center hidden"><div class="sheet card-like"><div class="lock">🔒</div><h2>Pass the device</h2><button class="btn primary" id="readyP2" style="width:100%;margin-top:8px">I'm Player 2</button></div></div>
 
 <div id="teamsSheet" class="overlay hidden"><div class="sheet" role="dialog" aria-label="Saved teams">

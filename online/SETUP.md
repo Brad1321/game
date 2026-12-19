@@ -14,7 +14,7 @@ Firebase console → **Security → Authentication** (older menus: **Build → A
 - Choose **Start in production mode** → **Create**.
 
 ## 3. Add the security rules
-_Updated for v3 (battle records now include move choices) — if you published the rules before, paste and publish them again._
+_Updated for v4 (challenge games). If you published rules before, paste and publish them again._
 
 In Firestore, open the **Rules** tab, delete what's there, paste everything from [`firestore.rules`](firestore.rules), and press **Publish**.
 
@@ -27,13 +27,16 @@ These config values are designed to be public — the security rules protect the
 - You can only change your own team, and a recorded battle must use both players' saved teams.
 
 ## Playing
-- Tap the 🌐 globe → **Create a group** (host) or **Join a group** with the invite code.
-- **Set your team** — the 6 Pokémon friends battle against (you also fight with it).
-- Tap **Battle** next to a friend. You choose your moves each turn (or tap **Let CPU pick** / **Auto battle**); the CPU plays your friend's saved team.
-- Results build the leaderboard, and anyone can **Replay** a battle — it plays back exactly as it happened. Leaving a battle early counts as a forfeit.
+- Tap the 🌐 globe → **Create a group** (host) or **Join a group** with the invite code. Everyone who joins is on the **Members** list.
+- Tap **Challenge** next to a friend, choose **Take turns** or **Auto battle**, and pick a lineup for that one game. It's locked once sent, and your friend can't see it.
+- Your friend sees the challenge under **Games**, taps **Accept**, and locks in their own lineup.
+  - **Take turns:** each of you picks a move whenever you open the app; the turn plays out once you've both picked. Your games stay open — come back any time.
+  - **Auto battle:** the CPU fights both lineups straight away and you both watch the same result.
+- You can have several games going at once. Lineups are revealed on the result screen when a game ends; anyone in the game can **Replay** it.
+- **Forfeit** ends a turn-by-turn game early.
 
 ## Good to know
-- Free limits are 50,000 reads and 20,000 writes per day — far more than a group of friends uses. The app downloads only new battles on each refresh.
+- Free limits are 50,000 reads and 20,000 writes per day — far more than a group of friends uses.
 - Firebase projects on Spark don't pause when idle.
-- Everyone should use the same app version; the leaderboard marks friends on an older one.
+- Everyone should use the same app version; the members list marks friends on an older one.
 - Uninstalling the app (or clearing its data) gives that phone a new player ID. Leave the group first if you can; otherwise rejoin with a different name.
