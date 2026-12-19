@@ -20,7 +20,7 @@ Every friend needs the APK on their own phone. The game is pass-the-phone: two p
 
 ## Online play with friends
 
-See [`online/SETUP.md`](online/SETUP.md) for the one-time Supabase setup. Then tap the 🌐 globe in the app to create or join a group.
+See [`online/SETUP.md`](online/SETUP.md) for the one-time Firebase setup. Then tap the 🌐 globe in the app to create or join a group.
 
 ## Changing the game later
 

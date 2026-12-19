@@ -1,0 +1,86 @@
+rules_version = '2';
+// Pokémon Showdown — Cloud Firestore security rules.
+// Paste this into Firebase console → Firestore Database → Rules → Publish.
+//
+// - Every phone signs in anonymously, so each player has a private user id.
+// - A group's 6-letter invite code is the only way to find it (groups can't be listed).
+// - Only members of a group can see its players and battles.
+// - You can only change your own team, and a battle must use both players' saved teams.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function groupPath(code) { return /databases/$(database)/documents/groups/$(code); }
+    function playerPath(code, uid) { return /databases/$(database)/documents/groups/$(code)/players/$(uid); }
+    function isMember(code) { return signedIn() && exists(playerPath(code, request.auth.uid)); }
+    function validName(n) { return n is string && n.size() >= 1 && n.size() <= 20; }
+    function validTeam(t) { return t is list && t.size() == 6; }
+
+    match /groups/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && code.matches('^[A-HJ-NP-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['name', 'createdBy', 'createdAt'])
+        && validName(request.resource.data.name)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+
+      // One document per player name, so names are unique within a group.
+      match /names/{nameKey} {
+        allow get: if signedIn();
+        allow list: if false;
+        allow create: if signedIn()
+          && existsAfter(groupPath(code))
+          && nameKey.size() <= 20
+          && request.resource.data.keys().hasOnly(['uid'])
+          && request.resource.data.uid == request.auth.uid;
+        allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+        allow update: if false;
+      }
+
+      match /players/{uid} {
+        allow get: if signedIn() && uid == request.auth.uid;
+        allow read: if isMember(code);
+        allow create: if signedIn()
+          && uid == request.auth.uid
+          && existsAfter(groupPath(code))
+          && request.resource.data.keys().hasOnly(['name', 'nameKey', 'team', 'appVersion', 'joinedAt', 'updatedAt'])
+          && validName(request.resource.data.name)
+          && request.resource.data.nameKey == request.resource.data.name.lower()
+          && getAfter(/databases/$(database)/documents/groups/$(code)/names/$(request.resource.data.nameKey)).data.uid == request.auth.uid
+          && request.resource.data.team == null
+          && request.resource.data.joinedAt == request.time
+          && request.resource.data.updatedAt == request.time;
+        allow update: if signedIn()
+          && uid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['team', 'appVersion', 'updatedAt'])
+          && validTeam(request.resource.data.team)
+          && request.resource.data.appVersion is string
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if signedIn() && uid == request.auth.uid;
+      }
+
+      match /battles/{battleId} {
+        allow read: if isMember(code);
+        allow create: if isMember(code)
+          && request.resource.data.keys().hasOnly(['challengerUid', 'defenderUid', 'challengerName', 'defenderName',
+               'challengerTeam', 'defenderTeam', 'seed', 'winner', 'survivors', 'appVersion', 'createdAt'])
+          && request.resource.data.challengerUid == request.auth.uid
+          && request.resource.data.defenderUid != request.auth.uid
+          && exists(playerPath(code, request.resource.data.defenderUid))
+          && request.resource.data.challengerTeam == get(playerPath(code, request.auth.uid)).data.team
+          && request.resource.data.defenderTeam == get(playerPath(code, request.resource.data.defenderUid)).data.team
+          && validTeam(request.resource.data.challengerTeam)
+          && validTeam(request.resource.data.defenderTeam)
+          && request.resource.data.seed is int
+          && request.resource.data.winner in [-1, 0, 1]
+          && request.resource.data.survivors is int
+          && validName(request.resource.data.challengerName)
+          && validName(request.resource.data.defenderName)
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+  }
+}

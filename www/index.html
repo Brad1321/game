@@ -181,6 +181,7 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 .editbar b{font-size:16px}
 </style>
 <script src="config.js"></script>
+<script src="firebase.js"></script>
 </head>
 <body>
 <div id="app">
@@ -589,32 +590,139 @@ $("exitBtn").onclick=()=>{
 let toastT;
 function toast(msg,bad){const t=$("toast");t.textContent=msg;t.classList.toggle("bad",!!bad);t.classList.remove("hidden");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add("hidden"),3200)}
 
-/* ---------- Online: server ---------- */
+/* ---------- Online: Firebase ---------- */
 const CFG=window.SHOWDOWN_CONFIG||{};
-const onlineReady=()=>!!(CFG.supabaseUrl&&CFG.supabaseKey);
-async function rpc(fn,args){
- const h={"Content-Type":"application/json",apikey:CFG.supabaseKey};
- if(/^eyJ/.test(CFG.supabaseKey))h.Authorization="Bearer "+CFG.supabaseKey;
- let r;
- try{r=await fetch(CFG.supabaseUrl.replace(/\/+$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:h,body:JSON.stringify(args)})}
- catch{throw new Error("Can't reach the server. Check your internet connection.")}
- const txt=await r.text();let d=null;try{d=txt?JSON.parse(txt):null}catch{}
- if(!r.ok)throw new Error(d&&d.message?d.message:r.status>=500?"The server is having trouble. Try again in a minute.":`Server error (${r.status})`);
- return d;
+const onlineReady=()=>!!(window.FB&&CFG.firebase&&CFG.firebase.apiKey&&CFG.firebase.projectId);
+let fbApp,fbAuth,fdb,authReady;
+function fbInit(){
+ if(fbApp)return;
+ const F=window.FB;fbApp=F.initializeApp(CFG.firebase);
+ let pers;try{pers=[F.indexedDBLocalPersistence,F.browserLocalPersistence,F.inMemoryPersistence]}catch{pers=[F.inMemoryPersistence]}
+ fbAuth=F.initializeAuth(fbApp,{persistence:pers});fdb=F.getFirestore(fbApp);
+ if(CFG.emulator){F.connectAuthEmulator(fbAuth,"http://"+CFG.emulator,{disableWarnings:true});const[h,p]=CFG.emulator.split(":");F.connectFirestoreEmulator(fdb,h,+p)}
+ authReady=new Promise(res=>{const off=F.onAuthStateChanged(fbAuth,u=>{off();res(u)})});
 }
-const secret=()=>{let s=read("ks_device",null);if(!s){const a=new Uint8Array(24);crypto.getRandomValues(a);s=[...a].map(b=>b.toString(16).padStart(2,"0")).join("");write("ks_device",s)}return s};
+function friendly(e){
+ const c=(e&&e.code)||"",m=(e&&e.message)||String(e);
+ if(/unavailable|network|offline|failed to fetch/i.test(c+m))return new Error("Can't reach the server. Check your internet connection.");
+ if(/admin-restricted-operation|operation-not-allowed/.test(c))return new Error("Online sign-in isn't switched on yet (Anonymous sign-in in Firebase).");
+ if(/permission-denied/.test(c))return new Error("The server refused that. Pull down to refresh and try again.");
+ if(/resource-exhausted/.test(c))return new Error("The free daily limit is used up. Try again tomorrow.");
+ return e instanceof Error&&!c?e:new Error(m.replace(/^Firebase:\s*/,"").replace(/\s*\(.*\)\.?$/,""));
+}
+async function uid(){
+ fbInit();let u=await authReady;
+ if(!u||!fbAuth.currentUser){try{u=(await FB.signInAnonymously(fbAuth)).user}catch(e){throw friendly(e)}}
+ return fbAuth.currentUser.uid;
+}
+const D=(...p)=>FB.doc(fdb,...p);
+const cleanName=n=>(n||"").replace(/[^\p{L}\p{N} '\-_.]/gu,"").replace(/\s+/g," ").trim().slice(0,20);
+const nameKey=n=>{const k=n.toLowerCase();return k==="."||k===".."?k+"_":k};
+const cleanCode=c=>(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const ALPH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const toMs=t=>t&&t.toMillis?t.toMillis():typeof t==="number"?t:Date.parse(t)||0;
+async function fbCall(fn){try{return await fn()}catch(e){throw friendly(e)}}
+
+async function apiJoin(code,name){
+ const me_=await uid();code=cleanCode(code);name=cleanName(name);
+ if(!name)throw new Error("Enter your name (letters and numbers)");
+ if(code.length!==6)throw new Error("Invite codes are 6 letters and numbers");
+ return fbCall(async()=>{
+  const g=await FB.getDoc(D("groups",code));if(!g.exists())throw new Error("No group found with that invite code");
+  const mine=await FB.getDoc(D("groups",code,"players",me_));
+  if(mine.exists())return{code,group_name:g.data().name,player_id:me_,player_name:mine.data().name};
+  const nk=nameKey(name),taken=await FB.getDoc(D("groups",code,"names",nk));
+  if(taken.exists()&&taken.data().uid!==me_)throw new Error(`Someone in this group already uses the name ${name}`);
+  const b=FB.writeBatch(fdb);
+  if(!taken.exists())b.set(D("groups",code,"names",nk),{uid:me_});
+  b.set(D("groups",code,"players",me_),{name,nameKey:name.toLowerCase(),team:null,appVersion:APP_VERSION,joinedAt:FB.serverTimestamp(),updatedAt:FB.serverTimestamp()});
+  await b.commit();
+  return{code,group_name:g.data().name,player_id:me_,player_name:name};
+ });
+}
+async function apiCreate(groupName,name){
+ const me_=await uid();name=cleanName(name);groupName=cleanName(groupName)||"Showdown crew";
+ if(!name)throw new Error("Enter your name (letters and numbers)");
+ return fbCall(async()=>{
+  for(let tries=0;tries<5;tries++){
+   const a=new Uint32Array(6);crypto.getRandomValues(a);const code=[...a].map(x=>ALPH[x%ALPH.length]).join("");
+   if((await FB.getDoc(D("groups",code))).exists())continue;
+   const b=FB.writeBatch(fdb);
+   b.set(D("groups",code),{name:groupName,createdBy:me_,createdAt:FB.serverTimestamp()});
+   b.set(D("groups",code,"names",nameKey(name)),{uid:me_});
+   b.set(D("groups",code,"players",me_),{name,nameKey:name.toLowerCase(),team:null,appVersion:APP_VERSION,joinedAt:FB.serverTimestamp(),updatedAt:FB.serverTimestamp()});
+   await b.commit();
+   return{code,group_name:groupName,player_id:me_,player_name:name};
+  }
+  throw new Error("Couldn't make a new invite code. Try again.");
+ });
+}
+// Battles are cached on the phone; each refresh only downloads battles newer than the last one seen.
+async function apiState(){
+ await uid();const code=me.code;
+ return fbCall(async()=>{
+  const [g,mine]=await Promise.all([FB.getDoc(D("groups",code)),FB.getDoc(D("groups",code,"players",me.player_id))]);
+  if(!g.exists())throw new Error("This group no longer exists.");
+  if(!mine.exists())throw new Error("You are not in this group any more. Join again with the invite code.");
+  const ps=await FB.getDocs(FB.collection(fdb,"groups",code,"players"));
+  const ck="ks_battles_"+code;let cache=read(ck,[]);if(!Array.isArray(cache))cache=[];
+  const last=cache.length?Math.max(...cache.map(b=>b.t)):0;
+  const bq=last?FB.query(FB.collection(fdb,"groups",code,"battles"),FB.where("createdAt",">",FB.Timestamp.fromMillis(last)),FB.orderBy("createdAt"),FB.limit(500))
+               :FB.query(FB.collection(fdb,"groups",code,"battles"),FB.orderBy("createdAt"),FB.limit(2000));
+  const nb=await FB.getDocs(bq);
+  nb.docs.forEach(d=>{const x=d.data();if(!cache.some(c=>c.id===d.id))cache.push({id:d.id,t:toMs(x.createdAt),cu:x.challengerUid,du:x.defenderUid,cn:x.challengerName,dn:x.defenderName,ct:x.challengerTeam,dt:x.defenderTeam,s:x.seed,w:x.winner,sv:x.survivors,v:x.appVersion})});
+  cache.sort((a,b)=>a.t-b.t);write(ck,cache);
+  const stat={};cache.forEach(b=>{
+   const c=stat[b.cu]=stat[b.cu]||{w:0,l:0,d:0},d=stat[b.du]=stat[b.du]||{w:0,l:0,d:0};
+   if(b.w===0){c.w++;d.l++}else if(b.w===1){d.w++;c.l++}else{c.d++;d.d++}
+  });
+  const players=ps.docs.map(d=>{const x=d.data(),s=stat[d.id]||{w:0,l:0,d:0};return{id:d.id,name:x.name,team:x.team,app_version:x.appVersion,wins:s.w,losses:s.l,draws:s.d}})
+   .sort((a,b)=>b.wins-a.wins||a.losses-b.losses||a.name.localeCompare(b.name));
+  const battles=cache.slice(-40).reverse().map(b=>({id:b.id,challenger_id:b.cu,defender_id:b.du,challenger_name:b.cn,defender_name:b.dn,challenger_team:b.ct,defender_team:b.dt,seed:b.s,winner:b.w,survivors:b.sv,app_version:b.v,created_at:b.t}));
+  return{group:{name:g.data().name,code},players,battles};
+ });
+}
+async function apiSetTeam(team){
+ const me_=await uid();
+ return fbCall(async()=>{const b=FB.writeBatch(fdb);b.update(D("groups",me.code,"players",me_),{team,appVersion:APP_VERSION,updatedAt:FB.serverTimestamp()});await b.commit()});
+}
+// Reads both players' latest teams, runs the fight, saves it, and returns what to play back.
+async function apiBattle(oppId){
+ const me_=await uid();
+ return fbCall(async()=>{
+  const [a,o]=await Promise.all([FB.getDoc(D("groups",me.code,"players",me_)),FB.getDoc(D("groups",me.code,"players",oppId))]);
+  if(!o.exists())throw new Error("That player has left the group.");
+  const mine=a.data().team,theirs=o.data().team;
+  if(!validTeam(mine))throw new Error("Set your team first.");
+  if(!validTeam(theirs))throw new Error(`${o.data().name} hasn't set a team yet.`);
+  const seed=newSeed(),sim=simulate(mine,theirs,seed);
+  const b=FB.writeBatch(fdb);
+  b.set(FB.doc(FB.collection(fdb,"groups",me.code,"battles")),{challengerUid:me_,defenderUid:oppId,challengerName:a.data().name,defenderName:o.data().name,
+   challengerTeam:mine,defenderTeam:theirs,seed,winner:sim.winner,survivors:sim.winner<0?0:sim.survivors[sim.winner],appVersion:APP_VERSION,createdAt:FB.serverTimestamp()});
+  await b.commit();
+  return{mine,theirs,seed,opp:{id:oppId,name:o.data().name}};
+ });
+}
+async function apiLeave(){
+ const me_=await uid();
+ return fbCall(async()=>{
+  const p=await FB.getDoc(D("groups",me.code,"players",me_));const b=FB.writeBatch(fdb);
+  if(p.exists()){const nk=nameKey(p.data().name),n=await FB.getDoc(D("groups",me.code,"names",nk));if(n.exists()&&n.data().uid===me_)b.delete(D("groups",me.code,"names",nk));b.delete(D("groups",me.code,"players",me_))}
+  await b.commit();
+ });
+}
 let me=read("ks_online",null),gstate=read("ks_online_state",null),onTab="join",onLoading=false,onError="";
 const myRow=()=>gstate&&me?gstate.players.find(p=>p.id===me.player_id):null;
 const validTeam=t=>Array.isArray(t)&&t.length===6&&t.every(n=>pokemon.includes(n));
+function forget(){if(me)write("ks_battles_"+me.code,null);me=null;gstate=null;write("ks_online",null);write("ks_online_state",null)}
 async function refreshOnline(quiet){
  if(!me||!onlineReady())return;
  onLoading=true;if(!quiet)renderOnline();
- try{gstate=await rpc("ps_group_state",{p_player_id:me.player_id,p_secret:secret()});write("ks_online_state",gstate);onError=""}
- catch(e){onError=e.message;if(/not in this group/.test(e.message)){me=null;gstate=null;write("ks_online",null);write("ks_online_state",null)}}
+ try{gstate=await apiState();write("ks_online_state",gstate);onError=""}
+ catch(e){onError=e.message;if(/not in this group|no longer exists/.test(e.message))forget()}
  onLoading=false;renderOnline();
 }
 function openOnline(){show("online");renderOnline();refreshOnline(true)}
-
 /* ---------- Online: screens ---------- */
 const minis=(t,cls="")=>`<div class="minis ${cls}">${(t||[]).map(n=>`<img src="${art(n)}" alt="${esc(n)}" title="${esc(n)}">`).join("")}</div>`;
 function ago(ts){const s=(Date.now()-new Date(ts).getTime())/1000;if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";return Math.floor(s/86400)+"d ago"}
@@ -653,16 +761,14 @@ function renderOnline(){
  $("onEdit").onclick=editOnlineTeam;
  $("onLeave").onclick=leaveGroup;
  b.querySelectorAll("[data-fight]").forEach(x=>x.onclick=()=>battleFriend(x.dataset.fight));
- b.querySelectorAll("[data-replay]").forEach(x=>x.onclick=()=>replay(+x.dataset.replay));
+ b.querySelectorAll("[data-replay]").forEach(x=>x.onclick=()=>replay(x.dataset.replay));
 }
 async function joinOrCreate(){
  const name=$("onName").value.trim();if(!name){onError="Enter your name";renderOnline();return}
  write("ks_myname",name);
  const btn=$("onGo");btn.disabled=true;btn.textContent="Connecting…";
  try{
-  const r=onTab==="join"
-   ?await rpc("ps_join_group",{p_code:$("onCode").value.trim(),p_player_name:name,p_secret:secret()})
-   :await rpc("ps_create_group",{p_group_name:$("onGroup").value.trim(),p_player_name:name,p_secret:secret()});
+  const r=onTab==="join"?await apiJoin($("onCode").value,name):await apiCreate($("onGroup").value,name);
   me=r;write("ks_online",me);onError="";gstate=null;
   await refreshOnline();
   if(!myRow()||!validTeam(myRow().team))toast(onTab==="create"?"Group created! Now set your team.":"You're in! Now set your team.");
@@ -675,8 +781,8 @@ async function shareCode(g){
 }
 async function leaveGroup(){
  if(!confirm("Leave this group? Your wins and losses will be removed."))return;
- try{await rpc("ps_leave_group",{p_player_id:me.player_id,p_secret:secret()})}catch(e){toast(e.message,true);return}
- me=null;gstate=null;write("ks_online",null);write("ks_online_state",null);renderOnline();
+ try{await apiLeave()}catch(e){toast(e.message,true);return}
+ forget();renderOnline();
 }
 
 /* ---------- Online: editing my team (reuses the draft screen) ---------- */
@@ -693,19 +799,17 @@ function exitOnlineEdit(){
 async function saveOnlineTeam(){
  const t=[...teams[0]];if(t.length!==6)return;
  const btn=$("cta");btn.disabled=true;btn.textContent="Saving…";
- try{await rpc("ps_set_team",{p_player_id:me.player_id,p_secret:secret(),p_team:t,p_version:APP_VERSION});toast("Team saved — friends can battle it now");exitOnlineEdit()}
+ try{await apiSetTeam(t);toast("Team saved — friends can battle it now");exitOnlineEdit()}
  catch(e){toast(e.message,true);renderDock()}
 }
 
 /* ---------- Online: battles ---------- */
 async function battleFriend(oppId){
- const opp=gstate&&gstate.players.find(p=>p.id===oppId),mine=myRow();
- if(!opp||!mine||!validTeam(opp.team)||!validTeam(mine.team))return;
- const seed=newSeed(),sim=simulate(mine.team,opp.team,seed);
  const btns=document.querySelectorAll("[data-fight]");btns.forEach(b=>b.disabled=true);
- try{await rpc("ps_record_battle",{p_player_id:me.player_id,p_secret:secret(),p_opponent_id:opp.id,p_my_team:mine.team,p_opp_team:opp.team,p_seed:seed,p_winner:sim.winner,p_survivors:sim.winner<0?0:sim.survivors[sim.winner],p_version:APP_VERSION})}
- catch(e){toast(e.message,true);btns.forEach(b=>b.disabled=false);if(!$("battle").classList.contains("hidden"))leaveBattle();return}
- startBattle({teams:[mine.team,opp.team],seed,names:["You",opp.name],mode:"online",opp});
+ let r;
+ try{r=await apiBattle(oppId)}
+ catch(e){toast(e.message,true);btns.forEach(b=>b.disabled=false);if(!$("battle").classList.contains("hidden"))leaveBattle();refreshOnline(true);return}
+ startBattle({teams:[r.mine,r.theirs],seed:r.seed,names:["You",r.opp.name],mode:"online",opp:r.opp});
  refreshOnline(true);
 }
 function replay(bid){
