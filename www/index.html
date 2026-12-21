@@ -64,7 +64,7 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 .pill{font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:9px;letter-spacing:.01em}
 .card .fav{position:absolute;top:4px;left:4px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;color:var(--muted);opacity:.55}
 .card .fav.on{color:var(--amber);opacity:1}
-.tick{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.tick{position:absolute;z-index:2;top:calc(8px + 38%);right:10px;box-shadow:0 0 0 2px var(--card);width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .card.sel{box-shadow:0 0 0 3px var(--red),var(--shadow)}
 .card.sel .tick{transform:scale(1)}
 .grid.full .card:not(.sel){opacity:.45}
@@ -171,7 +171,10 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 .mv.wait{grid-column:1/-1;text-align:center;min-height:62px;display:grid;place-items:center;color:var(--muted);font-weight:650}
 .mv.wait::before{display:none}
 .controls{grid-template-columns:1fr 50px 50px 50px}
-.card .info{position:absolute;top:calc(100% - 82px);right:4px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--muted);background:var(--fill);opacity:.8}
+/* info: a small visible ⓘ in the top-right corner (44pt tap area, 24pt glyph), clear of the artwork */
+.card .info{position:absolute;top:0;right:0;width:44px;height:44px;display:grid;place-items:center;z-index:2}
+.card .info::before{content:"i";width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:italic 700 13px/1 Georgia,"Times New Roman",serif;color:var(--muted);border:1.5px solid currentColor;background:var(--card);box-sizing:border-box}
+.card .info:active::before{background:var(--fill)}
 .ihead{display:flex;align-items:center;gap:14px}.ihead img{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
 .ihead h2{margin:0}.ihead small{color:var(--muted)}
 .bars{margin-top:12px;display:grid;grid-template-columns:52px 34px 1fr;gap:6px 8px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}

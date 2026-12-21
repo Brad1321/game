@@ -50,7 +50,7 @@ $("chips").addEventListener("click", e => {
 });
 function cardHtml(n) {
   const t = types(n), c1 = tc[t[0]][0], c2 = tc[t[t.length - 1]][0];
-  return `<div class="card" role="button" tabindex="0" data-n="${esc(n)}" style="background-image:linear-gradient(155deg,${c1}55,${c2}1f 55%,transparent 80%)"><button class="fav" data-fav="${esc(n)}" aria-label="Favourite ${esc(n)}">★</button><span class="tick">✓</span><img loading="lazy" decoding="async" src="${art(n)}" alt=""><strong>${esc(n)}</strong><div class="pills">${t.map(pill).join("")}</div><button class="info" data-info="${esc(n)}" aria-label="${esc(n)} details">i</button></div>`;
+  return `<div class="card" role="button" tabindex="0" data-n="${esc(n)}" style="background-image:linear-gradient(155deg,${c1}55,${c2}1f 55%,transparent 80%)"><button class="fav" data-fav="${esc(n)}" aria-label="Favourite ${esc(n)}">★</button><span class="tick">✓</span><img loading="lazy" decoding="async" src="${art(n)}" alt=""><strong>${esc(n)}</strong><div class="pills">${t.map(pill).join("")}</div><button class="info" data-info="${esc(n)}" aria-label="${esc(n)} details"></button></div>`;
 }
 function buildGrid() {
   const q = $("search").value.trim().toLowerCase();
@@ -73,10 +73,17 @@ function togglePick(n) {
   else { $("slots").animate([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 220 }); return }
   syncSelection(); renderDock();
 }
-let pressTimer = null, pressed = false;
-$("grid").addEventListener("pointerdown", e => { const c = e.target.closest(".card"); if (!c || e.target.closest("button")) return; pressed = false; pressTimer = setTimeout(() => { pressed = true; buzz(15); openInfo(c.dataset.n) }, 480) });
-["pointerup", "pointercancel", "pointerleave", "scroll"].forEach(ev => $("grid").addEventListener(ev, () => clearTimeout(pressTimer), { passive: true }));
-window.addEventListener("scroll", () => clearTimeout(pressTimer), { passive: true });
+// Long-press is only a shortcut for the ⓘ button: a deliberate 650 ms hold that any finger movement cancels.
+let pressTimer = null, pressed = false, pressAt = null;
+const cancelPress = () => { clearTimeout(pressTimer); pressTimer = null };
+$("grid").addEventListener("pointerdown", e => {
+  const c = e.target.closest(".card"); if (!c || e.target.closest("button")) return;
+  pressed = false; pressAt = { x: e.clientX, y: e.clientY }; cancelPress();
+  pressTimer = setTimeout(() => { pressed = true; buzz(15); openInfo(c.dataset.n) }, 650);
+});
+$("grid").addEventListener("pointermove", e => { if (pressTimer && pressAt && Math.hypot(e.clientX - pressAt.x, e.clientY - pressAt.y) > 8) cancelPress() }, { passive: true });
+["pointerup", "pointercancel", "pointerleave", "scroll"].forEach(ev => $("grid").addEventListener(ev, cancelPress, { passive: true }));
+window.addEventListener("scroll", cancelPress, { passive: true });
 $("grid").addEventListener("contextmenu", e => { if (e.target.closest(".card")) e.preventDefault() });
 $("grid").addEventListener("click", e => {
   const info = e.target.closest(".info"); if (info) { openInfo(info.dataset.info); return }
