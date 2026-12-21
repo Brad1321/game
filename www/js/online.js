@@ -271,6 +271,7 @@ function renderOnline(){
   $("onPick").onclick=()=>openNameSheet(false);
   return;
  }
+ if(!gstate&&!onError){b.innerHTML=`<div class="ocard"><div class="loading"><i></i>Loading battles…</div></div>`;return}
  const g=gstate||{group:{name:me.group_name,code:me.code},members:[],games:[]};renderBadge();
  const views=g.games.map(gameView),sec=(key,title,limit=50)=>{const r=views.filter(v=>v.group===key).slice(0,limit);return r.length?`<div class="gsec">${title}</div>${r.map(v=>v.html).join("")}`:""};
  const gamesHtml=sec("invite","Battle requests")+sec("yourturn","Your move")+sec("waiting","Waiting for a friend")+sec("done","Results",10);
@@ -286,7 +287,7 @@ function renderOnline(){
  const on=(sel,fn)=>b.querySelectorAll(`[data-${sel}]`).forEach(x=>x.onclick=()=>fn(x.dataset[sel],x));
  on("challenge",id=>onlineChallenge(id));
  on("accept",id=>acceptChallenge(id));
- on("decline",async(id,x)=>{if(!confirm("Decline this challenge?"))return;x.disabled=true;try{await apiRespond(id,false)}catch(e){toast(e.message,true)}refreshOnline(true)});
+ on("decline",async(id,x)=>{if(!await ask("Decline this challenge?","","Decline",true))return;x.disabled=true;try{await apiRespond(id,false)}catch(e){toast(e.message,true)}refreshOnline(true)});
  on("cancel",async(id,x)=>{x.disabled=true;try{await apiCancel(id)}catch(e){toast(e.message,true)}refreshOnline(true)});
  on("open",id=>openGame(id));
  on("watch",id=>openGame(id));
@@ -367,7 +368,7 @@ function exitOnlineEdit(){
 async function saveOnlineTeam(){
  const t=[...teams[0]],ctx=lineupCtx;if(t.length!==6||!ctx)return;
  if(!ctx.legends&&t.some(n=>spById[n].legendary)){toast("Legendary Pokémon aren't allowed in this game.",true);return}
- if(!confirm("Lock in this lineup? It can't be changed for this game."))return;
+ if(!await ask("Lock in this lineup?","It can't be changed for this game.","Lock in"))return;
  const btn=$("cta");btn.disabled=true;btn.textContent="Sending…";write("ks_lastlineup",t);
  try{
   if(ctx.kind==="challenge"){await apiChallenge(ctx.opp.id,ctx.opp.name,ctx.mode,t,ctx.legends);toast(`Challenge sent to ${ctx.opp.name}`);exitOnlineEdit();return}
@@ -409,7 +410,7 @@ function onlineStopWait(){clearInterval(waitTimer);waitTimer=null}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&game&&game.mode==="turns"&&waitTimer){apiGame(game.gid).then(d=>{if(applyGameDoc(d)&&!busy)newTurn()}).catch(()=>{})}});
 $("forfeitBtn").onclick=async()=>{
  if(!game||game.mode!=="turns"||game.done)return;
- if(!confirm(`Forfeit this game? ${game.names[1-game.mySide]} wins.`))return;
+ if(!await ask("Forfeit this game?",`${game.names[1-game.mySide]} wins.`,"Forfeit",true))return;
  try{await apiForfeit(game.gid,game.mySide);const d=await apiGame(game.gid);applyGameDoc(d);if(!busy)newTurn()}catch(e){toast(e.message,true)}
 };
 $("chClose").onclick=()=>$("chSheet").classList.add("hidden");

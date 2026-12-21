@@ -21,6 +21,17 @@ const pill = t => `<span class="pill" style="background:${tc[t][0]};color:${tc[t
 const fxMap = { Fire: ["🔥", 1], Water: ["💧", 1], Electric: ["⚡", 1], Grass: ["🍃", 1], Ice: ["❄️", 1], Poison: ["☠️", 1], Psychic: ["🌀", 1], Ghost: ["👻", 1], Dragon: ["🐲", 1], Flying: ["💨", 1], Normal: ["💥", 0], Fighting: ["👊", 0], Ground: ["🪨", 0], Rock: ["🪨", 0], Bug: ["🐛", 0] };
 const statusIcon = { brn: "🔥", par: "⚡", psn: "☠️", tox: "☠️", slp: "💤", frz: "🧊", conf: "💫", seed: "🌱" };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// App-styled confirmation (instead of the browser's "localhost says…" pop-up). Resolves true/false.
+function ask(title, msg, yes = "OK", danger = false) {
+  return new Promise(res => {
+    const sh = $("askSheet"), y = $("askYes"), n = $("askNo");
+    $("askTitle").textContent = title; $("askMsg").textContent = msg || ""; $("askMsg").style.display = msg ? "" : "none";
+    y.textContent = yes; y.style.background = danger ? "var(--bad)" : ""; sh.classList.remove("hidden"); setTimeout(() => y.focus(), 50);
+    const done = v => { sh.classList.add("hidden"); y.onclick = n.onclick = sh.onclick = null; res(v) };
+    y.onclick = () => done(true); n.onclick = () => done(false); sh.onclick = e => { if (e.target === sh) done(false) };
+    sh.cancel = () => done(false);
+  });
+}
 const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms) } catch { } };
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
@@ -93,6 +104,7 @@ $("slots").addEventListener("click", e => { const b = e.target.closest("[data-rm
 $("cta").onclick = () => { if (teams[active].length !== 6) return; if (draftMode === "online") { saveOnlineTeam(); return } if (active === 0) $("handoff").classList.remove("hidden"); else startBattle() };
 $("startTop").onclick = () => startBattle(); // local battle
 $("clearTeam").onclick = () => { teams[active] = []; syncSelection(); renderDock(); };
+$("handoffBack").onclick = () => $("handoff").classList.add("hidden");
 $("readyP2").onclick = () => { $("handoff").classList.add("hidden"); active = 1; $("search").value = ""; favOnly = false; typeFilter = null; buildChips(); buildGrid(); renderDock(); renderTeamsSheet(); window.scrollTo({ top: 0 }) };
 $("search").oninput = buildGrid;
 window.addEventListener("scroll", () => $("nav").classList.toggle("scrolled", window.scrollY > 4), { passive: true });
@@ -470,15 +482,23 @@ function again() {
   else { leaveBattle(); onlineChallenge(g.oppId); }
 }
 $("resAgain").onclick = leaveBattle; $("resRematch").onclick = again;
+// ✕ on the result: straight back to the home screen
+$("resX").onclick = () => {
+  const m = game ? game.mode : "local";
+  if (m === "local") { reset(); return }
+  battleGen++; stopAuto(); busy = false; if (typeof onlineStopWait === "function") onlineStopWait();
+  $("resultModal").classList.add("hidden"); $("resChipWrap").classList.add("hidden"); $("fx").innerHTML = ""; bs = null; game = null; show("draft");
+};
 $("resClose").onclick = () => $("resultModal").classList.add("hidden"); $("showResult").onclick = () => $("resultModal").classList.remove("hidden");
 $("resultModal").addEventListener("click", e => { if (e.target.id === "resultModal") $("resultModal").classList.add("hidden") });
 $("exitBtn").onclick = () => {
   if (!bs || bs.over || !game || game.mode !== "local") { leaveBattle(); return } // online games are saved; come back any time
-  if (confirm("Leave this battle and start over?")) leaveBattle();
+  ask("Leave this battle?", "This local battle won't be saved.", "Leave", true).then(ok => { if (ok) leaveBattle() });
 };
 /* ---------- Android back button ---------- */
 // Closes the top sheet, then steps back a screen; on the home screen it leaves the app.
 function goBack() {
+  const as = $("askSheet"); if (as && !as.classList.contains("hidden")) { as.cancel && as.cancel(); return true }
   for (const id of ["infoSheet", "logSheet", "teamsSheet", "chSheet", "resultModal"]) { const el = $(id); if (el && !el.classList.contains("hidden")) { el.classList.add("hidden"); return true } }
   const ns = $("nameSheet"); if (ns && !ns.classList.contains("hidden")) { $("nameLater").click(); return true }
   if (!$("handoff").classList.contains("hidden")) { $("handoff").classList.add("hidden"); return true }

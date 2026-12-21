@@ -208,7 +208,7 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 .err{color:var(--bad);font-size:14px;margin:12px 0 0;text-align:center}
 .linkbtn{color:var(--bad);font-weight:600;font-size:13px;padding:6px}
 .spin svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.toast{position:fixed;left:50%;bottom:calc(24px + var(--sab));transform:translateX(-50%);z-index:80;background:var(--text);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:600;font-size:14px;max-width:calc(100% - 40px);text-align:center;box-shadow:var(--shadow);animation:rise .25s}
+.toast{position:fixed;left:50%;top:calc(var(--sat) + 64px);transform:translateX(-50%);z-index:80;background:var(--text);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:600;font-size:14px;max-width:calc(100% - 40px);text-align:center;box-shadow:var(--shadow);animation:rise .25s}
 .toast.bad{background:var(--bad);color:#fff}
 .editbar{display:flex;align-items:center;gap:10px;margin-top:12px}
 .editbar b{font-size:16px}
@@ -225,6 +225,22 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 .updatebar{position:fixed;left:12px;right:12px;top:calc(var(--sat) + 10px);z-index:60;max-width:616px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:18px;background:var(--card);box-shadow:0 8px 30px rgba(0,0,0,.25);animation:rise .3s}
 .updatebar>div{flex:1;min-width:0}.updatebar b{display:block;font-size:15px}.updatebar small{color:var(--muted);font-size:12.5px}
 .icon-btn.sm{width:34px;height:34px;font-size:14px}
+/* v5.1 design pass */
+.ball.big{width:88px;height:88px;border-width:5px;margin:4px auto 14px;display:block;animation:wobble 1.6s ease-in-out infinite}
+.ball.big::after{width:26px;height:26px;margin:-13px 0 0 -13px;border-width:5px}
+@keyframes wobble{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(-14deg)}76%{transform:rotate(11deg)}84%{transform:rotate(-6deg)}92%{transform:rotate(3deg)}}
+.btn.plain{background:none;color:var(--muted)}
+.pillbtn{gap:6px;padding:0 12px 0 10px;min-height:44px;border-radius:22px}.pillbtn svg{font-size:19px}
+.resmodal{position:relative;max-width:640px!important;max-height:92dvh;display:flex;flex-direction:column;padding:0!important;overflow:hidden}
+.resmodal .rscroll{overflow:auto;padding:26px 18px 8px;-webkit-overflow-scrolling:touch}
+.resmodal .rbtns{margin:0;padding:12px 16px calc(14px + var(--sab));border-top:1px solid var(--line);background:var(--bg)}
+.xbtn{position:absolute;top:10px;right:10px;z-index:2;background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,.15)}
+.chip{height:36px;padding:0 14px;border-radius:18px}
+.card .fav{top:0;left:0;width:44px;height:44px}
+.loading{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);padding:24px 0}
+.loading i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--red);animation:spin .8s linear infinite}
+@media(max-width:430px){#h1a{display:none}}
+@media(prefers-reduced-motion:reduce){.ball.big{animation:none}}
 </style></head>
 <body>
 <div id="app">
@@ -235,7 +251,7 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
    <div class="brand"><i class="ball"></i><h1><span id="h1a">Pokémon </span>Showdown</h1></div>
    <div class="row" style="gap:8px">
     <button id="startTop" class="btn primary sm hidden">Start battle</button>
-    <button id="onlineBtn" class="icon-btn badged" aria-label="Online battles"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span id="onBadge" class="badge hidden"></span></button>
+    <button id="onlineBtn" class="btn tint sm badged pillbtn" aria-label="Online battles"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Online<span id="onBadge" class="badge hidden"></span></button>
     <button id="teamsBtn" class="icon-btn" aria-label="Saved teams"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
    </div>
   </div>
@@ -276,7 +292,7 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 
 <!-- ONLINE -->
 <section id="online" class="hidden">
- <header class="nav"><div class="bar"><button id="onBack" class="btn tint sm">‹ Local</button><h1 style="font-size:22px">Battles</h1><button id="onRefresh" class="icon-btn" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button></div></header>
+ <header class="nav"><div class="bar"><button id="onBack" class="btn tint sm">‹ Home</button><h1 style="font-size:22px">Battles</h1><button id="onRefresh" class="icon-btn" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button></div></header>
  <div class="opad" id="onBody"></div>
 </section>
 </div>
@@ -293,7 +309,7 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
  <button id="nameLater" class="linkbtn" style="color:var(--muted);margin-top:10px">Not now</button>
 </div></div>
 <div id="chSheet" class="overlay hidden"><div class="sheet" role="dialog" aria-label="New challenge"><div class="grab"></div><div id="chBody"></div><button id="chClose" class="btn tint" style="width:100%;margin-top:10px">Cancel</button></div></div>
-<div id="handoff" class="overlay center hidden"><div class="sheet card-like"><div class="lock">🔒</div><h2>Pass the device</h2><button class="btn primary" id="readyP2" style="width:100%;margin-top:8px">I'm Player 2</button></div></div>
+<div id="handoff" class="overlay center hidden"><div class="sheet card-like" role="dialog" aria-modal="true" aria-labelledby="handoffTitle"><i class="ball big" aria-hidden="true"></i><h2 id="handoffTitle">Pass to Player 2</h2><button class="btn primary" id="readyP2" style="width:100%;margin-top:8px">I'm Player 2</button><button class="btn plain" id="handoffBack" style="width:100%;margin-top:6px">Back to Player 1's team</button></div></div>
 
 <div id="teamsSheet" class="overlay hidden"><div class="sheet" role="dialog" aria-label="Saved teams">
  <div class="grab"></div>
@@ -309,10 +325,15 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 
 <div id="logSheet" class="overlay hidden"><div class="sheet"><div class="grab"></div><div class="row" style="justify-content:space-between"><h2>Battle log</h2><button id="logClose" class="btn tint sm">Done</button></div><div id="log" class="logs" aria-live="polite"></div></div></div>
 
-<div id="resultModal" class="overlay center hidden"><div class="sheet card-like" style="max-width:640px;max-height:92dvh;overflow:auto" role="dialog" aria-modal="true" aria-labelledby="resTitle">
- <div class="crown">🏆</div><h2 id="resTitle" style="margin:8px 0 2px"></h2><p id="resSub" class="sub" style="margin:0"></p>
- <div id="resTeams"></div>
- <div class="rbtns"><button id="resAgain" class="btn primary">New teams</button><button id="resRematch" class="btn tint">Rematch</button><button id="resClose" class="btn tint">Close</button></div>
+<div id="resultModal" class="overlay center hidden"><div class="sheet card-like resmodal" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+ <button id="resX" class="icon-btn xbtn" aria-label="Close and go to the home screen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ <div class="rscroll"><div class="crown">🏆</div><h2 id="resTitle" style="margin:8px 0 2px"></h2><p id="resSub" class="sub" style="margin:0"></p>
+ <div id="resTeams"></div></div>
+ <div class="rbtns"><button id="resAgain" class="btn primary">New teams</button><button id="resRematch" class="btn tint">Rematch</button><button id="resClose" class="btn tint">View battle</button></div>
+</div></div>
+<div id="askSheet" class="overlay center hidden"><div class="sheet card-like" role="alertdialog" aria-modal="true" aria-labelledby="askTitle" aria-describedby="askMsg" style="max-width:340px">
+ <h2 id="askTitle" style="margin:4px 0 6px"></h2><p id="askMsg" class="sub" style="margin:0 0 18px"></p>
+ <div class="rbtns" style="margin:0"><button id="askNo" class="btn tint">Cancel</button><button id="askYes" class="btn primary">OK</button></div>
 </div></div>
 <div id="resChipWrap" class="hidden" style="position:fixed;left:0;right:0;bottom:calc(76px + var(--sab));display:flex;justify-content:center;z-index:30;pointer-events:none"><button id="showResult" class="btn primary" style="pointer-events:auto;box-shadow:var(--shadow)">🏆 Show result</button></div>
 
