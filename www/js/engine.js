@@ -4,6 +4,7 @@
 (function (root) {
   "use strict";
   const LV = 50;
+  const MAX_TURNS = 900; // safety net: a battle can never run forever
   const STATUS_NAME = { brn: "burned", par: "paralyzed", psn: "poisoned", tox: "badly poisoned", slp: "asleep", frz: "frozen" };
   const STAT_NAME = { atk: "Attack", def: "Defense", spc: "Special", spe: "Speed", acc: "accuracy", eva: "evasiveness" };
 
@@ -72,7 +73,8 @@
       const plan = [0, 1].map(s => {
         const f = forced(st, s), mon = active(st, s);
         if (f) return { s, id: f, slot: -1 };
-        const slot = Math.max(0, Math.min(mon.moves.length - 1, choice[s] | 0));
+        let slot = Math.max(0, Math.min(mon.moves.length - 1, choice[s] | 0));
+        if (mon.moves[slot].pp <= 0) slot = mon.moves.findIndex(x => x.pp > 0); // a move with no PP left can't be used
         return { s, id: mon.moves[slot].id, slot };
       });
       const prio = p => p.id === "recharge" ? 0 : (DEX.moves[p.id].priority || 0);
@@ -120,6 +122,11 @@
       }
       const a0 = alive(st, 0), a1 = alive(st, 1);
       if (!a0 || !a1) { st.over = true; st.winner = a0 === a1 ? -1 : a0 > a1 ? 0 : 1; push({ t: "end", winner: st.winner }); }
+      else if (st.turn >= MAX_TURNS) { // out of turns: more Pokémon standing wins, then more total HP
+        const hp = s => st.sides[s].team.reduce((t, m) => t + m.hp / m.maxhp, 0);
+        st.over = true; st.winner = a0 !== a1 ? (a0 > a1 ? 0 : 1) : hp(0) === hp(1) ? -1 : hp(0) > hp(1) ? 0 : 1;
+        say("The battle has gone on too long — it's called on remaining Pokémon!"); push({ t: "end", winner: st.winner });
+      }
       st.turn++;
       return ev;
     }
@@ -151,10 +158,11 @@
       return true;
     }
 
-    function baseDamage(att, def, power, aK, dK, crit, screen = 1) {
+    function baseDamage(att, def, power, aK, dK, crit, screen = 1, defMult = 1) {
       let A = crit ? att.stats[aK] : stat(att, aK), D = crit ? def.stats[dK] : stat(def, dK);
       if (crit && aK === "atk" && att.status === "brn") A = Math.floor(A / 2);
       if (!crit) D *= screen;
+      D = Math.max(1, Math.floor(D * defMult)); // Explosion halves the target's Defense
       return Math.floor(Math.floor(Math.floor(2 * LV / 5 + 2) * power * A / D) / 50) + 2;
     }
 
@@ -180,7 +188,8 @@
       // Accuracy.
       const selfTarget = mv.cat === "Status" && !mv.status && !mv.boosts && mv.vol !== "confusion" && mv.vol !== "leechseed";
       if (!selfTarget) {
-        if (foe.v.hidden) { push({ t: "miss", side: s, msg: `${foe.name} can't be hit right now!` }); return crashIf(me, mv, s, push); }
+        // Swift (never misses) still hits a Pokémon that is in the middle of Fly / Dig.
+        if (foe.v.hidden && mv.acc !== 0) { push({ t: "miss", side: s, msg: `${foe.name} can't be hit right now!` }); return crashIf(me, mv, s, push); }
         if (mv.needsSleep && foe.status !== "slp") { push({ t: "miss", side: s, msg: `${foe.name} isn't asleep — it failed!` }); return; }
         if (mv.acc) {
           const chance = mv.acc / 100 * accMult(me.boosts.acc) / accMult(foe.boosts.eva);
@@ -210,8 +219,9 @@
           crit = R() < Math.min(255, c) / 256;
           const phys = mv.cat === "Physical", screen = (phys ? fsd.screens.reflect : fsd.screens.lightscreen) ? 2 : 1;
           let power = mv.power;
-          d = baseDamage(me, foe, power, phys ? "atk" : "spc", phys ? "def" : "spc", false, screen);
-          if (crit) d = Math.floor((baseDamage(me, foe, power, phys ? "atk" : "spc", phys ? "def" : "spc", true) - 2) * (2 * LV + 5) / (LV + 5)) + 2;
+          const half = mv.selfKO ? .5 : 1;
+          d = baseDamage(me, foe, power, phys ? "atk" : "spc", phys ? "def" : "spc", false, screen, half);
+          if (crit) d = Math.floor((baseDamage(me, foe, power, phys ? "atk" : "spc", phys ? "def" : "spc", true, 1, half) - 2) * (2 * LV + 5) / (LV + 5)) + 2;
           if (me.types.includes(mv.type)) d = Math.floor(d * 1.5);
           d = Math.floor(d * mult);
           d = Math.max(1, Math.floor(d * ri(217, 255) / 255));
@@ -249,6 +259,7 @@
     }
 
     function crashIf(me, mv, s, push) {
+      if (mv.selfKO) { me.hp = 0; push({ t: "recoil", side: s, msg: `${me.name} fainted from the blast!` }); return; } // Explosion: the user faints even if it misses
       if (mv.crash) { hurt(me, Math.max(1, Math.floor(me.maxhp / 8))); push({ t: "recoil", side: s, msg: `${me.name} kept going and crashed!` }); }
     }
 

@@ -11,23 +11,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with: { node-version: 20, cache: npm }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
-      - name: Install dependencies
-        run: npm install
+      - name: Install dependencies (exact versions from package-lock.json)
+        run: npm ci
       - name: Create Android project
         run: npx cap add android
       - name: Lock to portrait
         run: sed -i 's|android:name=".MainActivity"|android:name=".MainActivity" android:screenOrientation="portrait"|' android/app/src/main/AndroidManifest.xml
+      - name: Set version (each build gets a higher number so phones accept it as an update)
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"$VERSION\"/" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
       - name: Generate app icons
         continue-on-error: true
         run: npx capacitor-assets generate --android --iconBackgroundColor '#ffcb05' --iconBackgroundColorDark '#ffcb05'
       - name: Sync web assets
         run: npx cap sync android
-      - name: Build debug APK
+      - name: Use the app's fixed signing key
+        # Every build must be signed with the same key, or Android refuses to install it over the previous version.
+        # If a repository secret SIGNING_KEYSTORE_B64 is set, that key is used instead of the one in the repo.
+        env:
+          KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+        run: |
+          mkdir -p ~/.android
+          if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore; else cp android-signing/showdown.keystore ~/.android/debug.keystore; fi
+      - name: Build APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
+      - name: Check signature
+        run: |
+          APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1)
+          $APKSIGNER verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | grep -i "SHA-256"
       - uses: actions/upload-artifact@v4
         with:
           name: pokemon-showdown-apk

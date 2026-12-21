@@ -1,5 +1,5 @@
 rules_version = '2';
-// Pokémon Showdown — Cloud Firestore security rules (v5: global players list, usernames, challenge games).
+// Pokémon Showdown — Cloud Firestore security rules (v6: global players list, usernames, challenge games).
 // Paste this into Firebase console → Firestore Database → Rules → Publish.
 //
 // - Every phone signs in anonymously, so each player has a private user id.
@@ -73,8 +73,10 @@ service cloud.firestore {
       match /games/{gid} {
         allow read: if isMember(code) && isPlayerIn(resource.data);
         allow create: if isMember(code)
-          && request.resource.data.keys().hasOnly(['a', 'b', 'aName', 'bName', 'mode', 'status', 'seed', 'choices', 'turn',
+          && request.resource.data.keys().hasOnly(['a', 'b', 'aName', 'bName', 'mode', 'legends', 'live', 'status', 'seed', 'choices', 'turn',
                'pa', 'pb', 'winner', 'survivors', 'forfeitBy', 'appVersion', 'createdAt', 'updatedAt'])
+          && request.resource.data.legends is bool
+          && request.resource.data.live == true
           && request.resource.data.a == request.auth.uid
           && request.resource.data.b is string
           && request.resource.data.b != request.auth.uid
@@ -94,7 +96,8 @@ service cloud.firestore {
           && existsAfter(/databases/$(database)/documents/groups/$(code)/games/$(gid)/lineups/$(request.auth.uid));
         allow update: if isMember(code)
           && isPlayerIn(resource.data)
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'choices', 'turn', 'pa', 'pb', 'winner', 'survivors', 'forfeitBy', 'updatedAt'])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'live', 'choices', 'turn', 'pa', 'pb', 'winner', 'survivors', 'forfeitBy', 'updatedAt'])
+          && request.resource.data.live == (request.resource.data.status in ['waiting', 'active'])
           && request.resource.data.updatedAt == request.time
           && request.resource.data.choices is string
           && request.resource.data.choices.size() >= resource.data.choices.size()

@@ -1,5 +1,5 @@
 /* Pokémon Showdown — UI. Data: window.DEX (data/pokedex.js). Rules: window.Engine (js/engine.js). */
-const APP_VERSION = "4.0"; // bump when battle rules change: replays need the same version
+const APP_VERSION = "5.0"; // bump when battle rules change: replays need the same version
 const E = Engine(DEX); // for info screens; each battle gets its own seeded engines
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
 const newSeed = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0] } catch { return Math.floor(Math.random() * 4294967296) } };
@@ -9,7 +9,8 @@ const $ = id => document.getElementById(id);
 function read(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }
 function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } }
 let allowLegends = read("ks_legends", false);
-const roster = () => fullDex.filter(n => allowLegends || !spById[n].legendary);
+let lineupLegends = false; // online lineups follow the game's setting, not this phone's
+const roster = () => fullDex.filter(n => (draftMode === "online" ? lineupLegends : allowLegends) || !spById[n].legendary);
 const id = n => spById[n].id;
 const art = n => `art/${id(n)}.webp`;
 const types = n => spById[n]?.types || ["Normal"];
@@ -155,6 +156,7 @@ $("logSheet").addEventListener("click", e => { if (e.target.id === "logSheet") $
 
 /* ---------- Battle ---------- */
 let bs = null, picks = [null, null], picker = 0, busy = false, auto = false, logs = [], view = null;
+let battleGen = 0; // bumps whenever a battle starts or is left, so a stale animation can't touch a newer battle
 let BE = E, AIE = E, game = null, flip = 0; // game: {mode:'local'|'turns'|'replay', names, seed, teams, mySide, ...}; flip puts your side at the bottom
 function show(screen) { ["draft", "battle", "online"].forEach(x => $(x).classList.toggle("hidden", screen !== x)); window.scrollTo({ top: 0 }) }
 const K = s => (s ^ flip) === 0 ? "A" : "B";
@@ -165,7 +167,7 @@ const cur = (snap, s) => snap[s].team[snap[s].idx];
 function startBattle(opts) {
   opts = opts || { teams: [[...teams[0]], [...teams[1]]], seed: newSeed(), names: ["Player 1", "Player 2"], mode: "local" };
   if (opts.teams[0].length !== 6 || opts.teams[1].length !== 6) return;
-  game = null; stopAuto(); busy = false; show("battle"); $("toast").classList.add("hidden");
+  battleGen++; game = null; stopAuto(); busy = false; show("battle"); $("toast").classList.add("hidden");
   flip = opts.mySide || 0;
   if (opts.mode === "replay") { auto = true; $("auto").classList.add("hidden"); $("pause").classList.remove("hidden"); }
   $("resultModal").classList.add("hidden"); $("resChipWrap").classList.add("hidden"); $("fx").innerHTML = ""; $("flash").textContent = "";
@@ -262,6 +264,11 @@ function renderMoves() {
   $("pickWho").className = s === 0 ? "p1" : "p2";
   $("pickWho").textContent = `${game.mode === "local" ? "PLAYER " + (s + 1) : game.names[s].toUpperCase()} · ${me.name.toUpperCase()}${other}`;
   $("cpuPick").classList.remove("hidden");
+  const f = BE.forced(bs, s);
+  if (f && game.mode === "turns") { // charging / recharging: nothing to choose, just confirm (also the retry after a failed send)
+    $("moves").innerHTML = `<button class="mv" style="--c:var(--red)" data-i="0"><b>Continue</b><small>${f === "recharge" ? `${esc(me.name)} must recharge` : f === "struggle" ? "No PP left — Struggle" : `${esc(me.name)} keeps going`}</small></button>`;
+    $("cpuPick").classList.add("hidden"); return;
+  }
   $("moves").innerHTML = BE.choices(bs, s).map(c => {
     const m = c.move, x = c.mult; let tag = "";
     if (x !== null && x !== 1) tag = `<span class="tag ${x > 1 ? "se" : x === 0 ? "im" : "nv"}">${multTxt(x)}</span>`;
@@ -273,9 +280,9 @@ function lockPanel(text) { if (bs) { $("pickWho").className = ""; $("pickWho").t
 $("moves").addEventListener("click", e => { const b = e.target.closest(".mv[data-i]"); if (!b || b.disabled || busy) return; buzz(8); picks[picker] = +b.dataset.i; advancePicker(); });
 $("cpuPick").onclick = () => { if (busy || !bs || bs.over || picker > 1) return; picks[picker] = AIE.aiChoose(bs, picker); advancePicker(); };
 async function submitTurnPick(i) {
-  lockPanel("Sending your move…"); const turn = bs.turn;
-  try { const d = await onlineSubmitPick(game.gid, turn, game.mySide, i, game.teams, game.seed); applyGameDoc(d) }
-  catch (e) { toast(e.message, true); if (game && bs && bs.turn === turn) { picks = [null, null]; picker = game.mySide; renderMoves() } return }
+  lockPanel("Sending your move…"); const turn = bs.turn, gen = battleGen;
+  try { const d = await onlineSubmitPick(game.gid, turn, game.mySide, i, game.teams, game.seed); if (gen !== battleGen) return; applyGameDoc(d) }
+  catch (e) { if (gen !== battleGen) return; toast(e.message, true); if (game && bs && bs.turn === turn) { picks = [null, null]; picker = game.mySide; renderMoves() } return }
   if (game && !busy) newTurn();
 }
 // Takes the latest saved game and moves the battle on if there's something new.
@@ -388,13 +395,14 @@ async function playEvent(e) {
 }
 
 async function resolveTurn() {
+  const gen = battleGen;
   busy = true; lockPanel(auto ? "Auto battle…" : "…");
   try {
     const ch = picks.map(x => x < 0 ? 0 : x);
     if (game.mode === "local") game.choices += ch.join("");
     const ev = BE.runTurn(bs, ch);
     for (const e of ev) {
-      if (!bs) return;
+      if (!bs || gen !== battleGen) return;
       // a Pokémon that came back from flying/digging becomes visible again
       if (e.t === "use") { stage(e.side).getAnimations().forEach(a => a.cancel()); stage(e.side).style.opacity = ""; }
       await playEvent(e);
@@ -402,12 +410,12 @@ async function resolveTurn() {
     view = snapNow(); renderBattle([], view);
     // a Pokémon that lost its turn while flying/digging comes back into view
     [0, 1].forEach(s => { if (!bs.sides[s].team[bs.sides[s].idx].v.hidden) stage(s).getAnimations().forEach(a => a.cancel()) });
-  } finally { busy = false }
-  if (!bs) return;
+  } finally { if (gen === battleGen) busy = false }
+  if (!bs || gen !== battleGen) return;
   if (game.mode === "turns") onlineSeen(game.gid, bs.turn - 1);
   if (bs.over) { finish(); return }
   await sleep(auto ? 220 : 120);
-  newTurn();
+  if (gen === battleGen) newTurn();
 }
 
 function teamHtml(side) {
@@ -445,12 +453,12 @@ $("auto").onclick = () => {
 };
 $("pause").onclick = stopAuto;
 function reset() {
-  stopAuto(); busy = false; teams[0].length = 0; teams[1].length = 0; active = 0; bs = null;
+  battleGen++; stopAuto(); busy = false; teams[0].length = 0; teams[1].length = 0; active = 0; bs = null;
   $("resultModal").classList.add("hidden"); $("resChipWrap").classList.add("hidden"); $("fx").innerHTML = "";
   $("search").value = ""; favOnly = false; typeFilter = null; buildChips(); show("draft"); buildGrid(); renderDock();
 }
 function leaveBattle() {
-  const m = game ? game.mode : "local";
+  const m = game ? game.mode : "local"; battleGen++; busy = false;
   stopAuto(); $("resultModal").classList.add("hidden"); $("resChipWrap").classList.add("hidden"); $("fx").innerHTML = "";
   if (typeof onlineStopWait === "function") onlineStopWait();
   if (m === "local") reset(); else { bs = null; game = null; openOnline() }
@@ -468,4 +476,20 @@ $("exitBtn").onclick = () => {
   if (!bs || bs.over || !game || game.mode !== "local") { leaveBattle(); return } // online games are saved; come back any time
   if (confirm("Leave this battle and start over?")) leaveBattle();
 };
+/* ---------- Android back button ---------- */
+// Closes the top sheet, then steps back a screen; on the home screen it leaves the app.
+function goBack() {
+  for (const id of ["infoSheet", "logSheet", "teamsSheet", "chSheet", "resultModal"]) { const el = $(id); if (el && !el.classList.contains("hidden")) { el.classList.add("hidden"); return true } }
+  const ns = $("nameSheet"); if (ns && !ns.classList.contains("hidden")) { $("nameLater").click(); return true }
+  if (!$("handoff").classList.contains("hidden")) { $("handoff").classList.add("hidden"); return true }
+  if (!$("battle").classList.contains("hidden")) { $("exitBtn").click(); return true }
+  if (!$("online").classList.contains("hidden")) { show("draft"); return true }
+  if (draftMode === "online") { $("editBack").click(); return true }
+  return false;
+}
+(function hookBackButton() {
+  const C = window.Capacitor; if (!C) return;
+  const App = (C.Plugins && C.Plugins.App) || (C.registerPlugin && C.registerPlugin("App")); if (!App || !App.addListener) return;
+  try { App.addListener("backButton", () => { if (!goBack()) App.exitApp() }) } catch { }
+})();
 buildChips(); buildGrid(); renderDock();

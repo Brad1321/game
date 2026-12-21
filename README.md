@@ -22,6 +22,10 @@ Every friend needs the APK on their own phone. The game is pass-the-phone: two p
 
 See [`online/SETUP.md`](online/SETUP.md) for the one-time Firebase setup. Then tap the 🌐 globe in the app to create or join a group.
 
+## Updating the app on phones
+
+Every build is signed with the same key (`android-signing/showdown.keystore`) and gets a higher version number, so a new APK installs over the old one and keeps saved teams and your username. The Android back button closes sheets and steps back through screens.
+
 ## Changing the game later
 
 - Edit `www/index.html`, push to GitHub, run the workflow again, and share the new APK. Friends install it over the old one (saved teams are kept as long as the app isn't uninstalled).

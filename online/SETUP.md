@@ -14,7 +14,7 @@ Firebase console → **Security → Authentication** (older menus: **Build → A
 - Choose **Start in production mode** → **Create**.
 
 ## 3. Add the security rules
-_Updated for v5 (usernames can be changed). If you published rules before, paste and publish them again._
+_Updated for v6 (games now carry a legendaries setting and an in-progress flag). If you published rules before, paste and publish them again._
 
 In Firestore, open the **Rules** tab, delete what's there, paste everything from [`firestore.rules`](firestore.rules), and press **Publish**.
 
@@ -29,7 +29,7 @@ These config values are designed to be public — the security rules protect the
 ## Playing
 - The first time the app opens it asks for a **username** (tap a suggestion or type one). That puts you on the **Players** list everyone shares — no rooms or codes. Change it any time with **Edit** on the Battles screen.
 - The 🌐 button opens **Battles**; its red badge counts battle requests, your moves and new results.
-- Tap **Challenge** next to a player, choose **Take turns** or **Auto battle**, and pick a lineup for that one battle. It's locked once sent, and your friend can't see it.
+- Tap **Challenge** next to a player, choose **Take turns** or **Auto battle** (and whether legendaries are allowed), and pick a lineup for that one battle. It's locked once sent, and your friend can't see it.
 - Your friend sees it under **Battle requests**, taps **Accept**, and locks in their own lineup.
   - **Take turns:** each of you picks a move whenever you open the app; the turn plays out once you've both picked.
   - **Auto battle:** the CPU fights both lineups straight away; you both see the result under **Results**.
@@ -37,7 +37,10 @@ These config values are designed to be public — the security rules protect the
 - Config lives in `www/config.js`: the Firebase keys, `globalGroup` (the shared players list) and `suggestedNames` for the first-run screen.
 
 ## Good to know
-- Free limits are 50,000 reads and 20,000 writes per day — far more than a group of friends uses.
+- Free limits are 50,000 reads and 20,000 writes per day. The app only downloads games that are still in progress (finished ones are kept on the phone), so usage stays small however many games you play.
 - Firebase projects on Spark don't pause when idle.
 - Everyone should use the same app version; the members list marks friends on an older one.
 - Uninstalling the app (or clearing its data) gives that phone a new player ID. Leave the group first if you can; otherwise rejoin with a different name.
+
+## Installing updates
+Every APK is signed with the same key (`android-signing/`), so a new version installs straight over the old one and keeps your username. The very first install of v5 needs the old app uninstalled once, because earlier builds were each signed with a different temporary key.

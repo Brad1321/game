@@ -53,31 +53,14 @@ async function apiJoin(code,name){
   return{code,group_name:g.data().name,player_id:me_,player_name:name};
  });
 }
-async function apiCreate(groupName,name){
- const me_=await uid();name=cleanName(name);groupName=cleanName(groupName)||"Showdown crew";
- if(!name)throw new Error("Enter your name (letters and numbers)");
- return fbCall(async()=>{
-  for(let tries=0;tries<5;tries++){
-   const a=new Uint32Array(6);crypto.getRandomValues(a);const code=[...a].map(x=>ALPH[x%ALPH.length]).join("");
-   if((await FB.getDoc(D("groups",code))).exists())continue;
-   const b=FB.writeBatch(fdb);
-   b.set(D("groups",code),{name:groupName,createdBy:me_,createdAt:FB.serverTimestamp()});
-   b.set(D("groups",code,"names",nameKey(name)),{uid:me_});
-   b.set(D("groups",code,"players",me_),{name,nameKey:name.toLowerCase(),team:null,appVersion:APP_VERSION,joinedAt:FB.serverTimestamp(),updatedAt:FB.serverTimestamp()});
-   await b.commit();
-   return{code,group_name:groupName,player_id:me_,player_name:name};
-  }
-  throw new Error("Couldn't make a new invite code. Try again.");
- });
-}
 // Everyone who installs the app shares one global player list.
-const GLOBAL=CFG.globalGroup||"SHWD42";
+const GLOBAL=CFG.globalGroup||"PKMN26";
 async function apiJoinGlobal(name){
  const me_=await uid();name=cleanName(name);
  if(!name)throw new Error("Pick a username (letters and numbers)");
  const g=await fbCall(()=>FB.getDoc(D("groups",GLOBAL)));
  if(g.exists()){
-  try{return await apiJoin(GLOBAL,name)}catch(e){throw new Error(/already uses/.test(e.message)?`The username ${name} is taken. Try another.`:e.message)}
+  try{return await apiJoin(GLOBAL,name)}catch(e){throw new Error(/already uses|refused/.test(e.message)?`The username ${name} is taken. Try another.`:e.message)}
  }
  return fbCall(async()=>{
   const b=FB.writeBatch(fdb);
@@ -103,21 +86,15 @@ async function apiRename(newName){
   }
   b.update(D("groups",me.code,"players",me_),{name:newName,nameKey:newName.toLowerCase(),updatedAt:FB.serverTimestamp()});
   await b.commit();return newName;
- });
-}
-async function apiLeave(){
- const me_=await uid();
- return fbCall(async()=>{
-  const p=await FB.getDoc(D("groups",me.code,"players",me_));const b=FB.writeBatch(fdb);
-  if(p.exists()){const nk=nameKey(p.data().name),n=await FB.getDoc(D("groups",me.code,"names",nk));if(n.exists()&&n.data().uid===me_)b.delete(D("groups",me.code,"names",nk));b.delete(D("groups",me.code,"players",me_))}
-  await b.commit();
- });
+ }).catch(e=>{throw /refused/.test(e.message)?new Error(`The username ${newName} was just taken. Try another.`):e});
 }
 
 /* ---------- Challenge games ---------- */
 // games/{id}: a = challenger, b = opponent, mode 'turns' | 'auto', status waiting → active → done
 // (or declined / cancelled). seed + choices (2 digits per turn: a's move, b's move) rebuild the battle exactly.
 // pa / pb hold the move each player has picked for the current turn.
+// live = still waiting or being played (lets the app download only games in progress).
+// legends = whether legendary Pokémon are allowed in this game (the challenger decides).
 // games/{id}/lineups/{uid}: each player's 6 Pokémon — written once, hidden from the other player until both are locked in.
 const G=gid=>D("groups",me.code,"games",gid);
 const L=(gid,u)=>D("groups",me.code,"games",gid,"lineups",u);
@@ -139,27 +116,41 @@ function simAuto(teams,seed){
 }
 const survivorsOf=(w,al)=>w<0?0:al[w];
 
+// Only games still in progress are downloaded each refresh; finished games are kept on the phone,
+// so the number of reads stays small however many games you play.
+const gamesKey=code=>"ks_games_"+code;
 async function apiState(){
  const me_=await uid();const code=me.code;
  return fbCall(async()=>{
   const [g,mine]=await Promise.all([FB.getDoc(D("groups",code)),FB.getDoc(D("groups",code,"players",me_))]);
   if(!g.exists())throw new Error("This group no longer exists.");
   if(!mine.exists())throw new Error("You are not in this group any more. Join again with the invite code.");
-  const games=FB.collection(fdb,"groups",code,"games");
-  const [ps,ga,gb]=await Promise.all([FB.getDocs(FB.collection(fdb,"groups",code,"players")),
-   FB.getDocs(FB.query(games,FB.where("a","==",me_))),FB.getDocs(FB.query(games,FB.where("b","==",me_)))]);
+  const games=FB.collection(fdb,"groups",code,"games"),q=(f,live,n)=>FB.query(games,FB.where(f,"==",me_),FB.where("live","==",live),...(n?[FB.limit(n)]:[]));
+  const cache=read(gamesKey(code),null),first=!Array.isArray(cache);
+  const reqs=[FB.getDocs(FB.collection(fdb,"groups",code,"players")),FB.getDocs(q("a",true)),FB.getDocs(q("b",true))];
+  if(first)reqs.push(FB.getDocs(q("a",false,30)),FB.getDocs(q("b",false,30))); // new phone: fetch some history once
+  const [ps,...gs]=await Promise.all(reqs);
   if(mine.data().appVersion!==APP_VERSION){const b=FB.writeBatch(fdb);b.update(D("groups",code,"players",me_),{appVersion:APP_VERSION,updatedAt:FB.serverTimestamp()});b.commit().catch(()=>{})}
+  const byId=new Map((first?[]:cache).map(x=>[x.id,x]));
+  const fresh=gs.flatMap(r=>r.docs).map(gameData),freshIds=new Set(fresh.map(x=>x.id));
+  fresh.forEach(x=>byId.set(x.id,x));
+  // A game that was in progress last time but isn't now has just finished (or was declined/cancelled): fetch its final state.
+  const ended=[...byId.values()].filter(x=>x.live!==false&&!freshIds.has(x.id)&&["waiting","active"].includes(x.status));
+  const finals=await Promise.all(ended.map(x=>FB.getDoc(G(x.id)).then(d=>d.exists()?gameData(d):null).catch(()=>null)));
+  finals.forEach((d,i)=>{if(d)byId.set(d.id,d);else byId.delete(ended[i].id)});
+  const list=[...byId.values()].sort((a,b)=>b.updatedAt-a.updatedAt);
+  const keep=list.filter(x=>["waiting","active"].includes(x.status)).concat(list.filter(x=>!["waiting","active"].includes(x.status)).slice(0,60));
+  write(gamesKey(code),keep);
   const members=ps.docs.map(d=>({id:d.id,name:d.data().name,app_version:d.data().appVersion})).sort((a,b)=>a.name.localeCompare(b.name));
-  const list=[...ga.docs,...gb.docs].map(gameData).sort((a,b)=>b.updatedAt-a.updatedAt);
-  return{group:{name:g.data().name,code},members,games:list};
+  return{group:{name:g.data().name,code},members,games:keep.sort((a,b)=>b.updatedAt-a.updatedAt)};
  });
 }
-async function apiChallenge(oppId,oppName,mode,team){
+async function apiChallenge(oppId,oppName,mode,team,legends){
  const me_=await uid();
  return fbCall(async()=>{
   const ref=FB.doc(FB.collection(fdb,"groups",me.code,"games")),b=FB.writeBatch(fdb);
   b.set(L(ref.id,me_),{team});
-  b.set(ref,{a:me_,b:oppId,aName:me.player_name,bName:oppName,mode,status:"waiting",seed:newSeed(),choices:"",turn:0,pa:null,pb:null,
+  b.set(ref,{a:me_,b:oppId,aName:me.player_name,bName:oppName,mode,legends:!!legends,live:true,status:"waiting",seed:newSeed(),choices:"",turn:0,pa:null,pb:null,
    winner:null,survivors:0,forfeitBy:null,appVersion:APP_VERSION,createdAt:FB.serverTimestamp(),updatedAt:FB.serverTimestamp()});
   await b.commit();return ref.id;
  });
@@ -169,12 +160,13 @@ async function apiRespond(gid,accept,team){
  return fbCall(async()=>{
   const b=FB.writeBatch(fdb);
   if(accept)b.set(L(gid,me_),{team});
-  b.update(G(gid),{status:accept?"active":"declined",updatedAt:FB.serverTimestamp()});
+  b.update(G(gid),{status:accept?"active":"declined",live:!!accept,updatedAt:FB.serverTimestamp()});
   await b.commit();
  });
 }
-async function apiCancel(gid){return fbCall(async()=>{const b=FB.writeBatch(fdb);b.update(G(gid),{status:"cancelled",updatedAt:FB.serverTimestamp()});await b.commit()})}
-async function apiGame(gid){return fbCall(async()=>{const d=await FB.getDoc(G(gid));if(!d.exists())throw new Error("That game no longer exists.");return gameData(d)})}
+async function apiCancel(gid){return fbCall(async()=>{const b=FB.writeBatch(fdb);b.update(G(gid),{status:"cancelled",live:false,updatedAt:FB.serverTimestamp()});await b.commit()})}
+async function apiGame(gid){return fbCall(async()=>{const d=await FB.getDoc(G(gid));if(!d.exists())throw new Error("That game no longer exists.");const g=gameData(d);cacheGame(g);return g})}
+function cacheGame(g){const k=gamesKey(me.code),c=read(k,null);if(!Array.isArray(c))return;const i=c.findIndex(x=>x.id===g.id);if(i>=0)c[i]=g;else c.unshift(g);write(k,c)}
 async function apiLineups(g){
  return fbCall(async()=>{
   const [a,b]=await Promise.all([FB.getDoc(L(g.id,g.a)),FB.getDoc(L(g.id,g.b))]);
@@ -188,7 +180,7 @@ async function apiResolveAuto(gid,teams,seed){
  return fbCall(()=>FB.runTransaction(fdb,async tx=>{
   const snap=await tx.get(G(gid)),g=snap.data();
   if(g.status!=="active"||g.mode!=="auto")return{id:gid,...g};
-  const r=simAuto(teams,seed),upd={status:"done",choices:r.choices,turn:r.choices.length/2,winner:r.winner,survivors:survivorsOf(r.winner,r.alive),updatedAt:FB.serverTimestamp()};
+  const r=simAuto(teams,seed),upd={status:"done",live:false,choices:r.choices,turn:r.choices.length/2,winner:r.winner,survivors:survivorsOf(r.winner,r.alive),updatedAt:FB.serverTimestamp()};
   tx.update(G(gid),upd);return{id:gid,...g,...upd};
  }));
 }
@@ -203,7 +195,7 @@ async function apiSubmitPick(gid,turn,mySide,pick,teams,seed){
   else{
    upd.choices=g.choices+pa+pb;upd.turn=g.turn+1;upd.pa=null;upd.pb=null;
    const r=simFromChoices(teams,seed,upd.choices);
-   if(r.over||upd.turn>=MAX_TURNS){const w=r.over?r.winner:r.alive[0]===r.alive[1]?-1:r.alive[0]>r.alive[1]?0:1;upd.status="done";upd.winner=w;upd.survivors=survivorsOf(w,r.alive)}
+   if(r.over||upd.turn>=MAX_TURNS){const w=r.over?r.winner:r.alive[0]===r.alive[1]?-1:r.alive[0]>r.alive[1]?0:1;upd.status="done";upd.live=false;upd.winner=w;upd.survivors=survivorsOf(w,r.alive)}
   }
   tx.update(G(gid),upd);return{id:gid,...g,...upd};
  }));
@@ -212,7 +204,7 @@ async function apiForfeit(gid,mySide){
  const me_=await uid();
  return fbCall(()=>FB.runTransaction(fdb,async tx=>{
   const g=(await tx.get(G(gid))).data();if(g.status!=="active")return;
-  tx.update(G(gid),{status:"done",winner:1-mySide,survivors:0,forfeitBy:me_,pa:null,pb:null,updatedAt:FB.serverTimestamp()});
+  tx.update(G(gid),{status:"done",live:false,winner:1-mySide,survivors:0,forfeitBy:me_,pa:null,pb:null,updatedAt:FB.serverTimestamp()});
  }));
 }
 
@@ -243,7 +235,7 @@ async function resolveStuckAuto(){
 
 /* ---------- Screens ---------- */
 function ago(ts){const s=(Date.now()-ts)/1000;if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";return Math.floor(s/86400)+"d ago"}
-const modeTxt=m=>m==="auto"?"Auto battle":"Take turns";
+const modeTxt=(m,g)=>(m==="auto"?"Auto battle":"Take turns")+(g&&g.legends?" · Legendaries":"");
 const nameOf=(id,fallback)=>{const m=gstate&&gstate.members&&gstate.members.find(x=>x.id===id);return m?m.name:fallback};
 const resSeen=gid=>!!read("ks_res_"+gid,false);
 function onlineResultSeen(gid){if(gid)write("ks_res_"+gid,true)}
@@ -269,7 +261,7 @@ function gameView(g){
   btns=`<button class="btn ${fresh?"primary":"tint"} sm" data-watch="${g.id}">${fresh?"See result":"Replay"}</button>`;
  }
  else{group="closed";line=g.status==="declined"?`<b>${esc(opp)}</b> declined`:`Challenge to <b>${esc(opp)}</b> cancelled`;btns=""}
- return{group,html:`<div class="bat"><div class="fmain">${line}<div class="wl">${modeTxt(g.mode)} · ${ago(g.updatedAt)}</div></div><div class="row" style="gap:6px">${btns}</div></div>`};
+ return{group,html:`<div class="bat"><div class="fmain">${line}<div class="wl">${modeTxt(g.mode,g)} · ${ago(g.updatedAt)}</div></div><div class="row" style="gap:6px">${btns}</div></div>`};
 }
 function renderOnline(){
  const b=$("onBody");$("onRefresh").classList.toggle("invis",!me);$("onRefresh").classList.toggle("spin",onLoading);
@@ -334,24 +326,26 @@ $("nameLater").onclick=()=>{$("nameSheet").classList.add("hidden");try{sessionSt
 /* ---------- Challenge flow ---------- */
 function onlineChallenge(oppId){
  const opp=gstate&&gstate.members.find(m=>m.id===oppId);if(!opp)return;
- let mode=read("ks_lastmode","turns");
+ let mode=read("ks_lastmode","turns"),legends=!!read("ks_lastlegends",false);
  const draw=()=>{$("chBody").innerHTML=`<h2>Challenge ${esc(opp.name)}</h2>
   <div class="seg" id="chSeg" style="margin:4px 0 10px"><div data-m="turns" class="${mode==="turns"?"on":""}">Take turns</div><div data-m="auto" class="${mode==="auto"?"on":""}">Auto battle</div></div>
   <p class="sub" style="margin:0 0 16px">${mode==="turns"?`You each pick a move every turn, whenever you open the app. The turn plays out once you've both picked.`:`The CPU battles both lineups as soon as ${esc(opp.name)} locks theirs in. You both watch the same result.`}<br><br>Pick a lineup for this game only. ${esc(opp.name)} won't see it, and it can't be changed once sent.</p>
+  <label class="toggle" style="margin:0 0 16px"><span><b>Allow legendary Pokémon</b><small>Mewtwo, Mew and the legendary birds</small></span><input type="checkbox" id="chLegends" ${legends?"checked":""}></label>
   <button id="chGo" class="btn primary" style="width:100%">Pick your lineup</button>`;
+  $("chLegends").onchange=e=>{legends=e.target.checked};
   $("chSeg").onclick=e=>{const d=e.target.closest("[data-m]");if(d){mode=d.dataset.m;draw()}};
-  $("chGo").onclick=()=>{write("ks_lastmode",mode);$("chSheet").classList.add("hidden");pickLineup({kind:"challenge",opp,mode},`Lineup vs ${opp.name}`,"Send challenge")};
+  $("chGo").onclick=()=>{write("ks_lastmode",mode);write("ks_lastlegends",legends);$("chSheet").classList.add("hidden");pickLineup({kind:"challenge",opp,mode,legends},`Lineup vs ${opp.name}`,"Send challenge")};
  };
  draw();$("chSheet").classList.remove("hidden");
 }
 function acceptChallenge(gid){
  const g=gstate&&gstate.games.find(x=>x.id===gid);if(!g)return;
- pickLineup({kind:"accept",g},`Lineup vs ${g.aName}`,"Lock in lineup");
+ pickLineup({kind:"accept",g,legends:!!g.legends},`Lineup vs ${nameOf(g.a,g.aName)}${g.legends?" · legendaries on":""}`,"Lock in lineup");
 }
 let stash=null,lineupCtx=null;
 function pickLineup(ctx,label,cta){
  lineupCtx=ctx;stash={teams:[[...teams[0]],[...teams[1]]],active};
- draftMode="online";active=0;teams[0]=(read("ks_lastlineup",[])||[]).filter(n=>roster().includes(n)).slice(0,6);teams[1]=[];
+ draftMode="online";lineupLegends=!!ctx.legends;active=0;teams[0]=(read("ks_lastlineup",[])||[]).filter(n=>roster().includes(n)).slice(0,6);teams[1]=[];
  $("editBar").querySelector("b").textContent=label;window.onlineCtaText=cta;
  $("search").value="";favOnly=false;typeFilter=null;buildChips();show("draft");buildGrid();renderDock();
 }
@@ -362,10 +356,11 @@ function exitOnlineEdit(){
 }
 async function saveOnlineTeam(){
  const t=[...teams[0]],ctx=lineupCtx;if(t.length!==6||!ctx)return;
+ if(!ctx.legends&&t.some(n=>spById[n].legendary)){toast("Legendary Pokémon aren't allowed in this game.",true);return}
  if(!confirm("Lock in this lineup? It can't be changed for this game."))return;
  const btn=$("cta");btn.disabled=true;btn.textContent="Sending…";write("ks_lastlineup",t);
  try{
-  if(ctx.kind==="challenge"){await apiChallenge(ctx.opp.id,ctx.opp.name,ctx.mode,t);toast(`Challenge sent to ${ctx.opp.name}`);exitOnlineEdit();return}
+  if(ctx.kind==="challenge"){await apiChallenge(ctx.opp.id,ctx.opp.name,ctx.mode,t,ctx.legends);toast(`Challenge sent to ${ctx.opp.name}`);exitOnlineEdit();return}
   await apiRespond(ctx.g.id,true,t);
   exitOnlineEdit();await openGame(ctx.g.id);
  }catch(e){toast(e.message,true);renderDock()}
