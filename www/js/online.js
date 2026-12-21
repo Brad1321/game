@@ -34,7 +34,8 @@ const nameKey=n=>{const k=n.toLowerCase();return k==="."||k===".."?k+"_":k};
 const cleanCode=c=>(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 const ALPH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const toMs=t=>t&&t.toMillis?t.toMillis():typeof t==="number"?t:Date.parse(t)||0;
-async function fbCall(fn){try{return await fn()}catch(e){throw friendly(e)}}
+const OFFLINE="Can't reach the server. Check your internet connection.";
+async function fbCall(fn){if(navigator.onLine===false)throw new Error(OFFLINE);try{return await fn()}catch(e){throw friendly(e)}}
 
 async function apiJoin(code,name){
  const me_=await uid();code=cleanCode(code);name=cleanName(name);
@@ -260,7 +261,8 @@ function gameView(g){
   const fresh=!resSeen(g.id);if(fresh)line+=` <span class="tag new">New</span>`;
   btns=`<button class="btn ${fresh?"primary":"tint"} sm" data-watch="${g.id}">${fresh?"See result":"Replay"}</button>`;
  }
- else{group="closed";line=g.status==="declined"?`<b>${esc(opp)}</b> declined`:`Challenge to <b>${esc(opp)}</b> cancelled`;btns=""}
+ else{group="done";const mineSent=mine===0; // declined / cancelled challenges are listed with the results so nothing vanishes silently
+  line=g.status==="declined"?(mineSent?`<b>${esc(opp)}</b> declined your challenge`:`You declined <b>${esc(opp)}</b>`):(mineSent?`You cancelled your challenge to <b>${esc(opp)}</b>`:`<b>${esc(opp)}</b> cancelled their challenge`);btns=""}
  return{group,html:`<div class="bat"><div class="fmain">${line}<div class="wl">${modeTxt(g.mode,g)} · ${ago(g.updatedAt)}</div></div><div class="row" style="gap:6px">${btns}</div></div>`};
 }
 function renderOnline(){

@@ -300,8 +300,9 @@ $("moves").addEventListener("click", e => { const b = e.target.closest(".mv[data
 $("cpuPick").onclick = () => { if (busy || !bs || bs.over || picker > 1) return; picks[picker] = AIE.aiChoose(bs, picker); advancePicker(); };
 async function submitTurnPick(i) {
   lockPanel("Sending your move…"); const turn = bs.turn, gen = battleGen;
-  try { const d = await onlineSubmitPick(game.gid, turn, game.mySide, i, game.teams, game.seed); if (gen !== battleGen) return; applyGameDoc(d) }
-  catch (e) { if (gen !== battleGen) return; toast(e.message, true); if (game && bs && bs.turn === turn) { picks = [null, null]; picker = game.mySide; renderMoves() } return }
+  const slow = setTimeout(() => { if (gen === battleGen && bs && bs.turn === turn) lockPanel("Still sending… check your connection") }, 5000);
+  try { const d = await onlineSubmitPick(game.gid, turn, game.mySide, i, game.teams, game.seed); clearTimeout(slow); if (gen !== battleGen) return; applyGameDoc(d) }
+  catch (e) { clearTimeout(slow); if (gen !== battleGen) return; toast(e.message, true); if (game && bs && bs.turn === turn) { picks = [null, null]; picker = game.mySide; renderMoves() } return }
   if (game && !busy) newTurn();
 }
 // Takes the latest saved game and moves the battle on if there's something new.

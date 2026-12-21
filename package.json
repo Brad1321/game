@@ -1,6 +1,6 @@
 {
   "name": "pokemon-showdown",
-  "version": "5.1.1",
+  "version": "5.1.2",
   "private": true,
   "description": "Pokémon Showdown — a two-player draft and battle game for friends",
   "dependencies": {
