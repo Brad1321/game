@@ -6,5 +6,9 @@ window.SHOWDOWN_CONFIG = {
     authDomain: "pokemonshowdown-3e934.firebaseapp.com",
     projectId: "pokemonshowdown-3e934",
     appId: "1:415899383822:web:38d95402676fcfac6ea45f"
-  }
+  },
+  // One shared players list for everyone with the app.
+  globalGroup: "53EQCE",
+  // Tap-to-pick usernames on the first-run screen (hidden once taken).
+  suggestedNames: ["Steamy Boy", "Sammy Spenny"]
 };

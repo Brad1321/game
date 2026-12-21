@@ -1,5 +1,5 @@
 rules_version = '2';
-// Pokémon Showdown — Cloud Firestore security rules (v4: challenge games).
+// Pokémon Showdown — Cloud Firestore security rules (v5: global players list, usernames, challenge games).
 // Paste this into Firebase console → Firestore Database → Rules → Publish.
 //
 // - Every phone signs in anonymously, so each player has a private user id.
@@ -57,10 +57,14 @@ service cloud.firestore {
           && request.resource.data.team == null
           && request.resource.data.joinedAt == request.time
           && request.resource.data.updatedAt == request.time;
+        // You can change your own username (it must be one you hold in /names) and app version.
         allow update: if signedIn()
           && uid == request.auth.uid
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['appVersion', 'updatedAt'])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'nameKey', 'appVersion', 'updatedAt'])
           && request.resource.data.appVersion is string
+          && validName(request.resource.data.name)
+          && request.resource.data.nameKey == request.resource.data.name.lower()
+          && getAfter(/databases/$(database)/documents/groups/$(code)/names/$(request.resource.data.nameKey)).data.uid == request.auth.uid
           && request.resource.data.updatedAt == request.time;
         allow delete: if signedIn() && uid == request.auth.uid;
       }

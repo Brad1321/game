@@ -430,6 +430,7 @@ function finish(fs) {
   const m = game.mode;
   $("resAgain").textContent = m === "local" ? "New teams" : "Back to games";
   $("resRematch").textContent = m === "local" ? "Rematch" : m === "turns" ? "New challenge" : "Watch again";
+  if (m !== "local" && typeof onlineResultSeen === "function" && (bs.over || forf || game.done)) { onlineResultSeen(game.gid); renderBadge() }
   buzz([40, 60, 40]);
   setTimeout(() => { if (bs && (bs.over || forf || game.mode !== "local")) { $("resultModal").classList.remove("hidden"); $("resChipWrap").classList.remove("hidden") } }, 400);
 }

@@ -219,6 +219,9 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 .brand{flex:1;min-width:0}.brand h1{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:clamp(19px,5.6vw,26px)}
 .bar>.row{flex:none}
 @media(max-width:380px){#h1a{display:none}}
+.badged{position:relative}.badge{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.namechips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}.namechips:empty{display:none}
+.avatar.lg{width:44px;height:44px;font-size:20px}.tag.new{background:var(--red);color:#fff}
 </style></head>
 <body>
 <div id="app">
@@ -229,7 +232,7 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
    <div class="brand"><i class="ball"></i><h1><span id="h1a">Pokémon </span>Showdown</h1></div>
    <div class="row" style="gap:8px">
     <button id="startTop" class="btn primary sm hidden">Start battle</button>
-    <button id="onlineBtn" class="icon-btn" aria-label="Play online"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button>
+    <button id="onlineBtn" class="icon-btn badged" aria-label="Online battles"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span id="onBadge" class="badge hidden"></span></button>
     <button id="teamsBtn" class="icon-btn" aria-label="Saved teams"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
    </div>
   </div>
@@ -270,13 +273,21 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 
 <!-- ONLINE -->
 <section id="online" class="hidden">
- <header class="nav"><div class="bar"><button id="onBack" class="btn tint sm">‹ Local</button><h1 style="font-size:22px">Online</h1><button id="onRefresh" class="icon-btn" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button></div></header>
+ <header class="nav"><div class="bar"><button id="onBack" class="btn tint sm">‹ Local</button><h1 style="font-size:22px">Battles</h1><button id="onRefresh" class="icon-btn" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button></div></header>
  <div class="opad" id="onBody"></div>
 </section>
 </div>
 <div id="toast" class="toast hidden" role="status"></div>
 
 <!-- overlays -->
+<div id="nameSheet" class="overlay center hidden"><div class="sheet card-like" role="dialog" aria-labelledby="nameTitle">
+ <div class="lock">👤</div><h2 id="nameTitle">Choose a username</h2><p id="nameSub" class="sub" style="margin:-4px 0 14px"></p>
+ <div id="nameChips" class="namechips"></div>
+ <input id="nameInput" class="field" maxlength="20" placeholder="e.g. Krista" autocomplete="off" autocapitalize="words" enterkeyhint="done" style="width:100%;text-align:center;font-size:18px">
+ <p id="nameErr" class="err" style="min-height:1em;margin:8px 0 0"></p>
+ <button id="nameGo" class="btn primary" style="width:100%;margin-top:8px">Continue</button>
+ <button id="nameLater" class="linkbtn" style="color:var(--muted);margin-top:10px">Not now</button>
+</div></div>
 <div id="chSheet" class="overlay hidden"><div class="sheet" role="dialog" aria-label="New challenge"><div class="grab"></div><div id="chBody"></div><button id="chClose" class="btn tint" style="width:100%;margin-top:10px">Cancel</button></div></div>
 <div id="handoff" class="overlay center hidden"><div class="sheet card-like"><div class="lock">🔒</div><h2>Pass the device</h2><button class="btn primary" id="readyP2" style="width:100%;margin-top:8px">I'm Player 2</button></div></div>
 

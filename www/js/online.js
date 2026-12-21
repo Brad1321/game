@@ -70,6 +70,41 @@ async function apiCreate(groupName,name){
   throw new Error("Couldn't make a new invite code. Try again.");
  });
 }
+// Everyone who installs the app shares one global player list.
+const GLOBAL=CFG.globalGroup||"53EQCE";
+async function apiJoinGlobal(name){
+ const me_=await uid();name=cleanName(name);
+ if(!name)throw new Error("Pick a username (letters and numbers)");
+ const g=await fbCall(()=>FB.getDoc(D("groups",GLOBAL)));
+ if(g.exists()){
+  try{return await apiJoin(GLOBAL,name)}catch(e){throw new Error(/already uses/.test(e.message)?`The username ${name} is taken. Try another.`:e.message)}
+ }
+ return fbCall(async()=>{
+  const b=FB.writeBatch(fdb);
+  b.set(D("groups",GLOBAL),{name:"Pokémon Showdown",createdBy:me_,createdAt:FB.serverTimestamp()});
+  b.set(D("groups",GLOBAL,"names",nameKey(name)),{uid:me_});
+  b.set(D("groups",GLOBAL,"players",me_),{name,nameKey:name.toLowerCase(),team:null,appVersion:APP_VERSION,joinedAt:FB.serverTimestamp(),updatedAt:FB.serverTimestamp()});
+  await b.commit();
+  return{code:GLOBAL,group_name:"Pokémon Showdown",player_id:me_,player_name:name};
+ });
+}
+async function apiRename(newName){
+ const me_=await uid();newName=cleanName(newName);
+ if(!newName)throw new Error("Pick a username (letters and numbers)");
+ return fbCall(async()=>{
+  const p=await FB.getDoc(D("groups",me.code,"players",me_)),old=p.data().name,ok=nameKey(old),nk=nameKey(newName);
+  if(old===newName)return newName;
+  const b=FB.writeBatch(fdb);
+  if(nk!==ok){
+   const t=await FB.getDoc(D("groups",me.code,"names",nk));
+   if(t.exists()&&t.data().uid!==me_)throw new Error(`The username ${newName} is taken. Try another.`);
+   if(!t.exists())b.set(D("groups",me.code,"names",nk),{uid:me_});
+   const o=await FB.getDoc(D("groups",me.code,"names",ok));if(o.exists()&&o.data().uid===me_)b.delete(D("groups",me.code,"names",ok));
+  }
+  b.update(D("groups",me.code,"players",me_),{name:newName,nameKey:newName.toLowerCase(),updatedAt:FB.serverTimestamp()});
+  await b.commit();return newName;
+ });
+}
 async function apiLeave(){
  const me_=await uid();
  return fbCall(async()=>{
@@ -190,7 +225,9 @@ async function refreshOnline(quiet){
  onLoading=true;if(!quiet)renderOnline();
  try{gstate=await apiState();write("ks_online_state",gstate);onError=""}
  catch(e){onError=e&&e.message||"";if(/not in this group|no longer exists/.test(onError))forget()}
- onLoading=false;if(!$("online").classList.contains("hidden"))renderOnline();
+ // First time on this version: don't flag every old result as new.
+ if(gstate&&gstate.games&&!read("ks_resinit",false)){gstate.games.filter(g=>g.status==="done").forEach(g=>onlineResultSeen(g.id));write("ks_resinit",true)}
+ onLoading=false;renderBadge();if(!$("online").classList.contains("hidden"))renderOnline();
  resolveStuckAuto();
 }
 function openOnline(){
@@ -207,8 +244,18 @@ async function resolveStuckAuto(){
 /* ---------- Screens ---------- */
 function ago(ts){const s=(Date.now()-ts)/1000;if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";return Math.floor(s/86400)+"d ago"}
 const modeTxt=m=>m==="auto"?"Auto battle":"Take turns";
+const nameOf=(id,fallback)=>{const m=gstate&&gstate.members&&gstate.members.find(x=>x.id===id);return m?m.name:fallback};
+const resSeen=gid=>!!read("ks_res_"+gid,false);
+function onlineResultSeen(gid){if(gid)write("ks_res_"+gid,true)}
+// What's waiting for you: battle requests, your moves, and results you haven't looked at.
+function pendingCount(){
+ if(!me||!gstate||!gstate.games)return 0;
+ return gstate.games.filter(g=>{const mine=g.a===me.player_id?0:1;
+  return(g.status==="waiting"&&mine===1)||(g.status==="active"&&g.mode==="turns"&&(mine===0?g.pa:g.pb)==null)||(g.status==="done"&&!resSeen(g.id))}).length;
+}
+function renderBadge(){const n=pendingCount(),el=$("onBadge");el.textContent=n>9?"9+":n;el.classList.toggle("hidden",!n)}
 function gameView(g){
- const mine=g.a===me.player_id?0:1,opp=mine===0?g.bName:g.aName,myPick=mine===0?g.pa:g.pb;
+ const mine=g.a===me.player_id?0:1,opp=mine===0?nameOf(g.b,g.bName):nameOf(g.a,g.aName),myPick=mine===0?g.pa:g.pb;
  let group,line,btns;
  if(g.status==="waiting"&&mine===1){group="invite";line=`<b>${esc(opp)}</b> challenged you`;btns=`<button class="btn tint sm" data-decline="${g.id}">Decline</button><button class="btn primary sm" data-accept="${g.id}">Accept</button>`}
  else if(g.status==="waiting"){group="waiting";line=`Waiting for <b>${esc(opp)}</b> to accept`;btns=`<button class="btn tint sm" data-cancel="${g.id}">Cancel</button>`}
@@ -218,7 +265,8 @@ function gameView(g){
  else if(g.status==="done"){
   group="done";const fb=g.forfeitBy,won=g.winner===mine;
   line=fb?(fb===me.player_id?`You forfeited to <b>${esc(opp)}</b>`:`<b>${esc(opp)}</b> forfeited`):g.winner<0?`You drew with <b>${esc(opp)}</b>`:won?`You beat <b>${esc(opp)}</b>`:`<b>${esc(opp)}</b> beat you`;
-  btns=`<button class="btn tint sm" data-watch="${g.id}">${g.mode==="auto"&&!seenTurns(g.id)?"Watch":"Replay"}</button>`;
+  const fresh=!resSeen(g.id);if(fresh)line+=` <span class="tag new">New</span>`;
+  btns=`<button class="btn ${fresh?"primary":"tint"} sm" data-watch="${g.id}">${fresh?"See result":"Replay"}</button>`;
  }
  else{group="closed";line=g.status==="declined"?`<b>${esc(opp)}</b> declined`:`Challenge to <b>${esc(opp)}</b> cancelled`;btns=""}
  return{group,html:`<div class="bat"><div class="fmain">${line}<div class="wl">${modeTxt(g.mode)} · ${ago(g.updatedAt)}</div></div><div class="row" style="gap:6px">${btns}</div></div>`};
@@ -227,30 +275,21 @@ function renderOnline(){
  const b=$("onBody");$("onRefresh").classList.toggle("invis",!me);$("onRefresh").classList.toggle("spin",onLoading);
  if(!onlineReady()){b.innerHTML=`<div class="ocard center"><div class="big">🌐</div><h2>Online play isn't set up yet</h2><p class="sub">This copy of the app hasn't been connected to an online group server.</p></div>`;return}
  if(!me){
-  b.innerHTML=`<div class="ocard"><div class="big" style="text-align:center">🌐</div><h2 style="text-align:center">Battle your friends</h2><p class="sub" style="text-align:center;margin-top:0">Join your friends' group with their invite code, or start a new one.</p>
-  <div class="seg" id="onSeg" style="margin:16px 0"><div data-t="join" class="${onTab==="join"?"on":""}">Join a group</div><div data-t="create" class="${onTab==="create"?"on":""}">Create a group</div></div>
-  <label class="lbl">Your name</label><input id="onName" class="field" maxlength="20" placeholder="e.g. Krista" autocomplete="off" value="${esc(read("ks_myname",""))}">
-  ${onTab==="join"?`<label class="lbl">Invite code</label><input id="onCode" class="field mono" maxlength="8" placeholder="ABC123" autocomplete="off" autocapitalize="characters">`:`<label class="lbl">Group name</label><input id="onGroup" class="field" maxlength="20" placeholder="e.g. Showdown crew" autocomplete="off">`}
-  <button id="onGo" class="btn primary" style="width:100%;margin-top:16px">${onTab==="join"?"Join group":"Create group"}</button>
-  ${onError?`<p class="err">${esc(onError)}</p>`:""}</div>`;
-  $("onSeg").onclick=e=>{const d=e.target.closest("[data-t]");if(d){onTab=d.dataset.t;onError="";renderOnline()}};
-  $("onGo").onclick=joinOrCreate;
+  b.innerHTML=`<div class="ocard center"><div class="big">👋</div><h2>Choose a username</h2><p class="sub" style="margin-top:0">Pick the name your friends will see on the players list.</p><button id="onPick" class="btn primary" style="width:100%;margin-top:6px">Choose username</button>${onError?`<p class="err">${esc(onError)}</p>`:""}</div>`;
+  $("onPick").onclick=()=>openNameSheet(false);
   return;
  }
- const g=gstate||{group:{name:me.group_name,code:me.code},members:[],games:[]};
+ const g=gstate||{group:{name:me.group_name,code:me.code},members:[],games:[]};renderBadge();
  const views=g.games.map(gameView),sec=(key,title,limit=50)=>{const r=views.filter(v=>v.group===key).slice(0,limit);return r.length?`<div class="gsec">${title}</div>${r.map(v=>v.html).join("")}`:""};
- const gamesHtml=sec("invite","Challenges for you")+sec("yourturn","Your move")+sec("waiting","Waiting")+sec("done","Finished",10);
+ const gamesHtml=sec("invite","Battle requests")+sec("yourturn","Your move")+sec("waiting","Waiting for a friend")+sec("done","Results",10);
  const members=g.members.map(p=>{const isMe=p.id===me.player_id,old=p.app_version&&p.app_version!==APP_VERSION;
   return `<div class="frow"><div class="avatar">${esc(p.name.slice(0,1).toUpperCase())}</div><div class="fmain"><div class="fname">${esc(p.name)}${isMe?' <span class="tag">You</span>':""}${old&&!isMe?' <span class="tag warn">Older app</span>':""}</div></div>${isMe?"":`<button class="btn primary sm" data-challenge="${p.id}">Challenge</button>`}</div>`}).join("");
  b.innerHTML=`
- <div class="ocard"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="lbl" style="margin:0">Group</div><h2 style="margin:2px 0 0">${esc(g.group.name)}</h2></div><button id="onShare" class="btn tint sm">Share code</button></div>
-  <div class="codebox"><span class="lbl" style="margin:0">Invite code</span><span class="code">${esc(g.group.code)}</span></div></div>
- <div class="ocard"><h3>Games</h3>${gamesHtml||'<p class="sub" style="margin:0">No games yet. Challenge a member below — you each lock in a lineup for that one game.</p>'}</div>
- <div class="ocard"><h3>Members</h3>${members||'<p class="sub">Nobody here yet.</p>'}${g.members.length<2?`<p class="sub">Share the invite code so friends can join.</p>`:""}</div>
- ${onError?`<p class="err">${esc(onError)}</p>`:""}
- <p class="sub" style="text-align:center">Signed in as <b>${esc(me.player_name)}</b> · <button id="onLeave" class="linkbtn">Leave group</button></p>`;
- $("onShare").onclick=()=>shareCode(g.group);
- $("onLeave").onclick=leaveGroup;
+ <div class="ocard"><div class="row" style="justify-content:space-between"><div class="row" style="gap:12px;min-width:0"><div class="avatar lg">${esc(me.player_name.slice(0,1).toUpperCase())}</div><div style="min-width:0"><div class="lbl" style="margin:0">Your username</div><h2 style="margin:0;overflow:hidden;text-overflow:ellipsis">${esc(me.player_name)}</h2></div></div><button id="onRename" class="btn tint sm">Edit</button></div></div>
+ <div class="ocard"><h3>Battles</h3>${gamesHtml||'<p class="sub" style="margin:0">No battles yet. Tap <b>Challenge</b> next to a player below — you each pick a secret lineup for that one battle.</p>'}</div>
+ <div class="ocard"><h3>Players</h3>${members||'<p class="sub">Nobody here yet.</p>'}${g.members.length<2?`<p class="sub">Send your friends the app — they'll appear here once they pick a username.</p>`:""}</div>
+ ${onError?`<p class="err">${esc(onError)}</p>`:""}`;
+ $("onRename").onclick=()=>openNameSheet(true);
  const on=(sel,fn)=>b.querySelectorAll(`[data-${sel}]`).forEach(x=>x.onclick=()=>fn(x.dataset[sel],x));
  on("challenge",id=>onlineChallenge(id));
  on("accept",id=>acceptChallenge(id));
@@ -259,27 +298,38 @@ function renderOnline(){
  on("open",id=>openGame(id));
  on("watch",id=>openGame(id));
 }
-async function joinOrCreate(){
- const name=$("onName").value.trim();if(!name){onError="Enter your name";renderOnline();return}
- write("ks_myname",name);
- const btn=$("onGo");btn.disabled=true;btn.textContent="Connecting…";
+// Username sheet: first-time setup (rename=false) or changing your name.
+function openNameSheet(rename){
+ $("nameTitle").textContent=rename?"Edit username":"Choose a username";
+ $("nameSub").textContent=rename?"Your friends will see the new name straight away.":"Pick the name your friends will see. You can change it later.";
+ $("nameInput").value=rename&&me?me.player_name:read("ks_myname","");$("nameErr").textContent="";
+ $("nameLater").textContent=rename?"Cancel":"Not now — just play on this phone";
+ $("nameGo").textContent=rename?"Save":"Continue";$("nameGo").disabled=false;
+ renderNameSuggestions(rename);
+ $("nameSheet").dataset.rename=rename?"1":"";$("nameSheet").classList.remove("hidden");
+ setTimeout(()=>$("nameInput").focus(),150);
+}
+// One-tap suggested usernames (from config.js); hidden once someone has taken them.
+async function renderNameSuggestions(rename){
+ const box=$("nameChips"),list=(CFG.suggestedNames||[]).map(cleanName).filter(Boolean);
+ box.innerHTML="";if(rename||!list.length)return;
+ box.innerHTML=list.map(n=>`<button class="chip" data-sug="${esc(n)}">${esc(n)}</button>`).join("");
+ box.querySelectorAll("[data-sug]").forEach(c=>c.onclick=()=>{$("nameInput").value=c.dataset.sug;box.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c))});
+ try{await uid();for(const c of box.querySelectorAll("[data-sug]")){const t=await FB.getDoc(D("groups",GLOBAL,"names",nameKey(c.dataset.sug)));if(t.exists())c.remove()}}catch{}
+}
+async function submitName(){
+ const rename=!!$("nameSheet").dataset.rename,name=cleanName($("nameInput").value);
+ if(!name){$("nameErr").textContent="Use letters and numbers (up to 20).";return}
+ const btn=$("nameGo");btn.disabled=true;btn.textContent=rename?"Saving…":"Checking…";$("nameErr").textContent="";
  try{
-  const r=onTab==="join"?await apiJoin($("onCode").value,name):await apiCreate($("onGroup").value,name);
-  me=r;write("ks_online",me);onError="";gstate=null;
-  await refreshOnline();
-  toast(onTab==="create"?"Group created! Share the invite code with friends.":"You're in! Challenge someone from the members list.");
- }catch(e){onError=e.message;renderOnline()}
+  if(rename){const n=await apiRename(name);me.player_name=n;write("ks_online",me);toast("Username updated")}
+  else{me=await apiJoinGlobal(name);write("ks_online",me);write("ks_myname",name);gstate=null;toast(`Welcome, ${me.player_name}!`)}
+  $("nameSheet").classList.add("hidden");onError="";await refreshOnline(true);
+ }catch(e){$("nameErr").textContent=e.message;btn.disabled=false;btn.textContent=rename?"Save":"Continue"}
 }
-async function shareCode(g){
- const text=`Join my Pokémon Showdown group "${g.name}" — invite code: ${g.code}`;
- try{if(navigator.share){await navigator.share({text});return}}catch{return}
- try{await navigator.clipboard.writeText(g.code);toast("Invite code copied")}catch{toast("Invite code: "+g.code)}
-}
-async function leaveGroup(){
- if(!confirm("Leave this group? You'll lose access to your games in it."))return;
- try{await apiLeave()}catch(e){toast(e.message,true);return}
- forget();renderOnline();
-}
+$("nameGo").onclick=submitName;
+$("nameInput").addEventListener("keydown",e=>{if(e.key==="Enter")submitName()});
+$("nameLater").onclick=()=>{$("nameSheet").classList.add("hidden");try{sessionStorage.setItem("ks_namelater","1")}catch{}};
 
 /* ---------- Challenge flow ---------- */
 function onlineChallenge(oppId){
@@ -331,7 +381,7 @@ async function openGame(gid){
  if(g.status==="waiting"||g.status==="declined"||g.status==="cancelled"){refreshOnline(true);return}
  let t;try{t=await apiLineups(g)}catch(e){toast(e.message,true);return}
  if(g.status==="active"&&g.mode==="auto"){try{g=await apiResolveAuto(g.id,t,g.seed)}catch(e){toast(e.message,true);return}}
- const mine=g.a===me.player_id?0:1,names=mine===0?["You",g.bName]:[g.aName,"You"];
+ const mine=g.a===me.player_id?0:1,names=mine===0?["You",nameOf(g.b,g.bName)]:[nameOf(g.a,g.aName),"You"];
  if(g.appVersion!==APP_VERSION&&g.status==="done")toast("This game was played on a different app version, so the replay may differ.");
  const base={teams:t,seed:Number(g.seed),names,mySide:mine,gid:g.id,oppId:mine===0?g.b:g.a,choices:g.choices,winner:g.winner,forfeitSide:g.forfeitBy?(g.forfeitBy===g.a?0:1):undefined,
   done:g.status==="done",myPickSent:g.status==="active"&&(mine===0?g.pa:g.pb)!=null};
@@ -360,6 +410,15 @@ $("forfeitBtn").onclick=async()=>{
 $("chClose").onclick=()=>$("chSheet").classList.add("hidden");
 $("chSheet").addEventListener("click",e=>{if(e.target.id==="chSheet")$("chSheet").classList.add("hidden")});
 $("onlineBtn").onclick=openOnline;
+(function startOnline(){
+ if(!onlineReady())return;
+ if(me&&me.code!==GLOBAL)forget(); // older test groups → the global list
+ let later=false;try{later=!!sessionStorage.getItem("ks_namelater")}catch{}
+ if(!me&&!later)setTimeout(()=>openNameSheet(false),400);
+ renderBadge();refreshOnline(true);
+ setInterval(()=>{if(!document.hidden&&me&&$("online").classList.contains("hidden")&&(!game||game.mode==="local"))refreshOnline(true)},60000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&me)refreshOnline(true)});
+})();
 $("onBack").onclick=()=>show("draft");
 $("onRefresh").onclick=()=>refreshOnline();
 $("editBack").onclick=exitOnlineEdit;
