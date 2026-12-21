@@ -8,7 +8,7 @@ window.SHOWDOWN_CONFIG = {
     appId: "1:415899383822:web:38d95402676fcfac6ea45f"
   },
   // One shared players list for everyone with the app.
-  globalGroup: "53EQCE",
+  globalGroup: "SHWD42", // fresh list (the old "Dads joy" group, 53EQCE, is no longer used)
   // Tap-to-pick usernames on the first-run screen (hidden once taken).
-  suggestedNames: ["Steamy Boy", "Sammy Spenny"]
+  suggestedNames: ["Tall Guy", "Steamy Boy", "Sammy Spenny"]
 };

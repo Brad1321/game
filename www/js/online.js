@@ -71,7 +71,7 @@ async function apiCreate(groupName,name){
  });
 }
 // Everyone who installs the app shares one global player list.
-const GLOBAL=CFG.globalGroup||"53EQCE";
+const GLOBAL=CFG.globalGroup||"SHWD42";
 async function apiJoinGlobal(name){
  const me_=await uid();name=cleanName(name);
  if(!name)throw new Error("Pick a username (letters and numbers)");
