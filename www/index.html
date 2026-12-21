@@ -222,6 +222,9 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 .badged{position:relative}.badge{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
 .namechips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}.namechips:empty{display:none}
 .avatar.lg{width:44px;height:44px;font-size:20px}.tag.new{background:var(--red);color:#fff}
+.updatebar{position:fixed;left:12px;right:12px;top:calc(var(--sat) + 10px);z-index:60;max-width:616px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:18px;background:var(--card);box-shadow:0 8px 30px rgba(0,0,0,.25);animation:rise .3s}
+.updatebar>div{flex:1;min-width:0}.updatebar b{display:block;font-size:15px}.updatebar small{color:var(--muted);font-size:12.5px}
+.icon-btn.sm{width:34px;height:34px;font-size:14px}
 </style></head>
 <body>
 <div id="app">
@@ -279,6 +282,7 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 </div>
 <div id="toast" class="toast hidden" role="status"></div>
 
+<div id="updateBar" class="updatebar hidden" role="status"><span>⬆️</span><div><b>Update available</b><small id="updateText"></small></div><button id="updateGo" class="btn primary sm">Update</button><button id="updateLater" class="icon-btn sm" aria-label="Not now">✕</button></div>
 <!-- overlays -->
 <div id="nameSheet" class="overlay center hidden"><div class="sheet card-like" role="dialog" aria-labelledby="nameTitle">
  <div class="lock">👤</div><h2 id="nameTitle">Choose a username</h2><p id="nameSub" class="sub" style="margin:-4px 0 14px"></p>
@@ -313,8 +317,10 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 <div id="resChipWrap" class="hidden" style="position:fixed;left:0;right:0;bottom:calc(76px + var(--sab));display:flex;justify-content:center;z-index:30;pointer-events:none"><button id="showResult" class="btn primary" style="pointer-events:auto;box-shadow:var(--shadow)">🏆 Show result</button></div>
 
 <script src="config.js"></script>
+<script src="build.js"></script>
 <script src="firebase.js"></script>
 <script src="data/pokedex.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/game.js"></script>
-<script src="js/online.js"></script></body></html>
+<script src="js/online.js"></script>
+<script src="js/update.js"></script></body></html>

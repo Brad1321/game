@@ -275,12 +275,13 @@ function renderOnline(){
  const views=g.games.map(gameView),sec=(key,title,limit=50)=>{const r=views.filter(v=>v.group===key).slice(0,limit);return r.length?`<div class="gsec">${title}</div>${r.map(v=>v.html).join("")}`:""};
  const gamesHtml=sec("invite","Battle requests")+sec("yourturn","Your move")+sec("waiting","Waiting for a friend")+sec("done","Results",10);
  const members=g.members.map(p=>{const isMe=p.id===me.player_id,old=p.app_version&&p.app_version!==APP_VERSION;
-  return `<div class="frow"><div class="avatar">${esc(p.name.slice(0,1).toUpperCase())}</div><div class="fmain"><div class="fname">${esc(p.name)}${isMe?' <span class="tag">You</span>':""}${old&&!isMe?' <span class="tag warn">Older app</span>':""}</div></div>${isMe?"":`<button class="btn primary sm" data-challenge="${p.id}">Challenge</button>`}</div>`}).join("");
+  return `<div class="frow"><div class="avatar">${esc(p.name.slice(0,1).toUpperCase())}</div><div class="fmain"><div class="fname">${esc(p.name)}${isMe?' <span class="tag">You</span>':""}${old&&!isMe?` <span class="tag warn">${p.app_version.localeCompare(APP_VERSION,undefined,{numeric:true})>0?"Newer app":"Older app"}</span>`:""}</div></div>${isMe?"":`<button class="btn primary sm" data-challenge="${p.id}">Challenge</button>`}</div>`}).join("");
  b.innerHTML=`
  <div class="ocard"><div class="row" style="justify-content:space-between"><div class="row" style="gap:12px;min-width:0"><div class="avatar lg">${esc(me.player_name.slice(0,1).toUpperCase())}</div><div style="min-width:0"><div class="lbl" style="margin:0">Your username</div><h2 style="margin:0;overflow:hidden;text-overflow:ellipsis">${esc(me.player_name)}</h2></div></div><button id="onRename" class="btn tint sm">Edit</button></div></div>
  <div class="ocard"><h3>Battles</h3>${gamesHtml||'<p class="sub" style="margin:0">No battles yet. Tap <b>Challenge</b> next to a player below — you each pick a secret lineup for that one battle.</p>'}</div>
  <div class="ocard"><h3>Players</h3>${members||'<p class="sub">Nobody here yet.</p>'}${g.members.length<2?`<p class="sub">Send your friends the app — they'll appear here once they pick a username.</p>`:""}</div>
- ${onError?`<p class="err">${esc(onError)}</p>`:""}`;
+ ${onError?`<p class="err">${esc(onError)}</p>`:""}
+ <p class="sub" style="text-align:center;font-size:12px">App version ${esc(APP_VERSION)} · ${esc(window.appBuildLabel?appBuildLabel():"")}</p>`;
  $("onRename").onclick=()=>openNameSheet(true);
  const on=(sel,fn)=>b.querySelectorAll(`[data-${sel}]`).forEach(x=>x.onclick=()=>fn(x.dataset[sel],x));
  on("challenge",id=>onlineChallenge(id));
@@ -324,8 +325,16 @@ $("nameInput").addEventListener("keydown",e=>{if(e.key==="Enter")submitName()});
 $("nameLater").onclick=()=>{$("nameSheet").classList.add("hidden");try{sessionStorage.setItem("ks_namelater","1")}catch{}};
 
 /* ---------- Challenge flow ---------- */
+// Both phones must run the same battle rules, or a turn-by-turn game plays out differently on each.
+function versionBlock(otherVersion,name){
+ if(!otherVersion||otherVersion===APP_VERSION)return false;
+ const newer=otherVersion.localeCompare(APP_VERSION,undefined,{numeric:true})>0;
+ toast(newer?`${name} has a newer version of the app. Update yours first${window.updateInfo&&updateInfo()?" — tap Update at the top":""}.`:`${name} is on an older version of the app. Ask them to update and open it, then try again.`,true);
+ return true;
+}
 function onlineChallenge(oppId){
  const opp=gstate&&gstate.members.find(m=>m.id===oppId);if(!opp)return;
+ if(versionBlock(opp.app_version,opp.name))return;
  let mode=read("ks_lastmode","turns"),legends=!!read("ks_lastlegends",false);
  const draw=()=>{$("chBody").innerHTML=`<h2>Challenge ${esc(opp.name)}</h2>
   <div class="seg" id="chSeg" style="margin:4px 0 10px"><div data-m="turns" class="${mode==="turns"?"on":""}">Take turns</div><div data-m="auto" class="${mode==="auto"?"on":""}">Auto battle</div></div>
@@ -340,6 +349,7 @@ function onlineChallenge(oppId){
 }
 function acceptChallenge(gid){
  const g=gstate&&gstate.games.find(x=>x.id===gid);if(!g)return;
+ if(versionBlock(g.appVersion,nameOf(g.a,g.aName)))return;
  pickLineup({kind:"accept",g,legends:!!g.legends},`Lineup vs ${nameOf(g.a,g.aName)}${g.legends?" · legendaries on":""}`,"Lock in lineup");
 }
 let stash=null,lineupCtx=null;

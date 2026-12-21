@@ -26,6 +26,12 @@ See [`online/SETUP.md`](online/SETUP.md) for the one-time Firebase setup. Then t
 
 Every build is signed with the same key (`android-signing/showdown.keystore`) and gets a higher version number, so a new APK installs over the old one and keeps saved teams and your username. The Android back button closes sheets and steps back through screens.
 
+## Update prompt
+
+Each APK knows its build number. When the app opens it checks this repo's latest release; if there's a newer build, a banner offers **Update**, which downloads the APK in the phone's browser — open it and tap Install. Players' usernames and teams are kept.
+
+**Changing battle rules:** bump `APP_VERSION` in `www/js/game.js` (and `version` in `package.json`), then push. Online challenges only work between players on the same `APP_VERSION`, so nobody plays a turn-by-turn game where the two phones compute different results; the app tells players to update first.
+
 ## Changing the game later
 
 - Edit `www/index.html`, push to GitHub, run the workflow again, and share the new APK. Friends install it over the old one (saved teams are kept as long as the app isn't uninstalled).
