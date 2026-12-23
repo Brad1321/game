@@ -36,6 +36,7 @@ const why = () => sh(`dumpsys activity exit-info ${PKG}`).split("\n").filter(l =
 
 try {
   adb("logcat", "-G", "16M");
+  sh("settings put global hide_error_dialogs 1"); await sleep(120000); // a freshly started emulator is busy for a while
   adb("install", "-r", process.env.APK); say("installed on Android " + sh("getprop ro.build.version.release").trim());
   const perms = sh(`dumpsys package ${PKG}`); ok(!/LOCATION|SCHEDULE_EXACT/.test(perms.split("install permissions")[0].split("requested permissions")[1] || perms), "app doesn't ask for location or alarms");
   launch(); await sleep(12000); await ready();
