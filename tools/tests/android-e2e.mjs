@@ -31,7 +31,11 @@ const until = async (f, ms, step = 1000) => { const t = Date.now(); while (Date.
 const vis = id => js(`!!document.getElementById("${id}")&&document.getElementById("${id}").offsetParent!==null||!document.getElementById("${id}").classList.contains("hidden")`);
 const launch = () => sh(`am start -W -n ${PKG}/.MainActivity`);
 
+const mem = () => { const t = sh(`dumpsys meminfo ${PKG}`), g = k => (new RegExp(k + ":?\\s+(\\d+)").exec(t) || [])[1]; return `memory KB total=${g("TOTAL PSS")} graphics=${g("Graphics")} native=${g("Native Heap")}` };
+const why = () => sh(`dumpsys activity exit-info ${PKG}`).split("\n").filter(l => /reason=|description|timestamp/.test(l)).slice(0, 9).join("\n");
+
 try {
+  adb("logcat", "-G", "16M");
   adb("install", "-r", process.env.APK); say("installed on Android " + sh("getprop ro.build.version.release").trim());
   const perms = sh(`dumpsys package ${PKG}`); ok(!/LOCATION|SCHEDULE_EXACT/.test(perms.split("install permissions")[0].split("requested permissions")[1] || perms), "app doesn't ask for location or alarms");
   launch(); await sleep(12000); await ready();
@@ -49,10 +53,12 @@ try {
 
   // share sheet
   await js(`document.getElementById("onBack").click();startBattle({teams:[["Charizard","Pikachu","Gengar","Blastoise","Dragonite","Alakazam"],["Venusaur","Snorlax","Gyarados","Jolteon","Machamp","Starmie"]],seed:5,names:["Player 1","Player 2"],mode:"local"});document.getElementById("auto").click()`);
-  ok(await until(() => js(`!document.getElementById("resultModal").classList.contains("hidden")`), 240000), "local auto battle finishes"); await sleep(800); shot("6-result");
+  let tick = 0; const done = await until(async () => { if (!(tick++ % 8)) say("  " + mem()); if (!pid()) return true; return js(`!document.getElementById("resultModal").classList.contains("hidden")`, 10000) }, 240000, 1500);
+  if (!pid()) { ok(false, "app stayed open through a battle"); say(why()); launch(); await sleep(12000); await ready(); }
+  else { ok(done, "local auto battle finishes"); say("  " + mem()); await sleep(800); shot("6-result");
   say(await js("shareText()")); js(`document.getElementById("resShare").click()`).catch(() => { }); await sleep(4000); shot("7-share");
   ok(/ChooserActivity|ResolverActivity|intentresolver/i.test(sh("dumpsys activity activities | grep -i resumed")), "share sheet opens"); sh("input keyevent 4"); await sleep(1500);
-  await js(`document.getElementById("resX").click()`); await sleep(800);
+  await js(`document.getElementById("resX").click()`); await sleep(800); }
 
   // physical back button
   await js(`document.getElementById("onlineBtn").click()`); await sleep(1500); sh("input keyevent 4"); await sleep(1200);
@@ -69,6 +75,7 @@ try {
     m = /text="Steamy Boy challenged you[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(ui);
     if (ok(!!m, "notification visible in the shade")) { sh(`input tap ${(+m[1] + +m[3]) / 2} ${(+m[2] + +m[4]) / 2}`); await sleep(7000); shot("9-opened"); await ready(); ok(await until(() => js(`!document.getElementById("online").classList.contains("hidden")&&document.getElementById("onBody").innerText.includes("challenged you")`), 15000), "tapping it opens Battles with the request"); shot("10-battles") }
   }
-} catch (e) { ok(false, "stopped: " + (e.stack || e)); try { shot("error") } catch { } }
+} catch (e) { ok(false, "stopped: " + (e.stack || e)); try { say(why()); shot("error") } catch { } }
+try { fs.writeFileSync(OUT + "/crash.txt", adb("logcat", "-d", "-b", "crash")); fs.writeFileSync(OUT + "/system.txt", adb("logcat", "-d").split("\n").filter(l => /lmkd|lowmemory|killing|has died|pokemonshowdown|tombstone|DEBUG|WindowManager|ActivityTaskManager/i.test(l)).slice(-900).join("\n")) } catch { }
 fs.writeFileSync(OUT + "/logcat.txt", (() => { try { return adb("logcat", "-d").split("\n").filter(l => /Runner|Capacitor|WM-|checkBattles|AndroidRuntime|JSEngine|chromium/i.test(l)).slice(-500).join("\n") } catch { return "" } })());
 say(fails ? `${fails} FAILED` : "ALL PASSED"); process.exit(0);
