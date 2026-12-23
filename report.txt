@@ -1,0 +1,44 @@
+installed on Android 14
+OK   app doesn't ask for location or alarms
+OK   username screen on first open
+OK   signed in and on the players list
+OK   notification card offered
+OK   Android asks to allow notifications
+OK   card shows notifications on
+OK   test notification arrives
+    NotificationRecord(0x02e6d5ae: pkg=com.friends.pokemonshowdown user=UserHandle{0} id=7002 tag=null importance=4 key=0|com.friends.pokemonshowdown|7002|null|10192: Notification(channel=battles shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0x00000000 vis=PRIVATE))
+      icon=Icon(typ=RESOURCE pkg=com.friends.pokemonshowdown id=0x7f070062)
+                android.title=String (Notifications are working 🎉)
+  memory KB total=90041 graphics=0 native=20222
+  memory KB total=102311 graphics=0 native=20398
+  memory KB total=102889 graphics=0 native=20430
+  memory KB total=103225 graphics=0 native=20434
+OK   local auto battle finishes
+  memory KB total=103822 graphics=0 native=20470
+Pokémon Showdown · 24 turns
+🏆 Player 2 beat Player 1 4–0
+
+Player 2
+🌿⚪💧⚡🥊💧
+⬛⬛🟩🟩🟩🟩
+
+Player 1
+🔥⚡👻💧🐉🔮
+⬛⬛⬛⬛⬛⬛
+OK   share sheet opens
+  battle 1: finished; memory KB total=104441 graphics=0 native=20610
+  battle 2: finished; memory KB total=106132 graphics=0 native=20626
+  battle 3: finished; memory KB total=107232 graphics=0 native=20682
+  battle 4: finished; memory KB total=108252 graphics=0 native=20686
+  battle 5: finished; memory KB total=110288 graphics=0 native=20686
+  battle 6: finished; memory KB total=111170 graphics=0 native=20698
+  battle 7: finished; memory KB total=112470 graphics=0 native=20730
+  battle 8: finished; memory KB total=113620 graphics=0 native=20738
+OK   eight battles in a row without the app closing
+OK   back button returns home without closing the app
+OK   app process is gone
+{"gid":"g1797994290034","to":"uw4q0kiaetm"}
+OK   challenge notification with the app closed (after 9 min)
+OK   notification visible in the shade
+OK   tapping it opens Battles with the request
+ALL PASSED

@@ -1,0 +1,900 @@
+12-23 02:42:06.434  1681  2865 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:07.595     0     0 I init    : processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-23 02:42:07.599     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-23 02:42:07.601     0     0 I init    : starting service 'exec 23 (/system/bin/lmkd --reinit)'...
+12-23 02:42:07.622     0     0 I init    : ... started service 'exec 23 (/system/bin/lmkd --reinit)' has pid 4661
+12-23 02:42:07.455   134   134 I lowmemorykiller: lmkd data connection established
+12-23 02:42:07.489   134   134 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-23 02:42:07.489   134   134 I lowmemorykiller: Properties reinitilized
+12-23 02:42:07.489  4661  4661 I lowmemorykiller: lmkd updated properties successfully
+12-23 02:42:07.489   134   134 I lowmemorykiller: lmkd data connection dropped
+12-23 02:42:07.489   134   134 I lowmemorykiller: closing lmkd data connection
+12-23 02:42:07.670     0     0 I init    : Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 4661) exited with status 0 oneshot service took 0.067000 seconds in background
+12-23 02:42:07.673     0     0 I init    : Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 4661) process group...
+12-23 02:42:07.635   521  2146 D OomAdjuster: Not killing cached processes
+12-23 02:42:08.090  1630  1630 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
+12-23 02:42:10.903  1572  1920 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:10.912  1572  1627 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:10.957  1778  3129 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:11.000  3918  4069 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:11.002  1778  2504 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:11.038  2667  2905 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:11.047  1778  3129 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:11.091  1778  2296 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:11.114  2667  2904 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:11.373  2667  2904 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:11.391  2667  2905 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:11.393  2667  2904 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:11.407  1681  1787 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:12.611  1409  3893 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.gms.chimera_debug [CONTEXT service_id=204 ]
+12-23 02:42:12.611  1409  3893 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.gms.chimera_debug
+12-23 02:42:12.642   521   549 D OomAdjuster: Not killing cached processes
+12-23 02:42:12.899  1452  3380 I GmsDebugLogger: [78] 
+12-23 02:42:12.999  1452  3380 I GmsDebugLogger: [73] 1801
+12-23 02:42:13.000  1452  3380 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[VisionBarcode.optional:231818100800],[MapsCoreDynamite.integ:264320701100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800],[MlkitBarcodeUi.optional:231818100000]
+12-23 02:42:13.136  1452  1489 I GmsDebugLogger: [46] container:2318189190800
+12-23 02:42:13.151   521  2186 I ActivityManager: Process com.google.android.gms (pid 1452) has died: fg  BTOP
+12-23 02:42:13.337     0     0 W binder_debug: 17 callbacks suppressed
+12-23 02:42:13.173   521  2165 I ActivityManager: Process com.google.android.gms.persistent (pid 1409) has died: fg  BTOP
+12-23 02:42:13.175   521  2165 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService in 210989ms for start-requested
+12-23 02:42:13.200  4759  4759 E .gms.persistent: Not starting debugger since process cannot load the jdwp agent.
+12-23 02:42:13.353  4813  4813 E gle.android.gms: Not starting debugger since process cannot load the jdwp agent.
+12-23 02:42:13.855  4813  4889 I GmsDebugLogger: [73] 1801
+12-23 02:42:13.861  4813  4889 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[VisionBarcode.optional:231818100800],[MapsCoreDynamite.integ:264320701100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800],[MlkitBarcodeUi.optional:231818100000]
+12-23 02:42:13.863  4813  4889 I GmsDebugLogger: [83] 1 [maps_core, mlkit.barcode.ui, mlkit.ocr.common, tflite_dynamite, vision.ocr]
+12-23 02:42:13.897  4813  4888 I GmsDebugLogger: [73] 1801
+12-23 02:42:13.898  4813  4888 I GmsDebugLogger: [30] [MapsCoreDynamite.integ:264320701100800]
+12-23 02:42:13.899  4813  4888 I GmsDebugLogger: [83] 1 [maps_core]
+12-23 02:42:13.982  4813  4898 I GmsDebugLogger: [73] 1801
+12-23 02:42:13.982  4813  4898 I GmsDebugLogger: [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-23 02:42:13.983  4813  4898 I GmsDebugLogger: [83] 1 [tflite_dynamite]
+12-23 02:42:14.047  4813  4898 I GmsDebugLogger: [73] 1801
+12-23 02:42:14.062  4813  4898 I GmsDebugLogger: [30] [VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitBarcodeUi.optional:231818100000]
+12-23 02:42:14.064  4813  4898 I GmsDebugLogger: [83] 1 [mlkit.barcode.ui]
+12-23 02:42:14.112  4813  4898 I GmsDebugLogger: [73] 1801
+12-23 02:42:14.112  4813  4898 I GmsDebugLogger: [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-23 02:42:14.146  4813  4898 I GmsDebugLogger: [83] 1 [tflite_dynamite]
+12-23 02:42:14.195  4813  4898 I GmsDebugLogger: [73] 1801
+12-23 02:42:14.197  4813  4898 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-23 02:42:14.199  4813  4898 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-23 02:42:14.226  4813  4898 I GmsDebugLogger: [73] 1801
+12-23 02:42:14.228  4813  4898 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-23 02:42:14.236  4813  4898 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-23 02:42:14.271  4813  4898 I GmsDebugLogger: [73] 1801
+12-23 02:42:14.272  4813  4898 I GmsDebugLogger: [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-23 02:42:14.273  4813  4898 I GmsDebugLogger: [83] 1 [tflite_dynamite]
+12-23 02:42:15.755  4813  4887 I GmsDebugLogger: [73] 1801
+12-23 02:42:15.761  4813  4887 I GmsDebugLogger: [30] [MapsCoreDynamite.integ:264320701100800]
+12-23 02:42:15.782  4813  4887 I GmsDebugLogger: [83] 1 [maps_core]
+12-23 02:42:15.912  4813  4897 I PeopleInitIntentOp: Not initializing debuggability [CONTEXT service_id=5 ]
+12-23 02:42:15.960  4813  4886 I GmsDebugLogger: [73] 1801
+12-23 02:42:15.963  4813  4886 I GmsDebugLogger: [30] [VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitBarcodeUi.optional:231818100000]
+12-23 02:42:15.967  4813  4886 I GmsDebugLogger: [83] 1 [mlkit.barcode.ui]
+12-23 02:42:16.070  4813  4886 I GmsDebugLogger: [73] 1801
+12-23 02:42:16.078  4813  4886 I GmsDebugLogger: [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-23 02:42:16.083  4813  4886 I GmsDebugLogger: [83] 1 [tflite_dynamite]
+12-23 02:42:16.129  4813  4891 I GmsDebugLogger: [73] 1801
+12-23 02:42:16.132  4813  4891 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-23 02:42:16.147  4813  4891 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-23 02:42:17.807   521  2167 D OomAdjuster: Not killing cached processes
+12-23 02:42:18.522  1572  1920 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:18.661  1778  2504 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:18.682  2667  2905 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:18.687  1778  3129 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:18.771  2667  2904 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:18.772  1778  2504 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:18.857  1778  3135 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:18.965  2667  2904 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:20.603  1572  1628 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:20.664  1778  3129 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:20.696  1778  2296 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:20.730  1778  3129 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:20.744  2667  2905 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:20.745  1778  2330 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:20.811  2667  2905 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:42:24.678   521   548 D OomAdjuster: Not killing cached processes
+12-23 02:42:30.014   521  2190 D OomAdjuster: Not killing cached processes
+12-23 02:42:33.668  4813  5199 I GmsDebugLogger: [73] 1801
+12-23 02:42:33.669  4813  5199 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-23 02:42:33.671  4813  5199 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-23 02:42:35.017   521   818 D OomAdjuster: Not killing cached processes
+12-23 02:42:42.043   521   812 D OomAdjuster: Not killing cached processes
+12-23 02:42:47.552   521   818 D OomAdjuster: Not killing cached processes
+12-23 02:42:52.555   521   590 D OomAdjuster: Not killing cached processes
+12-23 02:42:57.559   521  2190 D OomAdjuster: Not killing cached processes
+12-23 02:43:01.608  4813  5233 I GmsDebugLogger: [73] 1801
+12-23 02:43:01.611  4813  5233 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-23 02:43:01.612  4813  5233 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-23 02:43:02.600   521   601 D OomAdjuster: Not killing cached processes
+12-23 02:43:07.615   521   548 D OomAdjuster: Not killing cached processes
+12-23 02:43:12.619   521   812 D OomAdjuster: Not killing cached processes
+12-23 02:43:14.674  4813  4909 I GmsDebugLogger: [73] 1801
+12-23 02:43:14.675  4813  4909 I GmsDebugLogger: [30] [MapsCoreDynamite.integ:264320701100800]
+12-23 02:43:14.691  4813  4909 I GmsDebugLogger: [83] 1 [maps_core]
+12-23 02:43:14.740  4813  4878 I GmsDebugLogger: [73] 1801
+12-23 02:43:14.740  4813  4878 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[VisionBarcode.optional:231818100800],[MapsCoreDynamite.integ:264320701100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800],[MlkitBarcodeUi.optional:231818100000]
+12-23 02:43:14.779  4813  4889 I GmsDebugLogger: [73] 1801
+12-23 02:43:14.779  4813  4889 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-23 02:43:14.780  4813  4889 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-23 02:43:14.805  4813  5302 I PeopleInitIntentOp: Not initializing debuggability [CONTEXT service_id=5 ]
+12-23 02:43:14.908  4813  5300 I GmsDebugLogger: [73] 1801
+12-23 02:43:14.909  4813  5300 I GmsDebugLogger: [30] [VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitBarcodeUi.optional:231818100000]
+12-23 02:43:14.916  4813  5300 I GmsDebugLogger: [83] 1 [mlkit.barcode.ui]
+12-23 02:43:15.048  4813  4909 I GmsDebugLogger: [73] 1801
+12-23 02:43:15.048  4813  4909 I GmsDebugLogger: [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-23 02:43:15.073  4813  4909 I GmsDebugLogger: [83] 1 [tflite_dynamite]
+12-23 02:43:15.096  4813  4909 I GmsDebugLogger: [73] 1801
+12-23 02:43:15.100  4813  4909 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-23 02:43:15.106  4813  4909 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-23 02:43:17.799   521   595 D OomAdjuster: Not killing cached processes
+12-23 02:43:24.808   521   595 D OomAdjuster: Not killing cached processes
+12-23 02:43:29.840   521  2187 D OomAdjuster: Not killing cached processes
+12-23 02:43:32.623  4813  5372 I GmsDebugLogger: [73] 1801
+12-23 02:43:32.624  4813  5372 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-23 02:43:32.627  4813  5372 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-23 02:43:35.116   521  2209 D OomAdjuster: Not killing cached processes
+12-23 02:43:40.894   521  2209 D OomAdjuster: Not killing cached processes
+12-23 02:43:42.529   521   572 V BackupManagerService: [UserID:0] restoreAtInstall pkg=com.friends.pokemonshowdown token=1 restoreSet=0
+12-23 02:43:42.551   521   800 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.friends.pokemonshowdown, mAppProcessToken='null'}
+12-23 02:43:42.552  1041  1041 D CarrierSvcBindHelper: onPackageAdded: com.friends.pokemonshowdown
+12-23 02:43:42.572   831   831 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.friends.pokemonshowdown, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-23 02:43:42.598  1041  1338 D ImsResolver: maybeAddedImsService, packageName: com.friends.pokemonshowdown
+12-23 02:43:42.601  1041  1041 D CarrierSvcBindHelper: onPackageModified: com.friends.pokemonshowdown
+12-23 02:43:42.605  1041  1338 D ImsResolver: maybeAddedImsService, packageName: com.friends.pokemonshowdown
+12-23 02:43:42.632  1630  1630 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.friends.pokemonshowdown], userId:[0], reason:[package is added.].
+12-23 02:43:42.681  1630  1630 I AiAiEcho: AppFetcherImpl onPackageChanged com.friends.pokemonshowdown.
+12-23 02:43:42.687  1630  2730 I AiAiEcho: AppIndexer Package:[com.friends.pokemonshowdown] UserProfile:[0] Enabled:[true].
+12-23 02:43:42.688  1630  2730 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.friends.pokemonshowdown], userId:[0], reason:[package is updated.].
+12-23 02:43:42.708  5392  5392 W ziparchive: Unable to open '/data/app/~~BDw_A6Kwd3h406S9F5bf_g==/com.friends.pokemonshowdown-KgetGMtos_rEOBmFa0sCIw==/base.dm': No such file or directory
+12-23 02:43:42.708  5392  5392 W ziparchive: Unable to open '/data/app/~~BDw_A6Kwd3h406S9F5bf_g==/com.friends.pokemonshowdown-KgetGMtos_rEOBmFa0sCIw==/base.dm': No such file or directory
+12-23 02:43:42.763   521  1955 W ActivityTaskManager: callingPackage for (uid=2000, pid=5398) has no WPC
+12-23 02:43:42.779   521  1955 V SplashScreenExceptionList: SplashScreen checking exception for package com.friends.pokemonshowdown (target sdk:35) -> false
+12-23 02:43:42.781   829   864 V WindowManagerShell: Transition requested: android.os.BinderProxy@c5e6107 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.friends.pokemonshowdown/.MainActivity } baseActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} topActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} origActivity=null realActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} numActivities=1 lastActiveTime=152583 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@829a234} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{15e185d com.friends.pokemonshowdown.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-23 02:43:42.782   521  1955 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.friends.pokemonshowdown/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-23 02:43:42.801   521   550 I ActivityManager: Start proc 5402:com.friends.pokemonshowdown/u0a192 for next-top-activity {com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity}
+12-23 02:43:42.855  5402  5402 I pokemonshowdown: Late-enabling -Xcheck:jni
+12-23 02:43:42.890  5402  5402 I pokemonshowdown: Using CollectorTypeCC GC.
+12-23 02:43:42.891  5402  5402 W pokemonshowdown: Unexpected CPU variant for x86: x86_64.
+12-23 02:43:42.891  5402  5402 W pokemonshowdown: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-23 02:43:42.917   521  2167 D CoreBackPreview: Window{55ec89e u0 Splash Screen com.friends.pokemonshowdown}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c676b4c, mPriority=0, mIsAnimationCallback=false}
+12-23 02:43:43.053  5402  5402 W ziparchive: Unable to open '/data/app/~~BDw_A6Kwd3h406S9F5bf_g==/com.friends.pokemonshowdown-KgetGMtos_rEOBmFa0sCIw==/base.dm': No such file or directory
+12-23 02:43:43.053  5402  5402 W ziparchive: Unable to open '/data/app/~~BDw_A6Kwd3h406S9F5bf_g==/com.friends.pokemonshowdown-KgetGMtos_rEOBmFa0sCIw==/base.dm': No such file or directory
+12-23 02:43:43.214   829   864 V WindowManagerShell: onTransitionReady android.os.BinderProxy@c5e6107: {id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@f2579ce} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x3c5de93 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@165d0ef} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xdc2bed0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 02:43:43.214   829   864 V WindowManagerShell: Playing animation for (#7)android.os.BinderProxy@c5e6107@0
+12-23 02:43:43.214   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@2e07d0d
+12-23 02:43:43.214   829   864 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@4bd64c2
+12-23 02:43:43.214   829   864 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@96332d3
+12-23 02:43:43.214   829   864 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@aeb1e10
+12-23 02:43:43.214   829   864 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@9a4dd09
+12-23 02:43:43.214   829   864 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@4810b0e
+12-23 02:43:43.214   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@724292f
+12-23 02:43:43.214   829   864 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@f2579ce} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x3c5de93 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@165d0ef} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xdc2bed0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 02:43:43.214   829   864 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@84c0b3c, appThread = android.app.IApplicationThread$Stub$Proxy@3540c5, debugName = LauncherToDream }}
+12-23 02:43:43.214   829   864 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@dc6ca1a, appThread = android.app.IApplicationThread$Stub$Proxy@954294b, debugName = QuickstepLaunchHome }}
+12-23 02:43:43.214   829   864 V WindowManagerShell:  Delegate animation for #7 to null
+12-23 02:43:43.214   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@86c9f28
+12-23 02:43:43.214   829   864 V WindowManagerShell: start default transition animation, info = {id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@f2579ce} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x3c5de93 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@165d0ef} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xdc2bed0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 02:43:43.215   521   538 V WindowManager: Sent Transition #7 createdAt=12-23 02:43:42.769 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.friends.pokemonshowdown/.MainActivity } baseActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} topActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} origActivity=null realActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} numActivities=1 lastActiveTime=152583 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1882abd Task{de84784 #8 type=standard A=10192:com.friends.pokemonshowdown}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{f2df8b2 com.friends.pokemonshowdown.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-23 02:43:43.215   521   538 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-23 02:43:43.215   521   538 V WindowManager:     info={id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{1882abd Task{de84784 #8 type=standard A=10192:com.friends.pokemonshowdown}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0xa4a9781 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{4055003 Task{4fac3d6 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x60a491c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 02:43:43.215   829   864 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@b8c8e85 animAttr=0x13 type=OPEN isEntrance=false
+12-23 02:43:43.249  5402  5402 D nativeloader: Configuring clns-6 for other apk /data/app/~~BDw_A6Kwd3h406S9F5bf_g==/com.friends.pokemonshowdown-KgetGMtos_rEOBmFa0sCIw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~BDw_A6Kwd3h406S9F5bf_g==/com.friends.pokemonshowdown-KgetGMtos_rEOBmFa0sCIw==/lib/x86_64:/data/app/~~BDw_A6Kwd3h406S9F5bf_g==/com.friends.pokemonshowdown-KgetGMtos_rEOBmFa0sCIw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.friends.pokemonshowdown
+12-23 02:43:43.277  4759  5418 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) com.friends.pokemonshowdown
+12-23 02:43:43.278   521   541 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{e235b2e u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+12-23 02:43:43.280   521   541 W ActivityTaskManager: Activity pause timeout for ActivityRecord{e235b2e u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+12-23 02:43:43.339   829   864 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@32a4a94 animAttr=0x12 type=OPEN isEntrance=true
+12-23 02:43:43.340   829   864 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@86c9f28
+12-23 02:43:43.346  5402  5402 V GraphicsEnvironment: ANGLE GameManagerService for com.friends.pokemonshowdown: false
+12-23 02:43:43.346  5402  5402 V GraphicsEnvironment: com.friends.pokemonshowdown is not listed in per-application setting
+12-23 02:43:43.399  4813  5429 I BlockstoreStorage: Clearing Blockstore Data for package com.friends.pokemonshowdown [CONTEXT service_id=258 ]
+12-23 02:43:43.493  4759  5424 I FontLog : Package com.friends.pokemonshowdown has no metadata [CONTEXT service_id=132 ]
+12-23 02:43:43.644   829   864 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#7)android.os.BinderProxy@c5e6107@0
+12-23 02:43:43.646   829   864 V WindowManagerShell: Track 0 became idle
+12-23 02:43:43.646   829   864 V WindowManagerShell: All active transition animations finished
+12-23 02:43:43.700   521   538 V WindowManager: Finish Transition #7: created at 12-23 02:43:42.769 collect-started=0.269ms request-sent=11.525ms started=14.061ms ready=440.61ms sent=444.373ms finished=876.926ms
+12-23 02:43:44.044  5402  5402 W pokemonshowdown: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+12-23 02:43:44.109  5402  5402 W pokemonshowdown: Entry not found
+12-23 02:43:44.140   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{e916b0d com.android.cts.priv.ctsshim/10184} BLOCKED
+12-23 02:43:44.141   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{b96bac2 com.google.android.youtube/10139} BLOCKED
+12-23 02:43:44.141   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{20d0d3 com.android.internal.display.cutout.emulation.corner/10025} BLOCKED
+12-23 02:43:44.141   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{3cb6410 com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+12-23 02:43:44.141   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{a76ab09 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-23 02:43:44.141   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{e99c10e com.google.android.onetimeinitializer/10127} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{f1da72f com.google.android.ext.shared/10101} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{5eab13c com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{755eec5 com.android.virtualmachine.res/10175} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{fb4e01a com.google.android.federatedcompute/10190} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{a67874b com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{84fa528 com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{32bb241 com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{930e3e6 com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{9254d27 com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{58debd4 com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{540317d com.android.htmlviewer/10116} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{f175872 com.google.android.health.connect.backuprestore/10171} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{40f94c3 com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{bc7f140 com.google.android.apps.messaging/10130} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{7236879 com.google.android.soundpicker/10137} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{a7e89be com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{cccba1f com.google.android.configupdater/10129} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{6dae16c com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-23 02:43:44.142   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{1691335 com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+12-23 02:43:44.143   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{d9583ca com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-23 02:43:44.143   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{f0cd93b com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-23 02:43:44.143   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{14aa858 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-23 02:43:44.146   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{824adb1 com.android.internal.emulation.pixel_4a/10011} BLOCKED
+12-23 02:43:44.148   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{c701296 com.android.internal.emulation.pixel_6a/10023} BLOCKED
+12-23 02:43:44.148   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{765ce17 com.android.internal.emulation.pixel_7a/10033} BLOCKED
+12-23 02:43:44.148   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{7edf204 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-23 02:43:44.148   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{32573ed com.google.android.hotspot2.osulogin/10180} BLOCKED
+12-23 02:43:44.148   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{692c222 com.android.simappdialog/10111} BLOCKED
+12-23 02:43:44.148   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{bef34b3 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-23 02:43:44.148   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{c5a2a70 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-23 02:43:44.148   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{df261e9 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-23 02:43:44.148   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{d3ede6e com.android.camera2/10146} BLOCKED
+12-23 02:43:44.149   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{29e690f com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-23 02:43:44.149   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{20f7d9c com.google.android.deskclock/10152} BLOCKED
+12-23 02:43:44.149   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{b8633a5 com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+12-23 02:43:44.149   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{27e737a com.google.android.as/10125} BLOCKED
+12-23 02:43:44.149   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{162872b com.google.android.gm/10140} BLOCKED
+12-23 02:43:44.149   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{264d788 com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-23 02:43:44.149   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{9cb6521 com.android.systemui.emulation.pixel_3/10015} BLOCKED
+12-23 02:43:44.149   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{cf04d46 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-23 02:43:44.149   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{4006b07 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-23 02:43:44.149   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{333e434 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-23 02:43:44.149   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{d8325d com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-23 02:43:44.149   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{c53f7d2 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-23 02:43:44.149   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{3aeb0a3 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+12-23 02:43:44.155   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{c450fa0 com.android.printspooler/10104} BLOCKED
+12-23 02:43:44.155   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{9ea9759 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-23 02:43:44.155   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{ad5bf1e com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-23 02:43:44.155   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{c71b3ff com.android.dreams.basic/10103} BLOCKED
+12-23 02:43:44.155   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{77b85cc com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{a245015 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{71aaf2a com.google.android.as.oss/10122} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{c37911b com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{7c132b8 com.google.android.devicelockcontroller/10181} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{d06d891 com.google.android.dialer/10128} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{30c93f6 com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{7b423f7 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{2b2c264 com.android.internal.emulation.pixel_5/10012} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{aaf6ccd com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{365f982 com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{fd0893 com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{90ba0d0 com.google.android.captiveportallogin/10113} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{5d308c9 com.android.musicfx/10088} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{bfe2bce com.google.android.apps.docs/10153} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{129a1e6 com.google.android.apps.maps/10154} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{be59aef com.google.android.modulemetadata/10147} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{9d1f9fc com.google.android.markup/10135} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{d7a6885 com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{4d536da com.google.android.rkpdapp/10172} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{c1af70b com.google.android.contacts/10155} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{c42b9e8 com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{e7e0801 com.google.android.overlay.googleconfig/10055} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{3dfe6a6 com.android.chrome/10149} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{8fff8e7 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{c7d8c94 com.google.android.apps.customization.pixel/10144} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{c2233d com.google.android.tag/10082} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{793c732 com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{3493c83 com.google.android.partnersetup/10124} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{6f0de00 com.google.android.apps.wallpaper.nexus/10142} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{c32b639 com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{e33247e com.google.android.nearby.halfsheet/10187} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{8591ddf com.android.theme.font.notoserifsource/10066} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{e85da2c com.google.android.safetycenter.resources/10182} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{17f7cf5 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{5d90a8a com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{f5bb8fb com.google.android.connectivity.resources/10186} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{98c6d18 com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{297f371 com.google.android.feedback/10164} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{1454556 com.google.android.printservice.recommendation/10109} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{c22e9d7 com.google.android.apps.photos/10141} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{8fdbe1a com.google.android.calendar/10145} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{16742c4 com.google.android.documentsui/10098} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{6e755ad com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{d6860e2 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{3c24c73 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{f7c730 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{7509fa9 com.google.mainline.telemetry/10151} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{3afa92e com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{eeb3ccf com.android.providers.partnerbookmarks/10100} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{dca265c com.android.wallpaper.livepicker/10090} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{dea8d65 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{5112a3a com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{608d6eb com.google.mainline.adservices/10136} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{8014c48 com.android.imsserviceentitlement/10117} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{57b9ae1 com.google.android.healthconnect.controller/10170} BLOCKED
+12-23 02:43:44.156   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{9d7b006 com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{31bf6c7 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{d02e4f4 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{4b6041d com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{22ec692 com.android.bookmarkprovider/10115} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{5573863 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{8e35c60 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{133c519 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{36eb9de com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{27af7bf com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{291de8c com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{63299d5 com.google.android.settings.intelligence/10118} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{f92c9a5 com.google.android.projection.gearhead/10123} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{e2895ea com.google.android.uwb.resources/10177} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{58e517a com.android.cts.ctsshim/10185} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{1f150db com.google.android.wifi.resources/10178} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{ec45778 com.google.android.wifi.dialog/10179} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{b0ffe51 com.google.android.apps.wallpaper/10161} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{8f226b6 com.google.android.odad/10121} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{daa1fb7 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{5a37324 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{5852e8d com.google.android.apps.youtube.music/10156} BLOCKED
+12-23 02:43:44.157   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{bf1f842 com.android.bluetoothmidiservice/10108} BLOCKED
+12-23 02:43:44.200   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{4b70053 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-23 02:43:44.200   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{7369d90 com.google.android.cellbroadcastreceiver/10176} BLOCKED
+12-23 02:43:44.200   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{3a32689 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-23 02:43:44.200   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{92b568e android.auto_generated_rro_product__/10069} BLOCKED
+12-23 02:43:44.200   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{ba74eaf com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-23 02:43:44.200   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{a9002bc com.google.android.inputmethod.latin/10143} BLOCKED
+12-23 02:43:44.200   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{98ea245 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-23 02:43:44.200   521  2188 I AppsFilter: interaction: PackageSetting{b80d1a4 com.friends.pokemonshowdown/10192} -> PackageSetting{d8a4d9a com.google.android.apps.restore/10120} BLOCKED
+12-23 02:43:44.307  5402  5402 W pokemonshowdown: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-23 02:43:44.307  5402  5402 W pokemonshowdown: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-23 02:43:44.307  5402  5402 W pokemonshowdown: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-23 02:43:44.307  5402  5402 W pokemonshowdown: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-23 02:43:44.307  5402  5402 W pokemonshowdown: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-23 02:43:44.418  5402  5476 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.friends.pokemonshowdown/app_webview/variations_seed_new"
+12-23 02:43:44.418  5402  5476 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.friends.pokemonshowdown/app_webview/variations_seed"
+12-23 02:43:44.518  1041  1041 D CarrierSvcBindHelper: onPackageModified: com.friends.pokemonshowdown
+12-23 02:43:44.548  1041  1338 D ImsResolver: maybeAddedImsService, packageName: com.friends.pokemonshowdown
+12-23 02:43:44.565  1630  1630 I AiAiEcho: AppFetcherImpl onPackageChanged com.friends.pokemonshowdown.
+12-23 02:43:44.572  1630  2709 I AiAiEcho: AppIndexer Package:[com.friends.pokemonshowdown] UserProfile:[0] Enabled:[true].
+12-23 02:43:44.572  1630  2709 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.friends.pokemonshowdown], userId:[0], reason:[package is updated.].
+12-23 02:43:44.655  5480  5480 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+12-23 02:43:44.674   521   550 I ActivityManager: Start proc 5480:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.friends.pokemonshowdown/org.chromium.content.app.SandboxedProcessService0:0}
+12-23 02:43:45.090   521  2167 D ConnectivityService: requestNetwork for uid/pid:10192/5402 activeRequest: null callbackRequest: 133 [NetworkRequest [ REQUEST id=134, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.friends.pokemonshowdown UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-23 02:43:45.095   521   752 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=134, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.friends.pokemonshowdown UnderlyingNetworks: Null] ]
+12-23 02:43:45.095   521   752 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=134, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.friends.pokemonshowdown UnderlyingNetworks: Null] ]
+12-23 02:43:45.095   521   752 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=134, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.friends.pokemonshowdown UnderlyingNetworks: Null] ]
+12-23 02:43:45.095   521   752 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=134, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.friends.pokemonshowdown UnderlyingNetworks: Null] ]
+12-23 02:43:45.151  5516  5516 E iew:webview_apk: Not starting debugger since process cannot load the jdwp agent.
+12-23 02:43:45.580   521  2167 D CoreBackPreview: Window{bc8bf66 u0 com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4e874a, mPriority=0, mIsAnimationCallback=false}
+12-23 02:43:45.804   521   538 W ziparchive: Unable to open '/data/app/~~BDw_A6Kwd3h406S9F5bf_g==/com.friends.pokemonshowdown-KgetGMtos_rEOBmFa0sCIw==/base.dm': No such file or directory
+12-23 02:43:45.805   521   538 I ActivityTaskManager: Displayed com.friends.pokemonshowdown/.MainActivity for user 0: +3s39ms
+12-23 02:43:45.901   521  1955 D OomAdjuster: Not killing cached processes
+12-23 02:43:45.948   521  1955 I ImeTracker: com.friends.pokemonshowdown:7134f19f: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-23 02:43:45.948   521  1955 I ImeTracker: com.friends.pokemonshowdown:7134f19f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-23 02:43:45.975  1529  1529 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.friends.pokemonshowdown fieldId=0 fieldName=null extras=null}, false)
+12-23 02:43:46.318  1076  1076 I ContentCaptureHelper: Setting logging level to DEBUG
+12-23 02:43:46.418   521  2188 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{e235b2e u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
+12-23 02:43:46.464   521  1955 W InputManager-JNI: Input channel object '55ec89e Splash Screen com.friends.pokemonshowdown (client)' was disposed without first being removed with the input manager!
+12-23 02:43:46.466   521  1096 D CoreBackPreview: Window{55ec89e u0 Splash Screen com.friends.pokemonshowdown EXITING}: Setting back callback null
+12-23 02:43:50.387  1529  1529 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8a0a1(WebEditText) imeOptions=0x12000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.friends.pokemonshowdown fieldId=2131230911 fieldName=null extras=null}, true)
+12-23 02:43:50.392  5402  5402 V Capacitor: callback: 120162143, pluginId: CapacitorBackgroundRunner, methodName: dispatchEvent, methodData: {"label":"com.friends.pokemonshowdown.battles","event":"opened","details":{}}
+12-23 02:43:50.412  5402  5584 D Runner  : try to destroy context com.friends.pokemonshowdown.battles-120162143
+12-23 02:43:50.412  5402  5584 I com.friends.pokemonshowdown.battles-120162143: Destroying context
+12-23 02:43:51.343  5402  5587 D ProfileInstaller: Installing profile for com.friends.pokemonshowdown
+12-23 02:43:52.131   521  2167 D OomAdjuster: Not killing cached processes
+12-23 02:43:58.355   521  2167 D OomAdjuster: Not killing cached processes
+12-23 02:43:59.032  5402  5409 I pokemonshowdown: Background concurrent copying GC freed 71596(4193KB) AllocSpace objects, 37(1460KB) LOS objects, 49% free, 4311KB/8622KB, paused 50us,15us total 131.328ms
+12-23 02:43:59.238  5402  5402 I ImeTracker: com.friends.pokemonshowdown:ac4cec8d: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-23 02:43:59.240   521  2167 I ImeTracker: com.friends.pokemonshowdown:ac4cec8d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-23 02:43:59.241  1529  1529 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.friends.pokemonshowdown fieldId=0 fieldName=null extras=null}, true)
+12-23 02:43:59.557  5402  5402 V Capacitor: callback: 120162144, pluginId: CapacitorBackgroundRunner, methodName: dispatchEvent, methodData: {"label":"com.friends.pokemonshowdown.battles","event":"sync","details":{"uid":"uw4q0kiaetm","group":"PKMN26","project":"demo-showdown","apiKey":"test","refresh":"ruw4q0kiaetm","names":{"uw4q0kiaetm":"Tall Guy"},"tz":0,"tokenUrl":"http:\/\/10.0.2.2:8790\/securetoken.googleapis.com\/v1\/token","dbUrl":"http:\/\/10.0.2.2:8790","games":[]}}
+12-23 02:43:59.567  5402  5584 D Runner  : try to destroy context com.friends.pokemonshowdown.battles-120162144
+12-23 02:43:59.567  5402  5584 I com.friends.pokemonshowdown.battles-120162144: Destroying context
+12-23 02:44:05.036   521   548 D OomAdjuster: Not killing cached processes
+12-23 02:44:06.538   829   864 V WindowManagerShell: Transition requested: android.os.BinderProxy@936c845 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.friends.pokemonshowdown/.MainActivity } baseActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} topActivity=ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} origActivity=null realActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} numActivities=2 lastActiveTime=176341 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@7b67b9a} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{577bccb com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-23 02:44:06.539   521  2146 I ActivityTaskManager: START u0 {act=android.content.pm.action.REQUEST_PERMISSIONS pkg=com.google.android.permissioncontroller cmp=com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-23 02:44:06.698   829   864 V WindowManagerShell: onTransitionReady android.os.BinderProxy@936c845: {id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{809df6e u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity)/@0xf836ca8 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1}]}
+12-23 02:44:06.699   829   864 V WindowManagerShell: Playing animation for (#8)android.os.BinderProxy@936c845@0
+12-23 02:44:06.699   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@2e07d0d
+12-23 02:44:06.699   829   864 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@4bd64c2
+12-23 02:44:06.699   829   864 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@96332d3
+12-23 02:44:06.699   829   864 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@aeb1e10
+12-23 02:44:06.699   829   864 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@9a4dd09
+12-23 02:44:06.699   829   864 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@4810b0e
+12-23 02:44:06.699   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@724292f
+12-23 02:44:06.699   829   864 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{809df6e u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity)/@0xf836ca8 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1}]}
+12-23 02:44:06.699   829   864 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@270b766, appThread = android.app.IApplicationThread$Stub$Proxy@c35aa7, debugName = LauncherToDream }}
+12-23 02:44:06.699   829   864 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@cf6ab54, appThread = android.app.IApplicationThread$Stub$Proxy@432bafd, debugName = QuickstepLaunchHome }}
+12-23 02:44:06.699   829   864 V WindowManagerShell:  Delegate animation for #8 to null
+12-23 02:44:06.699   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@86c9f28
+12-23 02:44:06.699   829   864 V WindowManagerShell: start default transition animation, info = {id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{809df6e u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity)/@0xf836ca8 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1}]}
+12-23 02:44:06.699   829   864 V WindowManagerShell: loadAnimation: anim=null animAttr=0x4 type=OPEN isEntrance=true
+12-23 02:44:06.699   829   864 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#8)android.os.BinderProxy@936c845@0
+12-23 02:44:06.704   829   864 V WindowManagerShell: Track 0 became idle
+12-23 02:44:06.704   829   864 V WindowManagerShell: All active transition animations finished
+12-23 02:44:06.704   829   864 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@86c9f28
+12-23 02:44:06.704   829   864 V WindowManagerShell: Track 0 became idle
+12-23 02:44:06.704   829   864 V WindowManagerShell: All active transition animations finished
+12-23 02:44:06.708   521   538 I ActivityTaskManager: Displayed com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity for user 0: +165ms
+12-23 02:44:06.708   521   538 V WindowManager: Sent Transition #8 createdAt=12-23 02:44:06.536 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.friends.pokemonshowdown/.MainActivity } baseActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} topActivity=ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} origActivity=null realActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} numActivities=2 lastActiveTime=176341 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1882abd Task{de84784 #8 type=standard A=10192:com.friends.pokemonshowdown}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{2bc9d85 com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-23 02:44:06.708   521   538 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-23 02:44:06.708   521   538 V WindowManager:     info={id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{809df6e u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity)/@0xb602593 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1}]}
+12-23 02:44:06.708   521   538 V WindowManager: Finish Transition #8: created at 12-23 02:44:06.536 collect-started=0.024ms request-sent=2.316ms started=3.112ms ready=22.108ms sent=162.515ms finished=168.124ms
+12-23 02:44:07.575  1041  1041 D CarrierSvcBindHelper: onPackageModified: com.friends.pokemonshowdown
+12-23 02:44:07.587  1041  1338 D ImsResolver: maybeAddedImsService, packageName: com.friends.pokemonshowdown
+12-23 02:44:07.599  1630  1630 I AiAiEcho: AppFetcherImpl onPackageChanged com.friends.pokemonshowdown.
+12-23 02:44:07.599  1630  2257 I AiAiEcho: AppIndexer Package:[com.friends.pokemonshowdown] UserProfile:[0] Enabled:[true].
+12-23 02:44:07.599  1630  2257 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.friends.pokemonshowdown], userId:[0], reason:[package is updated.].
+12-23 02:44:07.658  4813  5637 I GmsDebugLogger: [73] 1801
+12-23 02:44:07.669  4813  5637 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-23 02:44:07.671  4813  5637 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-23 02:44:10.397   521  1201 D OomAdjuster: Not killing cached processes
+12-23 02:44:11.227   831   831 V GrantPermissionsViewModel: Logged buttons presented and clicked permissionGroupName=android.permission-group.NOTIFICATIONS uid=10192 selectedPrecision=0 package=com.friends.pokemonshowdown presentedButtons=9 clickedButton=1 isPermissionRationaleShown=false sessionId=-1576063426439950771 targetSdk=35
+12-23 02:44:11.230   831   831 V GrantPermissionsViewModel: Permission grant result requestId=-1576063426439950771 callingUid=10192 callingPackage=com.friends.pokemonshowdown permission=android.permission.POST_NOTIFICATIONS isImplicit=false result=4 isPermissionRationaleShown=false
+12-23 02:44:11.231   829   864 V WindowManagerShell: Transition requested: android.os.BinderProxy@f40fa43 TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-23 02:44:11.262   521   538 V WindowManager: Sent Transition #9 createdAt=12-23 02:44:11.230 via request=TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-23 02:44:11.262   521   538 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-23 02:44:11.262   521   538 V WindowManager:     info={id=9 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{809df6e u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity)/@0xb602593 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 02:44:11.262   829   864 V WindowManagerShell: onTransitionReady android.os.BinderProxy@f40fa43: {id=9 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{809df6e u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity)/@0xdbd28c0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 02:44:11.262   829   864 V WindowManagerShell: Playing animation for (#9)android.os.BinderProxy@f40fa43@0
+12-23 02:44:11.262   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@2e07d0d
+12-23 02:44:11.262   829   864 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@4bd64c2
+12-23 02:44:11.262   829   864 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@96332d3
+12-23 02:44:11.262   829   864 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@aeb1e10
+12-23 02:44:11.262   829   864 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@9a4dd09
+12-23 02:44:11.262   829   864 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@4810b0e
+12-23 02:44:11.262   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@724292f
+12-23 02:44:11.262   829   864 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=9 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{809df6e u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity)/@0xdbd28c0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 02:44:11.262   829   864 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@270b766, appThread = android.app.IApplicationThread$Stub$Proxy@c35aa7, debugName = LauncherToDream }}
+12-23 02:44:11.262   829   864 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@cf6ab54, appThread = android.app.IApplicationThread$Stub$Proxy@432bafd, debugName = QuickstepLaunchHome }}
+12-23 02:44:11.262   829   864 V WindowManagerShell:  Delegate animation for #9 to null
+12-23 02:44:11.262   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@86c9f28
+12-23 02:44:11.262   829   864 V WindowManagerShell: start default transition animation, info = {id=9 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{809df6e u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity)/@0xdbd28c0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 02:44:11.262   829   864 V WindowManagerShell: loadAnimation: anim=null animAttr=0x7 type=CLOSE isEntrance=false
+12-23 02:44:11.268   829   864 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#9)android.os.BinderProxy@f40fa43@0
+12-23 02:44:11.314   521   538 V WindowManager: Finish Transition #9: created at 12-23 02:44:11.230 collect-started=0.018ms request-sent=0.038ms started=9.812ms ready=28.968ms sent=30.993ms finished=54.833ms
+12-23 02:44:11.365   829   864 V WindowManagerShell: Track 0 became idle
+12-23 02:44:11.366   829   864 V WindowManagerShell: All active transition animations finished
+12-23 02:44:11.366   829   864 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@86c9f28
+12-23 02:44:11.366   829   864 V WindowManagerShell: Track 0 became idle
+12-23 02:44:11.366   829   864 V WindowManagerShell: All active transition animations finished
+12-23 02:44:11.370   521   534 I ImeTracker: com.friends.pokemonshowdown:ef50fb51: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-23 02:44:11.371   521   534 I ImeTracker: com.friends.pokemonshowdown:ef50fb51: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-23 02:44:11.376  1529  1529 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.friends.pokemonshowdown fieldId=0 fieldName=null extras=null}, false)
+12-23 02:44:13.910  5402  5402 V Capacitor: callback: 120162146, pluginId: CapacitorBackgroundRunner, methodName: dispatchEvent, methodData: {"label":"com.friends.pokemonshowdown.battles","event":"test","details":{}}
+12-23 02:44:13.920  5402  5584 D Runner  : try to destroy context com.friends.pokemonshowdown.battles-120162146
+12-23 02:44:13.920  5402  5584 I com.friends.pokemonshowdown.battles-120162146: Destroying context
+12-23 02:44:15.482   521  2014 D OomAdjuster: Not killing cached processes
+12-23 02:44:20.179   829   917 E StackScroll: Heads up view disappearing 0|com.friends.pokemonshowdown|7002|null|10192 for ANIMATION_TYPE_ADD
+12-23 02:44:21.044   521  1955 D OomAdjuster: Not killing cached processes
+12-23 02:44:21.667   521  1955 I ImeTracker: com.friends.pokemonshowdown:cc822a28: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR
+12-23 02:44:21.667   521  1955 I ImeTracker: com.friends.pokemonshowdown:cc822a28: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-23 02:44:21.668  1529  1529 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.friends.pokemonshowdown fieldId=0 fieldName=null extras=null}, false)
+12-23 02:44:23.665  5402  5414 I pokemonshowdown: Explicit concurrent copying GC freed 13338(817KB) AllocSpace objects, 14(376KB) LOS objects, 49% free, 4314KB/8629KB, paused 10us,8us total 9.784ms
+12-23 02:44:28.635   521  1201 D OomAdjuster: Not killing cached processes
+12-23 02:44:35.206   521  1201 D OomAdjuster: Not killing cached processes
+12-23 02:44:37.905  5402  5413 I pokemonshowdown: Explicit concurrent copying GC freed 6809(339KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 4294KB/8589KB, paused 14us,11us total 7.692ms
+12-23 02:44:40.431   521  1201 D OomAdjuster: Not killing cached processes
+12-23 02:44:47.450   521   535 D OomAdjuster: Not killing cached processes
+12-23 02:44:52.081  5402  5722 I pokemonshowdown: Explicit concurrent copying GC freed 6336(335KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 4328KB/8656KB, paused 13us,10us total 8.427ms
+12-23 02:45:05.420  5402  5695 I pokemonshowdown: Explicit concurrent copying GC freed 5137(276KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 4292KB/8584KB, paused 17us,14us total 9.529ms
+12-23 02:45:06.007   521   549 D OomAdjuster: Not killing cached processes
+12-23 02:45:09.301  5402  5414 I pokemonshowdown: Explicit concurrent copying GC freed 4271(256KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 4292KB/8584KB, paused 16us,18us total 42.644ms
+12-23 02:45:10.406   829   864 V WindowManagerShell: Transition requested: android.os.BinderProxy@55528fe TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.friends.pokemonshowdown/.MainActivity } baseActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} topActivity=ComponentInfo{com.android.intentresolver/com.android.intentresolver.ChooserActivity} origActivity=null realActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} numActivities=2 lastActiveTime=240208 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@a34085f} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{b2eb2ac com.android.intentresolver.ChooserActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-23 02:45:10.406   521   535 I ActivityTaskManager: START u0 {act=android.intent.action.CHOOSER cat=[android.intent.category.DEFAULT] cmp=com.android.intentresolver/.ChooserActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-23 02:45:10.457  5922  5922 E .intentresolver: Not starting debugger since process cannot load the jdwp agent.
+12-23 02:45:10.837   829   864 V WindowManagerShell: onTransitionReady android.os.BinderProxy@55528fe: {id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{a718910 u0 com.android.intentresolver/.ChooserActivity)/@0xa5aab75 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1}]}
+12-23 02:45:10.839   829   864 V WindowManagerShell: Playing animation for (#10)android.os.BinderProxy@55528fe@0
+12-23 02:45:10.839   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@2e07d0d
+12-23 02:45:10.839   829   864 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@4bd64c2
+12-23 02:45:10.839   829   864 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@96332d3
+12-23 02:45:10.839   829   864 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@aeb1e10
+12-23 02:45:10.839   829   864 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@9a4dd09
+12-23 02:45:10.839   829   864 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@4810b0e
+12-23 02:45:10.839   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@724292f
+12-23 02:45:10.839   829   864 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{a718910 u0 com.android.intentresolver/.ChooserActivity)/@0xa5aab75 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1}]}
+12-23 02:45:10.839   829   864 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@270b766, appThread = android.app.IApplicationThread$Stub$Proxy@c35aa7, debugName = LauncherToDream }}
+12-23 02:45:10.839   829   864 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@cf6ab54, appThread = android.app.IApplicationThread$Stub$Proxy@432bafd, debugName = QuickstepLaunchHome }}
+12-23 02:45:10.839   829   864 V WindowManagerShell:  Delegate animation for #10 to null
+12-23 02:45:10.839   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@86c9f28
+12-23 02:45:10.839   829   864 V WindowManagerShell: start default transition animation, info = {id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{a718910 u0 com.android.intentresolver/.ChooserActivity)/@0xa5aab75 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1}]}
+12-23 02:45:10.844   521   538 I ActivityTaskManager: Displayed com.android.intentresolver/.ChooserActivity for user 0: +431ms
+12-23 02:45:10.844   521   538 V WindowManager: Sent Transition #10 createdAt=12-23 02:45:10.402 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.friends.pokemonshowdown/.MainActivity } baseActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} topActivity=ComponentInfo{com.android.intentresolver/com.android.intentresolver.ChooserActivity} origActivity=null realActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} numActivities=2 lastActiveTime=240208 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1882abd Task{de84784 #8 type=standard A=10192:com.friends.pokemonshowdown}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{91f7934 com.android.intentresolver.ChooserActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-23 02:45:10.844   521   538 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-23 02:45:10.844   521   538 V WindowManager:     info={id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{a718910 u0 com.android.intentresolver/.ChooserActivity)/@0x36ac621 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1}]}
+12-23 02:45:10.846   829   864 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@11359d6 animAttr=0x4 type=OPEN isEntrance=true
+12-23 02:45:10.846   829   864 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@86c9f28
+12-23 02:45:11.505   829   864 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#10)android.os.BinderProxy@55528fe@0
+12-23 02:45:11.507   521   538 V WindowManager: Finish Transition #10: created at 12-23 02:45:10.402 collect-started=0.013ms request-sent=2.896ms started=4.447ms ready=60.874ms sent=433.903ms finished=1103.766ms
+12-23 02:45:11.507   829   864 V WindowManagerShell: Track 0 became idle
+12-23 02:45:11.507   829   864 V WindowManagerShell: All active transition animations finished
+12-23 02:45:12.105   521   541 D OomAdjuster: Not killing cached processes
+12-23 02:45:14.653   829   864 V WindowManagerShell: Transition requested: android.os.BinderProxy@2212ef3 TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-23 02:45:14.659   521   538 V WindowManager: Sent Transition #11 createdAt=12-23 02:45:14.653 via request=TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-23 02:45:14.660   521   538 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-23 02:45:14.660   521   538 V WindowManager:     info={id=11 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{a718910 u0 com.android.intentresolver/.ChooserActivity)/@0x36ac621 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 02:45:14.660   829   864 V WindowManagerShell: onTransitionReady android.os.BinderProxy@2212ef3: {id=11 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{a718910 u0 com.android.intentresolver/.ChooserActivity)/@0x76137b0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 02:45:14.660   829   864 V WindowManagerShell: Playing animation for (#11)android.os.BinderProxy@2212ef3@0
+12-23 02:45:14.660   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@2e07d0d
+12-23 02:45:14.660   829   864 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@4bd64c2
+12-23 02:45:14.660   829   864 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@96332d3
+12-23 02:45:14.660   829   864 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@aeb1e10
+12-23 02:45:14.660   829   864 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@9a4dd09
+12-23 02:45:14.660   829   864 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@4810b0e
+12-23 02:45:14.660   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@724292f
+12-23 02:45:14.661   829   864 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=11 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{a718910 u0 com.android.intentresolver/.ChooserActivity)/@0x76137b0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 02:45:14.661   829   864 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@270b766, appThread = android.app.IApplicationThread$Stub$Proxy@c35aa7, debugName = LauncherToDream }}
+12-23 02:45:14.661   829   864 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@cf6ab54, appThread = android.app.IApplicationThread$Stub$Proxy@432bafd, debugName = QuickstepLaunchHome }}
+12-23 02:45:14.661   829   864 V WindowManagerShell:  Delegate animation for #11 to null
+12-23 02:45:14.661   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@86c9f28
+12-23 02:45:14.661   829   864 V WindowManagerShell: start default transition animation, info = {id=11 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{a718910 u0 com.android.intentresolver/.ChooserActivity)/@0x76137b0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 02:45:14.661   829   864 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@c9a1edc animAttr=0x7 type=CLOSE isEntrance=false
+12-23 02:45:14.663   829   864 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@86c9f28
+12-23 02:45:14.687   521  2014 I ImeTracker: com.friends.pokemonshowdown:1bfb1934: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-23 02:45:14.687   521  2014 I ImeTracker: com.friends.pokemonshowdown:1bfb1934: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-23 02:45:14.693  1529  1529 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.friends.pokemonshowdown fieldId=0 fieldName=null extras=null}, false)
+12-23 02:45:14.700   521   541 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-23 02:45:14.916   829   864 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#11)android.os.BinderProxy@2212ef3@0
+12-23 02:45:14.916   521   538 V WindowManager: Finish Transition #11: created at 12-23 02:45:14.653 collect-started=0.021ms request-sent=0.039ms started=4.745ms ready=4.737ms sent=5.636ms finished=263.317ms
+12-23 02:45:14.929   829   864 V WindowManagerShell: Track 0 became idle
+12-23 02:45:14.929   829   864 V WindowManagerShell: All active transition animations finished
+12-23 02:45:17.672   521   549 D OomAdjuster: Not killing cached processes
+12-23 02:45:17.792  4813  5982 I GmsDebugLogger: [73] 1801
+12-23 02:45:17.797  4813  5982 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-23 02:45:17.798  4813  5982 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-23 02:45:24.877   521  2146 D OomAdjuster: Not killing cached processes
+12-23 02:45:35.235   521  2146 D OomAdjuster: Not killing cached processes
+12-23 02:46:04.104  5402  5413 I pokemonshowdown: Explicit concurrent copying GC freed 12351(631KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 4316KB/8633KB, paused 13us,10us total 7.697ms
+12-23 02:46:11.429   521   549 D OomAdjuster: Not killing cached processes
+12-23 02:46:31.561   521   912 D OomAdjuster: Not killing cached processes
+12-23 02:46:33.935   521   614 I RescueParty: Starting to observe: [android], updated namespace: lmkd_native
+12-23 02:46:34.122     0     0 I init    : processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-23 02:46:34.125     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-23 02:46:34.127     0     0 I init    : starting service 'exec 24 (/system/bin/lmkd --reinit)'...
+12-23 02:46:34.146     0     0 I init    : ... started service 'exec 24 (/system/bin/lmkd --reinit)' has pid 6110
+12-23 02:46:33.970   134   134 I lowmemorykiller: lmkd data connection established
+12-23 02:46:33.992  1630  1630 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
+12-23 02:46:34.005   134   134 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-23 02:46:34.005   134   134 I lowmemorykiller: Properties reinitilized
+12-23 02:46:34.005  6110  6110 I lowmemorykiller: lmkd updated properties successfully
+12-23 02:46:34.005   134   134 I lowmemorykiller: lmkd data connection dropped
+12-23 02:46:34.005   134   134 I lowmemorykiller: closing lmkd data connection
+12-23 02:46:34.187     0     0 I init    : Service 'exec 24 (/system/bin/lmkd --reinit)' (pid 6110) exited with status 0 oneshot service took 0.057000 seconds in background
+12-23 02:46:34.189     0     0 I init    : Sending signal 9 to service 'exec 24 (/system/bin/lmkd --reinit)' (pid 6110) process group...
+12-23 02:46:34.749  1076  1076 I ContentCaptureHelper: Setting logging level to DEBUG
+12-23 02:46:34.814   521   535 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{e235b2e u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
+12-23 02:46:37.487   521  1955 D OomAdjuster: Not killing cached processes
+12-23 02:46:42.499   521  1955 D OomAdjuster: Not killing cached processes
+12-23 02:46:48.188   521  1955 D OomAdjuster: Not killing cached processes
+12-23 02:46:49.929  5402  5414 I pokemonshowdown: Explicit concurrent copying GC freed 9649(496KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 4300KB/8600KB, paused 735us,14us total 11.039ms
+12-23 02:47:18.654   521  2204 D OomAdjuster: Not killing cached processes
+12-23 02:47:25.267   521   549 D OomAdjuster: Not killing cached processes
+12-23 02:47:25.366  4813  6230 I GmsDebugLogger: [73] 1801
+12-23 02:47:25.367  4813  6230 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-23 02:47:25.383  4813  6230 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-23 02:47:27.852  1572  6258 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:47:27.923  1778  6096 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:47:27.925  1572  6259 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:47:27.984  1778  6093 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:47:28.053  1572  6257 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:47:28.104  1778  6096 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:47:28.393  2667  6214 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:47:28.452  1778  6093 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:47:28.547  1778  6095 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:47:28.622  2667  6213 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:47:28.700  2667  6214 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:47:29.249  1681  6304 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-23 02:47:30.341   521   549 D OomAdjuster: Not killing cached processes
+12-23 02:47:32.132   521   572 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{b983aa7 com.google.android.contacts/10155} BLOCKED
+12-23 02:47:34.332  5402  5431 I pokemonshowdown: Explicit concurrent copying GC freed 7445(357KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 4327KB/8654KB, paused 18us,14us total 21.166ms
+12-23 02:47:36.118   521   548 D OomAdjuster: Not killing cached processes
+12-23 02:47:41.160   521  1784 D OomAdjuster: Not killing cached processes
+12-23 02:47:42.159   521   572 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{7967e2c com.google.android.contacts/10155} BLOCKED
+12-23 02:47:47.874   521  2016 D OomAdjuster: Not killing cached processes
+12-23 02:47:54.206   521  2190 D OomAdjuster: Not killing cached processes
+12-23 02:48:15.706   521  2203 D OomAdjuster: Not killing cached processes
+12-23 02:48:15.731  5402  5431 I pokemonshowdown: Explicit concurrent copying GC freed 8555(426KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 4300KB/8601KB, paused 10us,9us total 6.416ms
+12-23 02:48:20.714   521  2203 D OomAdjuster: Not killing cached processes
+12-23 02:48:30.114   521   818 D OomAdjuster: Not killing cached processes
+12-23 02:49:07.291  5402  5414 I pokemonshowdown: Explicit concurrent copying GC freed 9321(448KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 4300KB/8601KB, paused 10us,10us total 6.232ms
+12-23 02:49:12.262   521  1784 D OomAdjuster: Not killing cached processes
+12-23 02:49:46.893  5402  5431 I pokemonshowdown: Explicit concurrent copying GC freed 7382(356KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 4296KB/8592KB, paused 10us,10us total 5.958ms
+12-23 02:49:46.909   521   818 D OomAdjuster: Not killing cached processes
+12-23 02:50:01.972   521  2203 D OomAdjuster: Not killing cached processes
+12-23 02:50:06.745  1572  1619 W TimedProcessReaper: Killing process to refresh configuration
+12-23 02:50:06.802   521  2190 I ActivityManager: Process com.google.android.apps.wellbeing (pid 1572) has died: prev LAST
+12-23 02:50:30.329  2667  2796 W TimedProcessReaper: Killing process to refresh configuration
+12-23 02:50:30.345   521  2190 I ActivityManager: Process com.google.android.dialer (pid 2667) has died: cch+55 CEM 
+12-23 02:50:30.349   521  2190 D OomAdjuster: Not killing cached processes
+12-23 02:50:30.376  5402  6107 I pokemonshowdown: Explicit concurrent copying GC freed 8321(412KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 4299KB/8599KB, paused 16us,20us total 15.925ms
+12-23 02:51:07.380   521   549 D OomAdjuster: Not killing cached processes
+12-23 02:51:07.610  4813  6675 I GmsDebugLogger: [73] 1801
+12-23 02:51:07.612  4813  6675 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-23 02:51:07.805  4813  6675 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-23 02:51:12.958   521  1201 D OomAdjuster: Not killing cached processes
+12-23 02:51:17.423  5402  5414 I pokemonshowdown: Explicit concurrent copying GC freed 9109(446KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 4301KB/8602KB, paused 15us,12us total 8.005ms
+12-23 02:51:22.823   521  2334 D OomAdjuster: Not killing cached processes
+12-23 02:51:23.768   829   864 V WindowManagerShell: Transition requested: android.os.BinderProxy@55f5d11 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity } baseActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} origActivity=null realActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} numActivities=1 lastActiveTime=613571 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@41bfe76} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{cb77c77 com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-23 02:51:23.770   521   539 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-23 02:51:23.777   829   864 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+12-23 02:51:23.963   829   864 V WindowManagerShell: onTransitionReady android.os.BinderProxy@55f5d11: {id=12 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@43bb750} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xd1670e4 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7279d49} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xd4bb94d sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{b83e8a8 token=android.os.Binder@f7ca8cb})/@0xa418c02 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 02:51:23.963   829   864 V WindowManagerShell: Playing animation for (#12)android.os.BinderProxy@55f5d11@0
+12-23 02:51:23.963   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@2e07d0d
+12-23 02:51:23.963   829   864 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@4bd64c2
+12-23 02:51:23.967   829   864 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@96332d3
+12-23 02:51:23.967   829   864 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@aeb1e10
+12-23 02:51:23.967   829   864 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@9a4dd09
+12-23 02:51:23.968   829   864 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@4810b0e
+12-23 02:51:23.968   829   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@724292f
+12-23 02:51:23.968   829   864 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=12 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@43bb750} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xd1670e4 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7279d49} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xd4bb94d sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{b83e8a8 token=android.os.Binder@f7ca8cb})/@0xa418c02 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 02:51:23.968   829   864 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@d40664e, appThread = android.app.IApplicationThread$Stub$Proxy@1eb836f, debugName = LauncherToDream }}
+12-23 02:51:23.968   829   864 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a2cf87c, appThread = android.app.IApplicationThread$Stub$Proxy@4c3c505, debugName = QuickstepLaunchHome }}
+12-23 02:51:23.968   829   864 D RemoteTransitionHandler: Found filterPair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a2cf87c, appThread = android.app.IApplicationThread$Stub$Proxy@4c3c505, debugName = QuickstepLaunchHome }}
+12-23 02:51:23.968   829   864 V WindowManagerShell:  Delegate animation for #12 to RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a2cf87c, appThread = android.app.IApplicationThread$Stub$Proxy@4c3c505, debugName = QuickstepLaunchHome }
+12-23 02:51:23.975   829   864 V WindowManagerShell:  animated by com.android.wm.shell.transition.RemoteTransitionHandler@724292f
+12-23 02:51:23.976   521   538 V WindowManager: Sent Transition #12 createdAt=12-23 02:51:23.766 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity } baseActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} origActivity=null realActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} numActivities=1 lastActiveTime=613571 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{d87dad7 Task{e6a06cf #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}}} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{dc1b3 com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-23 02:51:23.976   521   538 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-23 02:51:23.976   521   538 V WindowManager:     info={id=12 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{4055003 Task{4fac3d6 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x60a491c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{1882abd Task{de84784 #8 type=standard A=10192:com.friends.pokemonshowdown}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xa4a9781 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{b83e8a8 token=android.os.Binder@f7ca8cb})/@0x8c58b17 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 02:51:24.873   829   864 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#12)android.os.BinderProxy@55f5d11@0
+12-23 02:51:24.894   829   864 V WindowManagerShell: Track 0 became idle
+12-23 02:51:24.895   829   864 V WindowManagerShell: All active transition animations finished
+12-23 02:51:24.931   521   538 V WindowManager: Finish Transition #12: created at 12-23 02:51:23.766 collect-started=0.018ms request-sent=1.892ms started=9.686ms ready=9.674ms sent=190.547ms finished=1120.975ms
+12-23 02:51:26.799   521  2334 I ActivityManager: Killing 5402:com.friends.pokemonshowdown/u0a192 (adj 700): kill background
+12-23 02:51:26.800   521  2334 I ActivityManager: Killing 5480:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+12-23 02:51:26.808   521   548 W UsageStatsService: Unexpected activity event reported! (com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity event : 23 instanceId : 97049453)
+12-23 02:51:26.826   521  2334 V ActivityManager: Got obituary of 5402:com.friends.pokemonshowdown
+12-23 02:51:26.826   521   912 I WindowManager: WIN DEATH: Window{bc8bf66 u0 com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity}
+12-23 02:51:26.827   521   912 W InputManager-JNI: Input channel object 'bc8bf66 com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity (client)' was disposed without first being removed with the input manager!
+12-23 02:51:26.827   521   759 D ConnectivityService: releasing NetworkRequest [ REQUEST id=134, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.friends.pokemonshowdown UnderlyingNetworks: Null] ] (release request)
+12-23 02:51:29.351   521   912 D OomAdjuster: Not killing cached processes
+12-23 02:51:39.458   521  2070 I ActivityManager: Killing 3727:com.google.android.packageinstaller/u0a95 (adj 985): empty #17
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 2210:android.process.media/u0a86 (adj 985): empty #18
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 1852:com.google.android.as.oss/u0a122 (adj 995): empty #19
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 2762:com.android.chrome/u0a149 (adj 995): empty #20
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 2351:com.google.android.apps.wallpaper/u0a161 (adj 999): empty #21
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 3658:com.google.android.configupdater/u0a129 (adj 999): empty #22
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 1042:com.android.settings/1000 (adj 999): empty #23
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 1692:com.google.android.partnersetup/u0a124 (adj 999): empty #24
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 4424:com.google.android.webview/u0a134 (adj 999): empty #25
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 2453:com.android.providers.calendar/u0a89 (adj 999): empty #26
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 2026:com.google.android.devicelockcontroller/u0a181 (adj 999): empty #27
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 3627:com.android.shell/2000 (adj 999): empty #28
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 3568:com.android.dynsystem:dynsystem/1000 (adj 999): empty #29
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 2294:com.android.managedprovisioning/u0a99 (adj 999): empty #30
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 3535:com.android.dynsystem/1000 (adj 999): empty #31
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 2827:com.android.imsserviceentitlement/u0a117 (adj 999): empty #32
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 1252:com.google.android.cellbroadcastreceiver/u0a176 (adj 999): empty #33
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 3510:com.android.camera2/u0a146 (adj 999): empty #34
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 3472:com.google.android.onetimeinitializer/u0a127 (adj 999): empty #35
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 3428:com.android.traceur/u0a114 (adj 999): empty #36
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 2998:com.android.externalstorage/u0a84 (adj 999): empty #37
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 2222:com.android.carrierdefaultapp/u0a106 (adj 999): empty #38
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 1315:com.android.cellbroadcastreceiver/u0a91 (adj 999): empty #39
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 1146:com.android.bluetooth/1002 (adj 999): empty #40
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 2366:com.android.localtransport/1000 (adj 999): empty #41
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 1765:com.google.android.googlesdksetup/u0a157 (adj 999): empty #42
+12-23 02:51:39.459   521  2070 I ActivityManager: Killing 1433:com.android.carrierconfig/u0a165 (adj 999): empty #43
+12-23 02:51:39.465   521  2070 I ActivityManager: Killing 1754:com.android.printspooler/u0a104 (adj 999): empty #44
+12-23 02:51:39.465   521  2070 I ActivityManager: Killing 1770:com.android.keychain/1000 (adj 999): empty #45
+12-23 02:51:40.544  6765  6765 E .android.chrome: Not starting debugger since process cannot load the jdwp agent.
+12-23 02:51:40.603   521   944 I ActivityManager: Killing 2985:com.google.android.webview:webview_service/u0a134 (adj 975): empty #17
+12-23 02:51:41.636  6794  6794 E webview_service: Not starting debugger since process cannot load the jdwp agent.
+12-23 02:51:46.598   521   548 I ActivityManager: Killing 5516:com.google.android.webview:webview_apk/u0a134 (adj 975): empty #17
+12-23 03:00:00.028  6928  6928 E ndroid.settings: Not starting debugger since process cannot load the jdwp agent.
+12-23 03:00:00.031   521   535 I ActivityManager: Killing 2362:com.google.android.tts/u0a150 (adj 985): empty #17
+12-23 03:00:00.032   521   535 I ActivityManager: Killing 5922:com.android.intentresolver/u0a92 (adj 985): empty #18
+12-23 03:00:00.032   521   535 I ActivityManager: Killing 3700:com.google.android.rkpdapp/u0a172 (adj 995): empty #19
+12-23 03:00:00.114   521   912 I ActivityManager: Killing 1758:com.google.android.apps.youtube.music/u0a156 (adj 975): empty #17
+12-23 03:00:27.840   521   550 I ActivityManager: Start proc 6960:com.friends.pokemonshowdown/u0a192 for service {com.friends.pokemonshowdown/androidx.work.impl.background.systemjob.SystemJobService}
+12-23 03:00:27.856  6960  6960 I pokemonshowdown: Late-enabling -Xcheck:jni
+12-23 03:00:27.857  6959  6959 E .android.dialer: Not starting debugger since process cannot load the jdwp agent.
+12-23 03:00:27.857  6958  6958 E d.configupdater: Not starting debugger since process cannot load the jdwp agent.
+12-23 03:00:27.873  6960  6960 I pokemonshowdown: Using CollectorTypeCC GC.
+12-23 03:00:27.873  6960  6960 W pokemonshowdown: Unexpected CPU variant for x86: x86_64.
+12-23 03:00:27.873  6960  6960 W pokemonshowdown: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-23 03:00:27.880  4813  6963 I GmsDebugLogger: [73] 1801
+12-23 03:00:27.882  4813  6963 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-23 03:00:27.888  4813  6963 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-23 03:00:27.951  6960  6960 W ziparchive: Unable to open '/data/app/~~BDw_A6Kwd3h406S9F5bf_g==/com.friends.pokemonshowdown-KgetGMtos_rEOBmFa0sCIw==/base.dm': No such file or directory
+12-23 03:00:27.951  6960  6960 W ziparchive: Unable to open '/data/app/~~BDw_A6Kwd3h406S9F5bf_g==/com.friends.pokemonshowdown-KgetGMtos_rEOBmFa0sCIw==/base.dm': No such file or directory
+12-23 03:00:28.045  6960  6960 D nativeloader: Configuring clns-6 for other apk /data/app/~~BDw_A6Kwd3h406S9F5bf_g==/com.friends.pokemonshowdown-KgetGMtos_rEOBmFa0sCIw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~BDw_A6Kwd3h406S9F5bf_g==/com.friends.pokemonshowdown-KgetGMtos_rEOBmFa0sCIw==/lib/x86_64:/data/app/~~BDw_A6Kwd3h406S9F5bf_g==/com.friends.pokemonshowdown-KgetGMtos_rEOBmFa0sCIw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.friends.pokemonshowdown
+12-23 03:00:28.051  6960  6960 V GraphicsEnvironment: ANGLE GameManagerService for com.friends.pokemonshowdown: false
+12-23 03:00:28.051  6960  6960 V GraphicsEnvironment: com.friends.pokemonshowdown is not listed in per-application setting
+12-23 03:00:28.087   521  2070 W JobScheduler: Job didn't exist in JobStore: 1ce9158 #u0a192/2 com.friends.pokemonshowdown/androidx.work.impl.background.systemjob.SystemJobService
+12-23 03:00:28.109   521  1955 D ConnectivityService: requestNetwork for uid/pid:10192/6960 activeRequest: null callbackRequest: 145 [NetworkRequest [ REQUEST id=146, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.friends.pokemonshowdown UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-23 03:00:28.111   521   752 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=146, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.friends.pokemonshowdown UnderlyingNetworks: Null] ]
+12-23 03:00:28.111   521   752 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=146, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.friends.pokemonshowdown UnderlyingNetworks: Null] ]
+12-23 03:00:28.111   521   752 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=146, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.friends.pokemonshowdown UnderlyingNetworks: Null] ]
+12-23 03:00:28.111   521   752 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=146, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.friends.pokemonshowdown UnderlyingNetworks: Null] ]
+12-23 03:00:28.148   521  2070 I ActivityManager: Killing 4505:com.google.android.settings.intelligence/u0a118 (adj 975): empty #17
+12-23 03:00:28.161  6960  7060 I Runner Context com.friends.pokemonshowdown.battles: checkBattles {"waiting":1,"notified":1}
+12-23 03:00:28.161  6960  7060 D Runner  : try to destroy context com.friends.pokemonshowdown.battles
+12-23 03:00:28.161  6960  7060 I com.friends.pokemonshowdown.battles: Destroying context
+12-23 03:00:28.163  6960  7059 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=ccceac69-5a64-4d17-82f2-e570cc9d0343, tags={ io.ionic.backgroundrunner.plugin.RunnerWorker, com.friends.pokemonshowdown.battles } ]
+12-23 03:00:33.019   521  2202 I ActivityManager: Killing 1788:com.google.android.youtube/u0a139 (adj 975): empty #17
+12-23 03:00:34.049  6960  7101 D ProfileInstaller: Installing profile for com.friends.pokemonshowdown
+12-23 03:00:34.902   521  2209 I ActivityManager: Killing 3865:com.google.android.gm/u0a140 (adj 975): empty #17
+12-23 03:00:43.164   521   608 D ActivityManager: freezing 6960 com.friends.pokemonshowdown
+12-23 03:00:50.743   521  2205 V SplashScreenExceptionList: SplashScreen checking exception for package com.friends.pokemonshowdown (target sdk:35) -> false
+12-23 03:00:50.745   829   864 V WindowManagerShell: Transition requested: android.os.BinderProxy@a79207e TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.friends.pokemonshowdown/.MainActivity } baseActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} topActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} origActivity=null realActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} numActivities=1 lastActiveTime=613570 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@ced69df} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{8d2362c com.friends.pokemonshowdown.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = RemoteTransition { remoteTransition = com.android.systemui.shared.system.RemoteAnimationRunnerCompat$1@aa8f5, appThread = null, debugName = SysUILaunch }, displayChange = null }
+12-23 03:00:50.745   829   864 V WindowManagerShell: RemoteTransition directly requested for android.os.BinderProxy@a79207e: RemoteTransition { remoteTransition = com.android.systemui.shared.system.RemoteAnimationRunnerCompat$1@aa8f5, appThread = null, debugName = SysUILaunch }
+12-23 03:00:50.746   521  2205 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.friends.pokemonshowdown cmp=com.friends.pokemonshowdown/.MainActivity} with LAUNCH_SINGLE_TASK from uid 10192 (realCallingUid=10168) (BAL_ALLOW_PENDING_INTENT) result code=2
+12-23 03:00:50.748   829   864 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity}
+12-23 03:00:50.753   521   541 D ActivityManager: sync unfroze 6960 com.friends.pokemonshowdown for 1
+12-23 03:00:50.790   521   535 D CoreBackPreview: Window{99daff5 u0 Splash Screen com.friends.pokemonshowdown}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@46ca3fb, mPriority=0, mIsAnimationCallback=false}
+12-23 03:00:50.841  6960  6960 W pokemonshowdown: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+12-23 03:00:50.896  6960  6960 W pokemonshowdown: Entry not found
+12-23 03:00:50.903   829   864 V WindowManagerShell: onTransitionReady android.os.BinderProxy@a79207e: {id=13 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@1a1e63a} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=8)/@0x72a88cf sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@f0e2eb} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x1e5825c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 03:00:50.903   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{e916b0d com.android.cts.priv.ctsshim/10184} BLOCKED
+12-23 03:00:50.903   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{b96bac2 com.google.android.youtube/10139} BLOCKED
+12-23 03:00:50.903   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{20d0d3 com.android.internal.display.cutout.emulation.corner/10025} BLOCKED
+12-23 03:00:50.903   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{3cb6410 com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+12-23 03:00:50.903   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{a76ab09 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-23 03:00:50.904   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{e99c10e com.google.android.onetimeinitializer/10127} BLOCKED
+12-23 03:00:50.904   829   864 V WindowManagerShell: Playing animation for (#13)android.os.BinderProxy@a79207e@0
+12-23 03:00:50.904   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{f1da72f com.google.android.ext.shared/10101} BLOCKED
+12-23 03:00:50.904   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{5eab13c com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+12-23 03:00:50.904   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{755eec5 com.android.virtualmachine.res/10175} BLOCKED
+12-23 03:00:50.904   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{fb4e01a com.google.android.federatedcompute/10190} BLOCKED
+12-23 03:00:50.904   829   864 V WindowManagerShell:  try firstHandler com.android.wm.shell.transition.DefaultMixedHandler@2e07d0d
+12-23 03:00:50.904   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{a67874b com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+12-23 03:00:50.904   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{84fa528 com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+12-23 03:00:50.905   829   864 V WindowManagerShell:  Delegate animation for #13 to RemoteTransition { remoteTransition = com.android.systemui.shared.system.RemoteAnimationRunnerCompat$1@aa8f5, appThread = null, debugName = SysUILaunch }
+12-23 03:00:50.905   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{32bb241 com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
+12-23 03:00:50.905   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{930e3e6 com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+12-23 03:00:50.905   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{9254d27 com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+12-23 03:00:50.905   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{58debd4 com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+12-23 03:00:50.905   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{540317d com.android.htmlviewer/10116} BLOCKED
+12-23 03:00:50.905   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{f175872 com.google.android.health.connect.backuprestore/10171} BLOCKED
+12-23 03:00:50.906   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{40f94c3 com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+12-23 03:00:50.906   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{bc7f140 com.google.android.apps.messaging/10130} BLOCKED
+12-23 03:00:50.906   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{7236879 com.google.android.soundpicker/10137} BLOCKED
+12-23 03:00:50.906   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{a7e89be com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-23 03:00:50.906   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{cccba1f com.google.android.configupdater/10129} BLOCKED
+12-23 03:00:50.906   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{6dae16c com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-23 03:00:50.906   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{1691335 com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+12-23 03:00:50.906   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{d9583ca com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-23 03:00:50.906   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{f0cd93b com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-23 03:00:50.906   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{14aa858 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-23 03:00:50.906   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{824adb1 com.android.internal.emulation.pixel_4a/10011} BLOCKED
+12-23 03:00:50.906   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{c701296 com.android.internal.emulation.pixel_6a/10023} BLOCKED
+12-23 03:00:50.906   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{765ce17 com.android.internal.emulation.pixel_7a/10033} BLOCKED
+12-23 03:00:50.906   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{7edf204 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-23 03:00:50.906   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{32573ed com.google.android.hotspot2.osulogin/10180} BLOCKED
+12-23 03:00:50.907   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{692c222 com.android.simappdialog/10111} BLOCKED
+12-23 03:00:50.907   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{bef34b3 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-23 03:00:50.907   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{c5a2a70 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-23 03:00:50.907   521   538 V WindowManager: Sent Transition #13 createdAt=12-23 03:00:50.737 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.friends.pokemonshowdown/.MainActivity } baseActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} topActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} origActivity=null realActivity=ComponentInfo{com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity} numActivities=1 lastActiveTime=613570 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1882abd Task{de84784 #8 type=standard A=10192:com.friends.pokemonshowdown}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{f2df8b2 com.friends.pokemonshowdown.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@838e8ad, appThread = null, debugName = SysUILaunch }, displayChange = null }
+12-23 03:00:50.907   521   538 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-23 03:00:50.907   521   538 V WindowManager:     info={id=13 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{1882abd Task{de84784 #8 type=standard A=10192:com.friends.pokemonshowdown}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=8)/@0xa4a9781 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{4055003 Task{4fac3d6 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x60a491c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-23 03:00:50.907   829   864 V WindowManagerShell:  animated by firstHandler
+12-23 03:00:50.909   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{df261e9 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-23 03:00:50.910   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{d3ede6e com.android.camera2/10146} BLOCKED
+12-23 03:00:50.913   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{29e690f com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-23 03:00:50.913   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{20f7d9c com.google.android.deskclock/10152} BLOCKED
+12-23 03:00:50.913   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{b8633a5 com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+12-23 03:00:50.913   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{27e737a com.google.android.as/10125} BLOCKED
+12-23 03:00:50.913   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{162872b com.google.android.gm/10140} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{264d788 com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{9cb6521 com.android.systemui.emulation.pixel_3/10015} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{cf04d46 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{4006b07 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{333e434 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{d8325d com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{c53f7d2 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{3aeb0a3 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{c450fa0 com.android.printspooler/10104} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{9ea9759 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{ad5bf1e com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{c71b3ff com.android.dreams.basic/10103} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{77b85cc com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{a245015 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{71aaf2a com.google.android.as.oss/10122} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{c37911b com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{7c132b8 com.google.android.devicelockcontroller/10181} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{d06d891 com.google.android.dialer/10128} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{30c93f6 com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{7b423f7 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{2b2c264 com.android.internal.emulation.pixel_5/10012} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{aaf6ccd com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{365f982 com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{fd0893 com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{90ba0d0 com.google.android.captiveportallogin/10113} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{5d308c9 com.android.musicfx/10088} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{bfe2bce com.google.android.apps.docs/10153} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{129a1e6 com.google.android.apps.maps/10154} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{be59aef com.google.android.modulemetadata/10147} BLOCKED
+12-23 03:00:50.914   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{9d1f9fc com.google.android.markup/10135} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{d7a6885 com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{4d536da com.google.android.rkpdapp/10172} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{7967e2c com.google.android.contacts/10155} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{c42b9e8 com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{e7e0801 com.google.android.overlay.googleconfig/10055} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{3dfe6a6 com.android.chrome/10149} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{8fff8e7 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{c7d8c94 com.google.android.apps.customization.pixel/10144} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{c2233d com.google.android.tag/10082} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{793c732 com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{3493c83 com.google.android.partnersetup/10124} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{6f0de00 com.google.android.apps.wallpaper.nexus/10142} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{c32b639 com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{e33247e com.google.android.nearby.halfsheet/10187} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{8591ddf com.android.theme.font.notoserifsource/10066} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{e85da2c com.google.android.safetycenter.resources/10182} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{17f7cf5 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{5d90a8a com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{f5bb8fb com.google.android.connectivity.resources/10186} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{98c6d18 com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{297f371 com.google.android.feedback/10164} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{1454556 com.google.android.printservice.recommendation/10109} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{c22e9d7 com.google.android.apps.photos/10141} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{8fdbe1a com.google.android.calendar/10145} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{16742c4 com.google.android.documentsui/10098} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{6e755ad com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{d6860e2 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-23 03:00:50.915   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{3c24c73 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{f7c730 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{7509fa9 com.google.mainline.telemetry/10151} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{3afa92e com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{eeb3ccf com.android.providers.partnerbookmarks/10100} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{dca265c com.android.wallpaper.livepicker/10090} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{dea8d65 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{5112a3a com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{608d6eb com.google.mainline.adservices/10136} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{8014c48 com.android.imsserviceentitlement/10117} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{57b9ae1 com.google.android.healthconnect.controller/10170} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{9d7b006 com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{31bf6c7 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{d02e4f4 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{4b6041d com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{22ec692 com.android.bookmarkprovider/10115} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{5573863 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{8e35c60 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{133c519 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-23 03:00:50.916   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{36eb9de com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{27af7bf com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{291de8c com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{63299d5 com.google.android.settings.intelligence/10118} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{f92c9a5 com.google.android.projection.gearhead/10123} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{e2895ea com.google.android.uwb.resources/10177} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{58e517a com.android.cts.ctsshim/10185} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{1f150db com.google.android.wifi.resources/10178} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{ec45778 com.google.android.wifi.dialog/10179} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{b0ffe51 com.google.android.apps.wallpaper/10161} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{8f226b6 com.google.android.odad/10121} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{daa1fb7 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{5a37324 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{5852e8d com.google.android.apps.youtube.music/10156} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{bf1f842 com.android.bluetoothmidiservice/10108} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{4b70053 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{7369d90 com.google.android.cellbroadcastreceiver/10176} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{3a32689 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{92b568e android.auto_generated_rro_product__/10069} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{ba74eaf com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{a9002bc com.google.android.inputmethod.latin/10143} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{98ea245 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-23 03:00:50.917   521   595 I AppsFilter: interaction: PackageSetting{20d1766 com.friends.pokemonshowdown/10192} -> PackageSetting{d8a4d9a com.google.android.apps.restore/10120} BLOCKED
+12-23 03:00:50.971  6960  6960 W pokemonshowdown: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-23 03:00:50.971  6960  6960 W pokemonshowdown: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-23 03:00:50.971  6960  6960 W pokemonshowdown: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-23 03:00:50.971  6960  6960 W pokemonshowdown: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-23 03:00:50.971  6960  6960 W pokemonshowdown: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-23 03:00:51.453   521   550 I ActivityManager: Start proc 7170:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.friends.pokemonshowdown/org.chromium.content.app.SandboxedProcessService0:0}
+12-23 03:00:51.454  7170  7170 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+12-23 03:00:51.507   829   864 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#13)android.os.BinderProxy@a79207e@0
+12-23 03:00:51.514   521   538 V WindowManager: Finish Transition #13: created at 12-23 03:00:50.737 collect-started=0.015ms request-sent=7.015ms started=11.279ms ready=13.052ms sent=164.758ms finished=772.907ms
+12-23 03:00:51.532   829   864 V WindowManagerShell: Track 0 became idle
+12-23 03:00:51.533   829   864 V WindowManagerShell: All active transition animations finished
+12-23 03:00:51.746  6960  7184 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.friends.pokemonshowdown/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-23 03:00:51.749  6960  7187 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.friends.pokemonshowdown/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-23 03:00:51.762   521  2190 D ConnectivityService: requestNetwork for uid/pid:10192/6960 activeRequest: null callbackRequest: 148 [NetworkRequest [ REQUEST id=149, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.friends.pokemonshowdown UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-23 03:00:51.768   521   752 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=149, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.friends.pokemonshowdown UnderlyingNetworks: Null] ]
+12-23 03:00:51.769   521   752 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=149, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.friends.pokemonshowdown UnderlyingNetworks: Null] ]
+12-23 03:00:51.769   521   752 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=149, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.friends.pokemonshowdown UnderlyingNetworks: Null] ]
+12-23 03:00:51.771   521   752 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=149, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.friends.pokemonshowdown UnderlyingNetworks: Null] ]
+12-23 03:00:51.973  6960  6999 I pokemonshowdown: Background concurrent copying GC freed 41813(3094KB) AllocSpace objects, 35(1228KB) LOS objects, 49% free, 3638KB/7277KB, paused 6.788ms,17us total 97.106ms
+12-23 03:00:52.031   521  2205 D CoreBackPreview: Window{4fc964c u0 com.friends.pokemonshowdown/com.friends.pokemonshowdown.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ac1b5a, mPriority=0, mIsAnimationCallback=false}
+12-23 03:00:52.238   521   538 W ziparchive: Unable to open '/data/app/~~BDw_A6Kwd3h406S9F5bf_g==/com.friends.pokemonshowdown-KgetGMtos_rEOBmFa0sCIw==/base.dm': No such file or directory
+12-23 03:00:52.238   521   538 I ActivityTaskManager: Displayed com.friends.pokemonshowdown/.MainActivity for user 0: +1s499ms
+12-23 03:00:52.347   521  2205 I ImeTracker: com.friends.pokemonshowdown:32cc397b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-23 03:00:52.347   521  2205 I ImeTracker: com.friends.pokemonshowdown:32cc397b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-23 03:00:52.353  1529  1529 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.friends.pokemonshowdown fieldId=0 fieldName=null extras=null}, false)
+12-23 03:00:52.657   521   818 W InputManager-JNI: Input channel object '99daff5 Splash Screen com.friends.pokemonshowdown (client)' was disposed without first being removed with the input manager!
+12-23 03:00:52.659   521  2205 D CoreBackPreview: Window{99daff5 u0 Splash Screen com.friends.pokemonshowdown EXITING}: Setting back callback null
+12-23 03:00:55.839  6960  6960 V Capacitor: callback: 84100280, pluginId: CapacitorBackgroundRunner, methodName: dispatchEvent, methodData: {"label":"com.friends.pokemonshowdown.battles","event":"opened","details":{}}
+12-23 03:00:55.880  6960  7232 D Runner  : try to destroy context com.friends.pokemonshowdown.battles-84100280
+12-23 03:00:55.881  6960  7232 I com.friends.pokemonshowdown.battles-84100280: Destroying context
+12-23 03:00:56.862  6960  6960 V Capacitor: callback: 84100281, pluginId: CapacitorBackgroundRunner, methodName: dispatchEvent, methodData: {"label":"com.friends.pokemonshowdown.battles","event":"sync","details":{"uid":"uw4q0kiaetm","group":"PKMN26","project":"demo-showdown","apiKey":"test","refresh":"ruw4q0kiaetm","names":{"ufriend":"Steamy Boy","uw4q0kiaetm":"Tall Guy"},"tz":0,"tokenUrl":"http:\/\/10.0.2.2:8790\/securetoken.googleapis.com\/v1\/token","dbUrl":"http:\/\/10.0.2.2:8790","games":[{"id":"g1797994290034","a":"ufriend","b":"uw4q0kiaetm","aName":"Steamy Boy","bName":"Tall Guy","mode":"turns","status":"waiting","turn":0,"pa":null,"pb":null,"createdAt":1797994290034,"updatedAt":1797994290034}]}}
+12-23 03:00:56.896  6960  7232 D Runner  : try to destroy context com.friends.pokemonshowdown.battles-84100281
+12-23 03:00:56.896  6960  7232 I com.friends.pokemonshowdown.battles-84100281: Destroying context
