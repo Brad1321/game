@@ -20,7 +20,13 @@ async function connect() {
   }
   throw new Error("could not reach the app's web view");
 }
-const js = (expression, ms = 20000) => new Promise((res, rej) => { const id = ++seq; wait.set(id, m => m.result?.exceptionDetails ? rej(new Error(m.result.exceptionDetails.exception?.description || "js error")) : res(m.result?.result?.value)); ws.send(JSON.stringify({ id, method: "Runtime.evaluate", params: { expression, awaitPromise: true, returnByValue: true } })); setTimeout(() => rej(new Error("timeout: " + expression.slice(0, 80))), ms) });
+const js1 = (expression, ms) => new Promise((res, rej) => { const id = ++seq; wait.set(id, m => m.result?.exceptionDetails ? rej(new Error(m.result.exceptionDetails.exception?.description || "js error")) : res(m.result?.result?.value)); ws.send(JSON.stringify({ id, method: "Runtime.evaluate", params: { expression, awaitPromise: true, returnByValue: true } })); setTimeout(() => rej(new Error("timeout: " + expression.slice(0, 80))), ms) });
+// Connects again if the page went away; waits until the app's own scripts answer.
+const js = (e, ms = 45000) => js1(e, ms);
+async function ready() {
+  for (let i = 0; i < 12; i++) { try { await connect(); if (await js1("!!window.Capacitor&&typeof notifyCard==='function'&&document.readyState==='complete'", 15000)) return } catch { } try { ws.close() } catch { } await sleep(4000) }
+  throw new Error("the app never became ready");
+}
 const until = async (f, ms, step = 1000) => { const t = Date.now(); while (Date.now() - t < ms) { try { if (await f()) return true } catch { } await sleep(step) } return false };
 const vis = id => js(`!!document.getElementById("${id}")&&document.getElementById("${id}").offsetParent!==null||!document.getElementById("${id}").classList.contains("hidden")`);
 const launch = () => sh(`am start -W -n ${PKG}/.MainActivity`);
@@ -28,7 +34,7 @@ const launch = () => sh(`am start -W -n ${PKG}/.MainActivity`);
 try {
   adb("install", "-r", process.env.APK); say("installed on Android " + sh("getprop ro.build.version.release").trim());
   const perms = sh(`dumpsys package ${PKG}`); ok(!/LOCATION|SCHEDULE_EXACT/.test(perms.split("install permissions")[0].split("requested permissions")[1] || perms), "app doesn't ask for location or alarms");
-  launch(); await connect(); await until(() => js("!!window.Capacitor&&typeof notifyCard==='function'"), 20000);
+  launch(); await sleep(12000); await ready();
   ok(await until(() => vis("nameSheet"), 10000), "username screen on first open"); shot("1-username");
   await js(`document.getElementById("nameInput").value="Tall Guy";document.getElementById("nameGo").click()`); await sleep(5000);
   ok(await js("!!me&&me.player_name==='Tall Guy'"), "signed in and on the players list");
@@ -39,7 +45,7 @@ try {
   if (ok(!!m, "Android asks to allow notifications")) sh(`input tap ${(+m[1] + +m[3]) / 2} ${(+m[2] + +m[4]) / 2}`);
   await sleep(2500); ok(await js(`!!document.getElementById("ntTest")`), "card shows notifications on"); shot("4-on");
   await js(`document.getElementById("ntTest").click()`); ok(await until(() => /Notifications are working/.test(notes()), 20000), "test notification arrives"); say(notes().split("\n").filter(l => /pokemon|working|battles/i.test(l)).slice(0, 4).join("\n"));
-  sh("cmd statusbar expand-notifications"); await sleep(2000); shot("5-test-notification"); sh("cmd statusbar collapse"); await sleep(1000);
+  sh("cmd statusbar expand-notifications"); await sleep(2000); shot("5-test-notification"); sh("cmd statusbar collapse"); await sleep(2000);
 
   // share sheet
   await js(`document.getElementById("onBack").click();startBattle({teams:[["Charizard","Pikachu","Gengar","Blastoise","Dragonite","Alakazam"],["Venusaur","Snorlax","Gyarados","Jolteon","Machamp","Starmie"]],seed:5,names:["Player 1","Player 2"],mode:"local"});document.getElementById("auto").click()`);
@@ -61,7 +67,7 @@ try {
   if (got) {
     sh("cmd statusbar expand-notifications"); await sleep(2500); shot("8-challenge"); sh("uiautomator dump /sdcard/u.xml"); ui = sh("cat /sdcard/u.xml");
     m = /text="Steamy Boy challenged you[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(ui);
-    if (ok(!!m, "notification visible in the shade")) { sh(`input tap ${(+m[1] + +m[3]) / 2} ${(+m[2] + +m[4]) / 2}`); await sleep(7000); shot("9-opened"); await connect(); ok(await until(() => js(`!document.getElementById("online").classList.contains("hidden")&&document.getElementById("onBody").innerText.includes("challenged you")`), 15000), "tapping it opens Battles with the request"); shot("10-battles") }
+    if (ok(!!m, "notification visible in the shade")) { sh(`input tap ${(+m[1] + +m[3]) / 2} ${(+m[2] + +m[4]) / 2}`); await sleep(7000); shot("9-opened"); await ready(); ok(await until(() => js(`!document.getElementById("online").classList.contains("hidden")&&document.getElementById("onBody").innerText.includes("challenged you")`), 15000), "tapping it opens Battles with the request"); shot("10-battles") }
   }
 } catch (e) { ok(false, "stopped: " + (e.stack || e)); try { shot("error") } catch { } }
 fs.writeFileSync(OUT + "/logcat.txt", (() => { try { return adb("logcat", "-d").split("\n").filter(l => /Runner|Capacitor|WM-|checkBattles|AndroidRuntime|JSEngine|chromium/i.test(l)).slice(-500).join("\n") } catch { return "" } })());
