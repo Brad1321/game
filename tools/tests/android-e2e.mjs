@@ -60,13 +60,22 @@ try {
   ok(/ChooserActivity|ResolverActivity|intentresolver/i.test(sh("dumpsys activity activities | grep -i resumed")), "share sheet opens"); sh("input keyevent 4"); await sleep(1500);
   await js(`document.getElementById("resX").click()`); await sleep(800); }
 
+  // several battles in a row, watching for the app closing by itself
+  let closed = 0; for (let k = 1; k <= 8; k++) {
+    const p0 = pid(); await js(`startBattle({teams:[["Charizard","Pikachu","Gengar","Blastoise","Dragonite","Alakazam"],["Venusaur","Snorlax","Gyarados","Jolteon","Machamp","Starmie"]],seed:${k === 1 ? 5 : k * 97},names:["Player 1","Player 2"],mode:"local"});document.getElementById("auto").click()`);
+    const d = await until(async () => { if (pid() !== p0) return true; return js(`!document.getElementById("resultModal").classList.contains("hidden")`, 10000) }, 240000, 1500);
+    if (pid() !== p0) { closed++; say(`  battle ${k}: app closed`); say(why()); launch(); await sleep(12000); await ready(); continue }
+    say(`  battle ${k}: ${d ? "finished" : "NOT finished"}; ${mem()}`); if (!d) closed++; await js(`document.getElementById("resX").click()`); await sleep(500);
+  }
+  ok(!closed, "eight battles in a row without the app closing");
+
   // physical back button
   await js(`document.getElementById("onlineBtn").click()`); await sleep(1500); sh("input keyevent 4"); await sleep(1200);
   ok(await js(`!document.getElementById("draft").classList.contains("hidden")`) && sh("dumpsys activity activities | grep -i resumed").includes(PKG), "back button returns home without closing the app");
   await js("refreshOnline(true)"); await sleep(3000);
 
   // app closed; a friend challenges; Android's own schedule must run the checker
-  sh("input keyevent 3"); await sleep(3000); sh(`am kill ${PKG}`); await sleep(2000); ok(!pid(), "app process is gone");
+  sh("input keyevent 3"); await sleep(3000); sh(`am kill ${PKG}`); await sleep(3000); if (pid()) { sh(`run-as ${PKG} kill -9 ${pid()}`); await sleep(4000) } ok(!pid(), "app process is gone");
   say(JSON.stringify(await (await fetch("http://127.0.0.1:8790/__challenge")).json())); const t0 = Date.now();
   const got = await until(() => /Steamy Boy challenged you/.test(notes()), 28 * 60000, 15000);
   ok(got, `challenge notification with the app closed (after ${Math.round((Date.now() - t0) / 60000)} min)`);
