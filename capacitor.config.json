@@ -2,5 +2,20 @@
   "appId": "com.friends.pokemonshowdown",
   "appName": "Pokémon Showdown",
   "webDir": "www",
-  "android": { "backgroundColor": "#0b0b10" }
+  "android": {
+    "backgroundColor": "#0b0b10"
+  },
+  "plugins": {
+    "BackgroundRunner": {
+      "label": "com.friends.pokemonshowdown.battles",
+      "src": "runners/battles.js",
+      "event": "checkBattles",
+      "repeat": true,
+      "interval": 15,
+      "autoStart": true
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_ball"
+    }
+  }
 }

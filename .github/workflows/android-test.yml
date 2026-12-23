@@ -1,0 +1,53 @@
+# Installs the app on an Android emulator and checks notifications, sharing and the back button.
+# Uses a stand-in server (tools/tests/mock-firebase.cjs), never the real Firebase project.
+# Results (report, screenshots) are pushed to the "android-test-results" branch.
+name: Android test
+on:
+  workflow_dispatch:
+  push:
+    branches: [notifications]
+permissions:
+  contents: write
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci && npm test
+      - name: Build a test copy that talks to the stand-in server
+        run: |
+          set -o pipefail; mkdir -p e2e-out
+          npx cap add android && node tools/android-setup.mjs
+          cat > www/config.js <<'JS'
+          window.SHOWDOWN_CONFIG={firebase:{apiKey:"test",authDomain:"demo.firebaseapp.com",projectId:"demo-showdown",appId:"1:1:web:1"},emulator:"10.0.2.2:8790",globalGroup:"PKMN26",suggestedNames:["Tall Guy","Steamy Boy","Sammy Spenny"]};
+          JS
+          node -e 'const f="capacitor.config.json",c=JSON.parse(fs.readFileSync(f));c.server={androidScheme:"http",cleartext:true};c.android.allowMixedContent=true;fs.writeFileSync(f,JSON.stringify(c))'
+          npx cap sync android
+          cd android && ./gradlew assembleDebug --no-daemon 2>&1 | tee ../e2e-out/gradle.txt | tail -40
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        env: { APK: android/app/build/outputs/apk/debug/app-debug.apk }
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          script: |
+            EMU_HOST=10.0.2.2:8790 nohup node tools/tests/mock-firebase.cjs www > e2e-out/mock.txt 2>&1 &
+            node tools/tests/android-e2e.mjs
+      - name: Save results
+        if: always()
+        run: |
+          tail -60 e2e-out/gradle.txt > /tmp/g.txt || true
+          mv e2e-out /tmp/results; cp /tmp/g.txt /tmp/results/gradle.txt || true
+          cd /tmp/results && git init -q -b android-test-results && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Results for ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" android-test-results

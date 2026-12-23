@@ -36,6 +36,14 @@ These config values are designed to be public — the security rules protect the
 - Several battles can run at once. Lineups are revealed on the result screen; anyone in a battle can **Replay** it. **Forfeit** ends a turn-by-turn battle early.
 - Config lives in `www/config.js`: the Firebase keys, `globalGroup` (the shared players list) and `suggestedNames` for the first-run screen.
 
+## Notifications
+
+In **Battles → Turn on notifications** (Android asks once). Each phone then checks for battles about every 15 minutes, even with the app closed, and tells you about:
+- a new challenge, or a turn waiting for your move
+- reminders if it's still waiting after 1, 3, 5 and 7 days (none sent between 22:00 and 08:00; they wait until morning)
+
+They aren't instant: Android decides exactly when a check runs. If they arrive late, open the phone's Settings → Apps → Pokémon Showdown → Battery and choose **Unrestricted**. "Force stop" turns the checks off until the app is opened again. No Firebase changes and no paid plan are needed.
+
 ## Good to know
 - Free limits are 50,000 reads and 20,000 writes per day. The app only downloads games that are still in progress (finished ones are kept on the phone), so usage stays small however many games you play.
 - Firebase projects on Spark don't pause when idle.

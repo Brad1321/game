@@ -167,7 +167,10 @@ async function apiRespond(gid,accept,team){
 }
 async function apiCancel(gid){return fbCall(async()=>{const b=FB.writeBatch(fdb);b.update(G(gid),{status:"cancelled",live:false,updatedAt:FB.serverTimestamp()});await b.commit()})}
 async function apiGame(gid){return fbCall(async()=>{const d=await FB.getDoc(G(gid));if(!d.exists())throw new Error("That game no longer exists.");const g=gameData(d);cacheGame(g);return g})}
-function cacheGame(g){const k=gamesKey(me.code),c=read(k,null);if(!Array.isArray(c))return;const i=c.findIndex(x=>x.id===g.id);if(i>=0)c[i]=g;else c.unshift(g);write(k,c)}
+function cacheGame(g){
+ if(!me)return;
+ if(gstate&&gstate.games){const j=gstate.games.findIndex(x=>x.id===g.id);if(j>=0)gstate.games[j]=g;else gstate.games.unshift(g);renderBadge();window.notifySync&&notifySync()}
+ const k=gamesKey(me.code),c=read(k,null);if(!Array.isArray(c))return;const i=c.findIndex(x=>x.id===g.id);if(i>=0)c[i]=g;else c.unshift(g);write(k,c)}
 async function apiLineups(g){
  return fbCall(async()=>{
   const [a,b]=await Promise.all([FB.getDoc(L(g.id,g.a)),FB.getDoc(L(g.id,g.b))]);
@@ -221,6 +224,7 @@ async function refreshOnline(quiet){
  // First time on this version: don't flag every old result as new.
  if(gstate&&gstate.games&&!read("ks_resinit",false)){gstate.games.filter(g=>g.status==="done").forEach(g=>onlineResultSeen(g.id));write("ks_resinit",true)}
  onLoading=false;renderBadge();if(!$("online").classList.contains("hidden"))renderOnline();
+ window.notifySync&&notifySync();
  resolveStuckAuto();
 }
 function openOnline(){
@@ -282,10 +286,12 @@ function renderOnline(){
  b.innerHTML=`
  <div class="ocard"><div class="row" style="justify-content:space-between"><div class="row" style="gap:12px;min-width:0"><div class="avatar lg">${esc(me.player_name.slice(0,1).toUpperCase())}</div><div style="min-width:0"><div class="lbl" style="margin:0">Your username</div><h2 style="margin:0;overflow:hidden;text-overflow:ellipsis">${esc(me.player_name)}</h2></div></div><button id="onRename" class="btn tint sm">Edit</button></div></div>
  <div class="ocard"><h3>Battles</h3>${gamesHtml||'<p class="sub" style="margin:0">No battles yet. Tap <b>Challenge</b> next to a player below — you each pick a secret lineup for that one battle.</p>'}</div>
+ ${window.notifyCard?notifyCard():""}
  <div class="ocard"><h3>Players</h3>${members||'<p class="sub">Nobody here yet.</p>'}${g.members.length<2?`<p class="sub">Send your friends the app — they'll appear here once they pick a username.</p>`:""}</div>
  ${onError?`<p class="err">${esc(onError)}</p>`:""}
  <p class="sub" style="text-align:center;font-size:12px">App version ${esc(APP_VERSION)} · ${esc(window.appBuildLabel?appBuildLabel():"")}</p>`;
  $("onRename").onclick=()=>openNameSheet(true);
+ window.notifyBind&&notifyBind();
  const on=(sel,fn)=>b.querySelectorAll(`[data-${sel}]`).forEach(x=>x.onclick=()=>fn(x.dataset[sel],x));
  on("challenge",id=>onlineChallenge(id));
  on("accept",id=>acceptChallenge(id));
@@ -397,7 +403,10 @@ async function openGame(gid){
  startBattle({...base,mode:"turns",ff:seenTurns(g.id)});
  onlineWait(); // keep checking for the other player's move (or a forfeit) while the game is open
 }
-async function onlineSubmitPick(gid,turn,mySide,pick,t,seed){return apiSubmitPick(gid,turn,mySide,pick,t,seed)}
+async function onlineSubmitPick(gid,turn,mySide,pick,t,seed){
+ const d=await apiSubmitPick(gid,turn,mySide,pick,t,seed);
+ cacheGame({...d,createdAt:toMs(d.createdAt),updatedAt:Date.now()});return d;
+}
 let waitTimer=null;
 function onlineWait(){
  if(waitTimer||!game||game.mode!=="turns")return;

@@ -26,6 +26,20 @@ See [`online/SETUP.md`](online/SETUP.md) for the one-time Firebase setup. Then t
 
 Every build is signed with the same key (`android-signing/showdown.keystore`) and gets a higher version number, so a new APK installs over the old one and keeps saved teams and your username. The Android back button closes sheets and steps back through screens.
 
+## Notifications
+
+In **Battles → Turn on notifications** (Android asks once). Each phone then checks for battles about every 15 minutes, even with the app closed, and tells you about:
+- a new challenge, or a turn waiting for your move
+- reminders if it's still waiting after 1, 3, 5 and 7 days (none sent between 22:00 and 08:00; they wait until morning)
+
+They aren't instant: Android decides exactly when a check runs. If they arrive late, open the phone's Settings → Apps → Pokémon Showdown → Battery and choose **Unrestricted**. "Force stop" turns the checks off until the app is opened again. No Firebase changes and no paid plan are needed.
+
+How it works: `www/runners/battles.js` runs in the background, `www/js/notify.js` connects it to the app, and `tools/android-setup.mjs` sets up the Android project (run it after `npx cap add android`). `npm test` checks the timing rules.
+
+## Sharing a result
+
+The win screen's **Share result** sends the battle as text: type emojis for each team, then a square per Pokémon (🟩 healthy, 🟨 hurt, 🟥 nearly out, ⬛ fainted).
+
 ## Update prompt
 
 Each APK knows its build number. When the app opens it checks this repo's latest release; if there's a newer build, a banner offers **Update**, which downloads the APK in the phone's browser — open it and tap Install. Players' usernames and teams are kept.
@@ -43,6 +57,7 @@ Needs Node 20+, Java 21 and Android Studio (or just the Android SDK):
 ```
 npm install
 npx cap add android
+node tools/android-setup.mjs
 npx capacitor-assets generate --android --iconBackgroundColor '#ffcb05' --iconBackgroundColorDark '#ffcb05'
 npx cap sync android
 cd android && ./gradlew assembleDebug
