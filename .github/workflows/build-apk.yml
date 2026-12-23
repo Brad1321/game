@@ -16,10 +16,12 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - name: Install dependencies (exact versions from package-lock.json)
         run: npm ci
+      - name: Check the notification logic
+        run: npm test
       - name: Create Android project
         run: npx cap add android
-      - name: Lock to portrait
-        run: sed -i 's|android:name=".MainActivity"|android:name=".MainActivity" android:screenOrientation="portrait"|' android/app/src/main/AndroidManifest.xml
+      - name: Set up the Android project (portrait, notifications, unused permissions removed)
+        run: node tools/android-setup.mjs
       - name: Set version (each build gets a higher number so phones accept it as an update)
         run: |
           VERSION=$(node -p "require('./package.json').version")

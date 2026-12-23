@@ -229,6 +229,7 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 .updatebar>div{flex:1;min-width:0}.updatebar b{display:block;font-size:15px}.updatebar small{color:var(--muted);font-size:12.5px}
 .icon-btn.sm{width:34px;height:34px;font-size:14px}
 /* v5.1 design pass */
+.resmodal .rbtns.four{display:grid;grid-template-columns:1fr 1fr}.resmodal .rbtns.four .btn{min-width:0;padding:0 8px}
 .ball.big{width:88px;height:88px;border-width:5px;margin:4px auto 14px;display:block;animation:wobble 1.6s ease-in-out infinite}
 .ball.big::after{width:26px;height:26px;margin:-13px 0 0 -13px;border-width:5px}
 @keyframes wobble{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(-14deg)}76%{transform:rotate(11deg)}84%{transform:rotate(-6deg)}92%{transform:rotate(3deg)}}
@@ -332,7 +333,7 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
  <button id="resX" class="icon-btn xbtn" aria-label="Close and go to the home screen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
  <div class="rscroll"><div class="crown">🏆</div><h2 id="resTitle" style="margin:8px 0 2px"></h2><p id="resSub" class="sub" style="margin:0"></p>
  <div id="resTeams"></div></div>
- <div class="rbtns"><button id="resAgain" class="btn primary">New teams</button><button id="resRematch" class="btn tint">Rematch</button><button id="resClose" class="btn tint">View battle</button></div>
+ <div class="rbtns four"><button id="resShare" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Share result</button><button id="resAgain" class="btn tint">New teams</button><button id="resRematch" class="btn tint">Rematch</button><button id="resClose" class="btn tint">View battle</button></div>
 </div></div>
 <div id="askSheet" class="overlay center hidden"><div class="sheet card-like" role="alertdialog" aria-modal="true" aria-labelledby="askTitle" aria-describedby="askMsg" style="max-width:340px">
  <h2 id="askTitle" style="margin:4px 0 6px"></h2><p id="askMsg" class="sub" style="margin:0 0 18px"></p>
@@ -347,4 +348,6 @@ h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800
 <script src="js/engine.js"></script>
 <script src="js/game.js"></script>
 <script src="js/online.js"></script>
+<script src="js/share.js"></script>
+<script src="js/notify.js"></script>
 <script src="js/update.js"></script></body></html>
